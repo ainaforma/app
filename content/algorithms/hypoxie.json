@@ -1,0 +1,38 @@
+{
+  "id": "hypoxie",
+  "order": 1,
+  "title": "Hypoxie",
+  "source": "Algorithmes HVMM, mise à jour oct 2022, page 1",
+  "blocks": [
+    { "id": "o2", "label": "O2", "colour": "red", "steps": [
+      { "id": "o2-1", "text": "100% oxygène" },
+      { "id": "o2-2", "text": "Appeler à l'aide" },
+      { "id": "o2-3", "text": "Arrêter le ventilateur et ventiler manuellement par ballon autogonflant pour vérifier la compliance des poumons" }
+    ]},
+    { "id": "ab", "label": "A+B", "colour": "red", "steps": [
+      { "id": "ab-1", "text": "Auscultation pulmonaire - symétrique ? clairs ? sifflements ? râles ?" },
+      { "id": "ab-2", "text": "Vérifiez la position sonde ET et EtCO2 +/- laryngoscope" },
+      { "id": "ab-3", "text": "Considérer aspiration trachéale" }
+    ]},
+    { "id": "ambu", "label": "AMBU", "colour": "amber", "steps": [
+      { "id": "ambu-1", "text": "Ventilation par AMBU." },
+      { "id": "ambu-2", "text": "Si résolu, chercher des fuites ou des débranchements dans le ventilateur et le circuit" }
+    ]},
+    { "id": "c", "label": "C", "colour": "amber", "steps": [
+      { "id": "c-1", "text": "Prendre le pouls (radial/cubital/carotide)" },
+      { "id": "c-2", "text": "Vérifier la fréquence cardiaque, le rythme, la circulation, revérifier la tension artérielle." }
+    ]},
+    { "id": "d", "label": "D", "colour": "green", "steps": [
+      { "id": "d-1", "text": "Assurer une profondeur adéquate d'anesthésie et d'analgésie" }
+    ]},
+    { "id": "e", "label": "E", "colour": "green", "steps": [
+      { "id": "e-1", "text": "Exclure les causes :", "sub": [
+        { "id": "e-1a", "text": "A - intubation bronchique sélective, déplacement du tube, obstruction du tube" },
+        { "id": "e-1b", "text": "B - pneumothorax, bronchospasme, œdème pulmonaire, d'épanchement pleural, d'inhalation" },
+        { "id": "e-1c", "text": "C - hypotension, crise cardiaque, anaphylaxie" },
+        { "id": "e-1d", "text": "D - anesthésie inadéquate, le patient lutte contre le respirateur" },
+        { "id": "e-1e", "text": "E - équipement - fuites, débranchements, obstructions des circuits ventilateur" }
+      ]}
+    ]}
+  ]
+}

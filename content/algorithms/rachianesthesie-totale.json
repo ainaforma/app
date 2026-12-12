@@ -1,0 +1,33 @@
+{
+  "id": "rachianesthesie-totale",
+  "order": 3,
+  "title": "Rachianesthésie totale",
+  "source": "Algorithmes HVMM, mise à jour oct 2022, page 3",
+  "blocks": [
+    { "id": "anticiper", "label": "ANTICIPER", "colour": "red", "steps": [
+      { "id": "anticiper-1", "text": "Le patient se plaint de difficultés à parler, dyspnée, angoisse." }
+    ]},
+    { "id": "o2", "label": "O2", "colour": "red", "steps": [
+      { "id": "o2-1", "text": "100% oxygène" },
+      { "id": "o2-2", "text": "Appeler à l'aide" },
+      { "id": "o2-3", "text": "Mise en Trendelenburg inversé (la tête plus élevée que les pieds)" }
+    ]},
+    { "id": "ab", "label": "A+B", "colour": "amber", "steps": [
+      { "id": "ab-1", "text": "Assister la ventilation par AMBU + Guedel" }
+    ]},
+    { "id": "c", "label": "C", "colour": "amber", "steps": [
+      { "id": "c-1", "text": "Traiter la bradycardie avec atropine 0,5 à 1mg" },
+      { "id": "c-2", "text": "Traiter l'hypotension avec éphédrine 6-12mg" },
+      { "id": "c-3", "text": "Remplissage vasculaire rapide" },
+      { "id": "c-4", "text": "Mettre la patiente sur la position décubitus latéral gauche" },
+      { "id": "c-5", "text": "Se préparer pour une éventuelle césarienne en urgence" },
+      { "id": "c-6", "text": "Si arrêt cardiaque, commencer réanimation" }
+    ]},
+    { "id": "d", "label": "D", "colour": "green", "steps": [
+      { "id": "d-1", "text": "Si besoin d'intubation, envisager la sédation" }
+    ]},
+    { "id": "e", "label": "E", "colour": "green", "steps": [
+      { "id": "e-1", "text": "S'attendre à continuer la ventilation jusqu'à l'anesthésie se léger (environ > 30 min)" }
+    ]}
+  ]
+}

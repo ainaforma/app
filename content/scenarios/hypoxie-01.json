@@ -1,0 +1,207 @@
+{
+  "id": "hypoxie-01",
+  "algorithm": "hypoxie",
+  "order": 1,
+  "title": "Désaturation pendant une laparotomie",
+  "patient": {
+    "label": "Homme, 36 ans",
+    "weightKg": 60,
+    "child": false
+  },
+  "setting": "Bloc opératoire. Anesthésie générale, patient intubé et ventilé au respirateur.",
+  "story": "Laparotomie pour occlusion intestinale. Le chirurgien a demandé de baisser la tête de la table. Une minute plus tard, l'alarme du saturomètre sonne.",
+  "monitor": {
+    "show": [
+      "hr",
+      "bp",
+      "spo2",
+      "etco2"
+    ],
+    "start": {
+      "hr": 96,
+      "sys": 118,
+      "dia": 72,
+      "spo2": 89,
+      "etco2": 38
+    }
+  },
+  "wrong": {
+    "change": {
+      "spo2": -3,
+      "hr": 5
+    },
+    "seconds": 30
+  },
+  "steps": [
+    {
+      "block": "o2",
+      "prompt": "SpO2 89 % et en baisse. Que faites-vous en premier ?",
+      "options": [
+        {
+          "steps": [
+            "o2-1",
+            "o2-2",
+            "o2-3"
+          ],
+          "correct": true
+        },
+        {
+          "steps": [
+            "d-1"
+          ]
+        },
+        {
+          "steps": [
+            "ab-3"
+          ]
+        },
+        {
+          "text": "Attendre une minute et revérifier la SpO2"
+        }
+      ],
+      "result": "Oxygène à 100 %. Une collègue arrive. Au ballon, les poumons sont un peu plus durs à insuffler que d'habitude.",
+      "after": {
+        "spo2": 90,
+        "hr": 98
+      }
+    },
+    {
+      "block": "ab",
+      "prompt": "La SpO2 reste basse. Que faites-vous maintenant ?",
+      "options": [
+        {
+          "steps": [
+            "ab-1",
+            "ab-2"
+          ],
+          "correct": true
+        },
+        {
+          "steps": [
+            "c-2"
+          ]
+        },
+        {
+          "steps": [
+            "e-1c"
+          ]
+        },
+        {
+          "text": "Augmenter le débit de gaz frais et remettre le respirateur en marche"
+        }
+      ],
+      "result": "Murmure vésiculaire présent à droite, très diminué à gauche. Pas de sifflements, pas de râles. EtCO2 présente, courbe normale. La sonde est à 25 cm aux dents.",
+      "after": {
+        "spo2": 90
+      }
+    },
+    {
+      "block": "ambu",
+      "prompt": "Quelle est l'étape suivante ?",
+      "options": [
+        {
+          "steps": [
+            "ambu-1",
+            "ambu-2"
+          ],
+          "correct": true
+        },
+        {
+          "steps": [
+            "d-1"
+          ]
+        },
+        {
+          "text": "Changer le capteur de saturation de doigt et attendre"
+        }
+      ],
+      "result": "Ventilation par AMBU : la SpO2 remonte à peine. Ce n'est pas résolu, donc ce n'est pas une fuite ou un débranchement du ventilateur.",
+      "after": {
+        "spo2": 91
+      }
+    },
+    {
+      "block": "c",
+      "prompt": "Et ensuite ?",
+      "options": [
+        {
+          "steps": [
+            "c-1",
+            "c-2"
+          ],
+          "correct": true
+        },
+        {
+          "steps": [
+            "e-1b"
+          ]
+        },
+        {
+          "steps": [
+            "d-1"
+          ]
+        },
+        {
+          "text": "Demander au chirurgien de continuer, la SpO2 va remonter"
+        }
+      ],
+      "result": "Pouls radial bien frappé, FC 100 régulière, TA 115/70.",
+      "after": {
+        "hr": 100,
+        "sys": 115,
+        "dia": 70
+      }
+    },
+    {
+      "block": "d",
+      "prompt": "Quelle est l'étape suivante ?",
+      "options": [
+        {
+          "steps": [
+            "d-1"
+          ],
+          "correct": true
+        },
+        {
+          "steps": [
+            "e-1e"
+          ]
+        },
+        {
+          "text": "Arrêter l'anesthésie pour réveiller le patient"
+        }
+      ],
+      "result": "Anesthésie et analgésie adéquates : le patient ne lutte pas contre le respirateur.",
+      "after": {}
+    },
+    {
+      "block": "e",
+      "prompt": "Exclure les causes. Murmure très diminué à gauche, sonde à 25 cm, poumons un peu durs au ballon. Quelle cause est la plus probable ?",
+      "options": [
+        {
+          "steps": [
+            "e-1a"
+          ],
+          "correct": true
+        },
+        {
+          "steps": [
+            "e-1b"
+          ]
+        },
+        {
+          "steps": [
+            "e-1c"
+          ]
+        },
+        {
+          "steps": [
+            "e-1e"
+          ]
+        }
+      ],
+      "result": "Cause identifiée : A - intubation bronchique sélective.",
+      "after": {}
+    }
+  ]
+}

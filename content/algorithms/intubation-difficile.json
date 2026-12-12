@@ -1,0 +1,33 @@
+{
+  "id": "intubation-difficile",
+  "order": 6,
+  "title": "Intubation difficile",
+  "source": "Algorithmes HVMM, mise à jour oct 2022, page 6",
+  "blocks": [
+    { "id": "o2", "label": "O2", "colour": "red", "steps": [
+      { "id": "o2-1", "text": "100% oxygène" },
+      { "id": "o2-2", "text": "Appeler à l'aide" },
+      { "id": "o2-3", "text": "Faire approcher le chariot intubation difficile" }
+    ]},
+    { "id": "plan-a", "label": "PLAN A", "colour": "red", "steps": [
+      { "id": "plan-a-1", "text": "Laryngoscopie" },
+      { "id": "plan-a-2", "text": "Optimiser position de la tête et du cou" },
+      { "id": "plan-a-3", "text": "Mandrin / bougie" },
+      { "id": "plan-a-4", "text": "Manœuvre BURP" },
+      { "id": "plan-a-5", "text": "Vidéo laryngoscope si disponible" }
+    ]},
+    { "id": "plan-b", "label": "PLAN B", "colour": "amber", "steps": [
+      { "id": "plan-b-1", "text": "Ventiler par masque laryngé (IGEL est préféré)" },
+      { "id": "plan-b-2", "text": "Essayer d'intuber à travers l'IGEL" }
+    ]},
+    { "id": "plan-c", "label": "PLAN C", "colour": "amber", "steps": [
+      { "id": "plan-c-1", "text": "Ventilation masque facial avec 2 personnes" },
+      { "id": "plan-c-2", "text": "Guedel ou sonde nasopharyngée" },
+      { "id": "plan-c-3", "text": "Propofol" }
+    ],
+      "callout": "SI LA VENTILATION EST POSSIBLE, ENVISAGER DE RÉVEILLER LE PATIENT, SINON PASSER AU PLAN D" },
+    { "id": "plan-d", "label": "PLAN D", "colour": "green", "steps": [
+      { "id": "plan-d-1", "text": "Cricothyroïdotomie ou trachéostomie d'urgence par chirurgien/ne" }
+    ]}
+  ]
+}

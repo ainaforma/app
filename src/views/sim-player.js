@@ -1,0 +1,165 @@
+import { t } from '../i18n.js';
+import { esc, mmss } from '../util.js';
+import { scenario as getScenario, algorithm as getAlgorithm, findStep } from '../content.js';
+import { stepHtml, blockHtml } from '../components/algo-card.js';
+import { monitorHtml } from '../components/monitor.js';
+import { load, save } from '../store.js';
+
+const LIMITS = { hr: [0, 250], sys: [0, 250], dia: [0, 200], spo2: [0, 100], etco2: [0, 120] };
+
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+export function mountSimulation(root, id) {
+  const sc = getScenario(id);
+  const algo = sc && getAlgorithm(sc.algorithm);
+  if (!sc || !algo) { root.innerHTML = `<p>${esc(t('notFound'))}</p>`; return () => {}; }
+
+  const patient = sc.patient;
+  let vitals, idx, penalty, t0, timer, log, phase, order, tried;
+
+  function optionHtml(opt) {
+    if (opt.text) return esc(opt.text);
+    const steps = opt.steps.map((s) => findStep(algo, s).step);
+    if (steps.length === 1) return stepHtml(steps[0], patient);
+    return '<ul>' + steps.map((s) => `<li>${stepHtml(s, patient)}</li>`).join('') + '</ul>';
+  }
+  function optionLabel(opt) { // plain text for the debrief
+    return opt.text || opt.steps.map((s) => findStep(algo, s).step.text).join(' ; ');
+  }
+  function blockOf(step) { return algo.blocks.find((b) => b.id === step.block); }
+  function elapsed() { return t0 ? (Date.now() - t0) / 1000 + penalty : 0; }
+  function clamp(k, v) { const L = LIMITS[k]; return L ? Math.min(L[1], Math.max(L[0], v)) : v; }
+
+  function start() {
+    vitals = { ...sc.monitor.start };
+    idx = 0; penalty = 0; t0 = 0; log = []; phase = 'intro';
+    render();
+  }
+  function begin() {
+    t0 = Date.now(); phase = 'question';
+    timer = setInterval(() => { const el = root.querySelector('#clock'); if (el) el.textContent = mmss(elapsed()); }, 1000);
+    newQuestion();
+  }
+  function newQuestion() {
+    order = shuffle(sc.steps[idx].options.map((_, i) => i));
+    tried = new Set();
+    log[idx] = { wrong: [] };
+    phase = 'question';
+    render();
+  }
+
+  function choose(i) {
+    const step = sc.steps[idx], opt = step.options[i];
+    if (phase !== 'question' || tried.has(i)) return;
+    tried.add(i);
+    if (opt.correct) {
+      Object.entries(step.after || {}).forEach(([k, v]) => { vitals[k] = v; });
+      phase = 'result';
+      log[idx].chosen = optionLabel(opt);
+      render();
+    } else {
+      const w = sc.wrong || { change: {}, seconds: 30 };
+      Object.entries(w.change || {}).forEach(([k, d]) => { vitals[k] = clamp(k, vitals[k] + d); });
+      penalty += w.seconds || 0;
+      log[idx].wrong.push(optionLabel(opt));
+      render(i);
+    }
+  }
+  function next() {
+    if (idx + 1 < sc.steps.length) { idx++; newQuestion(); }
+    else finish();
+  }
+  function finish() {
+    clearInterval(timer);
+    const time = elapsed();
+    const score = log.filter((l) => l && l.wrong.length === 0).length, total = sc.steps.length;
+    const progress = load('progress', {});
+    const prev = progress[sc.id];
+    progress[sc.id] = { best: Math.max(score, prev ? prev.best : 0), total, last: score, time: Math.round(time), date: new Date().toISOString().slice(0, 10) };
+    save('progress', progress);
+    phase = 'end';
+    renderEnd(score, total, time);
+  }
+
+  function header() {
+    return `<div class="simbar">
+      <a href="#/simulations" class="quit">${esc(t('sim.quit'))}</a>
+      <span class="clock">${esc(t('sim.time'))} <b id="clock">${mmss(elapsed())}</b></span>
+    </div>${monitorHtml(sc.monitor.show, vitals)}`;
+  }
+
+  function render(wrongIdx) {
+    if (phase === 'intro') {
+      root.innerHTML = `${header()}
+        <h1 class="page">${esc(algo.title)}</h1>
+        <div class="case">
+          <p><b>${esc(t('sim.patient'))} :</b> ${esc(patient.label)}, ${esc(t('sim.weight', { kg: patient.weightKg }))}</p>
+          <p><b>${esc(t('sim.setting'))} :</b> ${esc(sc.setting)}</p>
+          <p><b>${esc(t('sim.story'))} :</b> ${esc(sc.story)}</p>
+        </div>
+        <button class="btn primary big" id="go">${esc(t('sim.start'))}</button>`;
+      root.querySelector('#go').onclick = begin;
+      return;
+    }
+    const step = sc.steps[idx];
+    let body = `<p class="progress">${esc(t('sim.step', { n: idx + 1, total: sc.steps.length }))}</p>
+      <p class="prompt">${esc(step.prompt)}</p>`;
+    if (phase === 'question') {
+      body += `<div class="options">` + order.map((i) => {
+        const o = step.options[i], used = tried.has(i);
+        return `<button class="opt ${used ? 'no' : ''}" data-i="${i}" ${used ? 'disabled' : ''}>${optionHtml(o)}</button>`;
+      }).join('') + `</div>`;
+      if (wrongIdx != null) {
+        const opt = step.options[wrongIdx], b = blockOf(step);
+        body += `<div class="feedback bad" role="alert"><b>${esc(t('sim.wrong'))}.</b>
+          ${opt.feedback ? `<p>${esc(opt.feedback)}</p>` : ''}
+          <p>${esc(t('sim.wrongNext', { label: b.label }))}</p>${blockHtml(b, patient, 'quote')}
+          <p>${esc(t('sim.tryAgain'))}</p></div>`;
+      }
+    } else if (phase === 'result') {
+      const opt = step.options.find((o) => o.correct);
+      body += `<div class="feedback good" role="status"><b>${esc(t('sim.correct'))}</b>
+        <div class="chosen">${optionHtml(opt)}</div>
+        ${step.result ? `<p class="result">${esc(step.result)}</p>` : ''}</div>
+        <button class="btn primary big" id="next">${esc(t(idx + 1 < sc.steps.length ? 'sim.continue' : 'sim.finish'))}</button>`;
+    }
+    root.innerHTML = header() + body;
+    root.querySelectorAll('.opt').forEach((b) => { b.onclick = () => choose(+b.dataset.i); });
+    const nx = root.querySelector('#next'); if (nx) nx.onclick = next;
+    const fb = root.querySelector('.feedback'); if (fb) fb.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+
+  function renderEnd(score, total, time) {
+    const rows = algo.blocks.map((b) => {
+      const k = sc.steps.findIndex((s) => s.block === b.id);
+      let status = '';
+      if (k >= 0) {
+        const l = log[k];
+        status = l.wrong.length === 0
+          ? `<p class="st ok">✓ ${esc(t('end.firstTry'))}</p>`
+          : `<p class="st bad">✗ ${esc(t('end.afterWrong', { n: l.wrong.length }))}</p>
+             <p class="small">${esc(t('end.yourWrong'))}</p><ul class="small">${l.wrong.map((w) => `<li>${esc(w)}</li>`).join('')}</ul>`;
+      }
+      return `<div class="debrief-item">${blockHtml(b, patient)}${status}</div>`;
+    }).join('');
+    const kg = patient.child ? `?kg=${encodeURIComponent(patient.weightKg)}` : '';
+    root.innerHTML = `${monitorHtml(sc.monitor.show, vitals)}
+      <h1 class="page">${esc(t('end.title'))} – ${esc(algo.title)}</h1>
+      <div class="score"><p class="big-score">${esc(t('end.score', { score, total }))}</p>
+        <p class="small">${esc(t('end.scoreNote'))}</p>
+        <p>${esc(t('end.time', { time: mmss(time) }))}</p></div>
+      <div class="btns">
+        <a class="btn primary" href="#/algo/${esc(algo.id)}${kg}">${esc(t('end.viewAlgo'))}</a>
+        <button class="btn" id="again">${esc(t('end.again'))}</button>
+        <a class="btn" href="#/simulations">${esc(t('end.backList'))}</a>
+      </div>
+      <h2>${esc(t('end.debrief'))}</h2>
+      <div class="debrief">${rows}</div>
+      <p class="disclaimer">${esc(t('app.disclaimer'))}</p>`;
+    root.querySelector('#again').onclick = start;
+    window.scrollTo(0, 0);
+  }
+
+  start();
+  return () => clearInterval(timer);
+}

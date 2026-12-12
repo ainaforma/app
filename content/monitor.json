@@ -1,0 +1,7 @@
+{
+  "_note": "Seuils d'alarme du moniteur (affichage seulement : couleur orange ou rouge). À vérifier dans REVIEW.md.",
+  "hr":    { "label": "FC",    "unit": "/min", "low": [50, 40],  "high": [120, 140] },
+  "sys":   { "label": "PA",    "unit": "mmHg", "low": [90, 70] },
+  "spo2":  { "label": "SpO2",  "unit": "%",    "low": [94, 90] },
+  "etco2": { "label": "EtCO2", "unit": "mmHg", "low": [30, 20],  "high": [50, 60] }
+}

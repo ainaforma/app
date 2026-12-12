@@ -1,0 +1,31 @@
+{
+  "id": "laryngospasme-pediatrie",
+  "order": 4,
+  "title": "Laryngospasme en pédiatrie",
+  "source": "Algorithmes HVMM, mise à jour oct 2022, page 4",
+  "blocks": [
+    { "id": "o2", "label": "O2", "colour": "red", "steps": [
+      { "id": "o2-1", "text": "100% oxygène" },
+      { "id": "o2-2", "text": "Appeler à l'aide" },
+      { "id": "o2-3", "text": "Arrêt de toute la stimulation chirurgicale et acte chirurgical" }
+    ]},
+    { "id": "a", "label": "A", "colour": "red", "steps": [
+      { "id": "a-1", "text": "Subluxation mandibulaire pour libération des voies aériennes." },
+      { "id": "a-2", "text": "Traction forte sur le condyle de la mandibule en avant de la mastoïde (Manœuvre de Larson)" }
+    ]},
+    { "id": "b", "label": "B", "colour": "amber", "steps": [
+      { "id": "b-1", "text": "Ventilation en pression positive par pièce en T ou AMBU" },
+      { "id": "b-2", "text": "Aspirer les sécrétions dans la bouche" }
+    ]},
+    { "id": "d", "label": "D", "colour": "amber", "steps": [
+      { "id": "d-1", "text": "Propofol 1-2mg/kg",
+        "dose": { "drug": "Propofol", "perKg": [1, 2], "unit": "mg" } }
+    ]},
+    { "id": "e", "label": "E", "colour": "green", "steps": [
+      { "id": "e-1", "text": "Intubation si pas d'amélioration" },
+      { "id": "e-2", "text": "Décompression gastrique avec sonde" },
+      { "id": "e-3", "text": "Atropine 0.02mg/kg en cas de bradycardie",
+        "dose": { "drug": "Atropine", "perKg": [0.02, 0.02], "unit": "mg" } }
+    ]}
+  ]
+}

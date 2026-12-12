@@ -1,0 +1,16 @@
+{
+  "name": "anesthesie-hvmm",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "node scripts/check-content.mjs && vite build",
+    "preview": "vite preview --host",
+    "review": "node scripts/review.mjs",
+    "check": "node scripts/check-content.mjs"
+  },
+  "devDependencies": {
+    "vite": "^8.4.2",
+    "vite-plugin-pwa": "^2.0.0"
+  }
+}

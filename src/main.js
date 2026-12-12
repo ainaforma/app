@@ -1,0 +1,44 @@
+import './styles.css';
+import { t } from './i18n.js';
+import { esc } from './util.js';
+import { home } from './views/home.js';
+import { simulationsList } from './views/simulations.js';
+import { algorithmsList, algorithmPage } from './views/algorithms.js';
+import { mountSimulation } from './views/sim-player.js';
+import { setupUpdates } from './update.js';
+
+const app = document.getElementById('app');
+let cleanup = () => {};
+
+// Routes: #/ · #/simulations · #/sim/<id> · #/algorithmes · #/algo/<id>?kg=18
+function route() {
+  cleanup(); cleanup = () => {};
+  const [path, query] = (location.hash.slice(1) || '/').split('?');
+  const parts = path.split('/').filter(Boolean);
+  const params = new URLSearchParams(query || '');
+  const back = (href) => `<a class="back" href="${href}">← ${esc(t('nav.back'))}</a>`;
+  let html = null;
+
+  if (parts.length === 0) html = home();
+  else if (parts[0] === 'simulations') html = back('#/') + simulationsList();
+  else if (parts[0] === 'algorithmes') html = back('#/') + algorithmsList();
+  else if (parts[0] === 'algo' && parts[1]) html = back('#/algorithmes') + algorithmPage(parts[1], params);
+  else if (parts[0] === 'sim' && parts[1]) {
+    app.innerHTML = '<div id="sim"></div>';
+    cleanup = mountSimulation(app.querySelector('#sim'), parts[1]);
+    window.scrollTo(0, 0);
+    return;
+  } else html = back('#/') + `<p>${esc(t('notFound'))}</p>`;
+
+  app.innerHTML = html;
+  if (parts.length === 0) {
+    let ready = false; try { ready = localStorage.getItem('hvmm-anes:offline') === '1'; } catch { /* ignore */ }
+    const el = document.getElementById('offline'); if (el && ready) el.hidden = false;
+  }
+  window.scrollTo(0, 0);
+}
+
+document.title = t('app.name');
+window.addEventListener('hashchange', route);
+route();
+setupUpdates();

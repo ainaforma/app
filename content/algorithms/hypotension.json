@@ -1,0 +1,41 @@
+{
+  "id": "hypotension",
+  "order": 2,
+  "title": "Hypotension",
+  "source": "Algorithmes HVMM, mise à jour oct 2022, page 2",
+  "blocks": [
+    { "id": "pouls", "label": "POULS", "colour": "red", "steps": [
+      { "id": "pouls-1", "text": "Vérifier le pouls radial/cubital/carotide" },
+      { "id": "pouls-2", "text": "100% oxygène" },
+      { "id": "pouls-3", "text": "Appeler à l'aide" }
+    ]},
+    { "id": "a", "label": "A", "colour": "red", "steps": [
+      { "id": "a-1", "text": "Vérifier que les voies aériennes / sonde endotrachéale soient dégagées" }
+    ]},
+    { "id": "b", "label": "B", "colour": "amber", "steps": [
+      { "id": "b-1", "text": "Ausculter et vérifier la symétrie, fréquence, bruits, SpO2, EtCO2" }
+    ]},
+    { "id": "c", "label": "C", "colour": "amber", "steps": [
+      { "id": "c-1", "text": "Si bradycardie, administrer de l'ATROPINE (0,5-1mg)" },
+      { "id": "c-2", "text": "Si le pouls est fiable ou TA basse", "sub": [
+        { "id": "c-2a", "text": "ÉPHÉDRINE (6-12mg)" },
+        { "id": "c-2b", "text": "Position un peu déclive (tête bas) ou élévation des jambes du patient" },
+        { "id": "c-2c", "text": "Administrer un bolus de liquide i.v. (500 ml adulte, 10 ml/kg pédiatrique).",
+          "dose": { "drug": "Bolus de liquide i.v.", "perKg": [10, 10], "unit": "ml", "childOnly": true } }
+      ]},
+      { "id": "c-3", "text": "Si hypovolémie, administrer un bolus de liquide et vérifier la pâleur et envisager la transfusion si indiqué." },
+      { "id": "c-4", "text": "Si sévère, administrer de l'adrénaline diluée (1 amp de 1mg ramenée à 10ml de salé et puis administrer 1ml à chaque fois)." },
+      { "id": "c-5", "text": "Si le pouls carotidien est absent, commencer massage cardiaque et administrer de l'ADRÉNALINE 1mg (1 ampoule)" }
+    ]},
+    { "id": "d", "label": "D", "colour": "green", "steps": [
+      { "id": "d-1", "text": "Assurer une profondeur adéquate d'anesthésie et d'analgésie" }
+    ]},
+    { "id": "e", "label": "E", "colour": "green", "steps": [
+      { "id": "e-1", "text": "Exclure les causes :", "sub": [
+        { "id": "e-1a", "text": "Chirurgicale - Perte de sang, compression de la veine cave, réaction vagale à la stimulation chirurgicale, emboli" },
+        { "id": "e-1b", "text": "Médicale - Pneumothorax, Ischémie cardiaque, Anaphylaxie, Tamponnade cardiaque, Toxicité des anesthésiques locaux, Septicémie, Problème valvulaire cardiaque, Cause endocrinienne (par exemple, dépendance aux stéroïdes)" },
+        { "id": "e-1c", "text": "Équipement - un brassard de tensiomètre surdimensionné peut donner une mesure faussement basse" }
+      ]}
+    ]}
+  ]
+}

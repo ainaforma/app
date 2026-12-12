@@ -1,0 +1,32 @@
+{
+  "id": "hemorragie-grave",
+  "order": 5,
+  "title": "Hémorragie grave (>1.5 litres)",
+  "source": "Algorithmes HVMM, mise à jour oct 2022, page 5",
+  "blocks": [
+    { "id": "o2", "label": "O2", "colour": "red", "steps": [
+      { "id": "o2-1", "text": "100% oxygène" },
+      { "id": "o2-2", "text": "Appeler à l'aide" }
+    ]},
+    { "id": "stabiliser", "label": "STABILISER", "colour": "red", "steps": [
+      { "id": "stabiliser-1", "text": "Vérifier le cathéter veineux fonctionne, ou mettre d'autre cathéter si possible (18 G - vert)" },
+      { "id": "stabiliser-2", "text": "Presser le flacon liquide et administrer de l'éphédrine" }
+    ]},
+    { "id": "transfusion", "label": "TRANSFUSION", "colour": "amber", "steps": [
+      { "id": "transfusion-1", "text": "Appeler labo pour transfusion et dire que c'est urgent" }
+    ]},
+    { "id": "rechauffement", "label": "RÉCHAUFFEMENT", "colour": "amber", "steps": [
+      { "id": "rechauffement-1", "text": "Réchauffer le patient", "sub": [
+        { "id": "rechauffement-1a", "text": "Mettre une couverture chaude, éteindre le climatiseur" },
+        { "id": "rechauffement-1b", "text": "Réchauffer IV sérum dans l'eau chaude" },
+        { "id": "rechauffement-1c", "text": "Mettre bouillottes emballées sous couverture" },
+        { "id": "rechauffement-1d", "text": "Surveiller la température du patient" }
+      ]}
+    ]},
+    { "id": "medicament", "label": "MÉDICAMENT", "colour": "green", "steps": [
+      { "id": "medicament-1", "text": "Envisager l'acide tranexamique (1g ou 10-15mg/kg)",
+        "dose": { "drug": "Acide tranexamique", "perKg": [10, 15], "unit": "mg", "childOnly": true } },
+      { "id": "medicament-2", "text": "Envisager l'administration de calcium IV après transfusion - 10ml de 10% calcium gluconate/chloride pendant 5 minutes" }
+    ]}
+  ]
+}
