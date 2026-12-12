@@ -1,0 +1,72 @@
+{
+  "id": "intubation-difficile-01",
+  "algorithm": "intubation-difficile",
+  "order": 6,
+  "title": "On ne voit pas la glotte",
+  "patient": { "label": "Homme, 47 ans, obèse", "weightKg": 105, "child": false },
+  "setting": "Bloc opératoire. Anesthésie générale pour cholécystectomie. Induction faite, patient endormi et curarisé.",
+  "story": "À la laryngoscopie, vous ne voyez que l'épiglotte. Première tentative d'intubation échouée.",
+  "monitor": {
+    "show": ["hr", "bp", "spo2", "etco2"],
+    "start": { "hr": 92, "sys": 128, "dia": 78, "spo2": 96, "etco2": 0 }
+  },
+  "wrong": { "change": { "spo2": -4, "hr": 6 }, "seconds": 30 },
+  "steps": [
+    {
+      "block": "o2",
+      "prompt": "Intubation impossible au premier essai. SpO2 96 %. Que faites-vous en premier ?",
+      "options": [
+        { "steps": ["o2-1", "o2-2", "o2-3"], "correct": true },
+        { "steps": ["plan-b-1"] },
+        { "steps": ["plan-d-1"] },
+        { "text": "Continuer les tentatives d'intubation sans s'arrêter" }
+      ],
+      "result": "Oxygène à 100 %, aide appelée, chariot d'intubation difficile à côté de vous.",
+      "after": { "spo2": 95 }
+    },
+    {
+      "block": "plan-a",
+      "prompt": "Plan A : que faites-vous pour améliorer l'intubation ?",
+      "options": [
+        { "steps": ["plan-a-1", "plan-a-2", "plan-a-3", "plan-a-4", "plan-a-5"], "correct": true },
+        { "steps": ["plan-c-1"] },
+        { "steps": ["plan-d-1"] }
+      ],
+      "result": "Position optimisée, bougie, manœuvre BURP : toujours impossible d'intuber. SpO2 90 %.",
+      "after": { "spo2": 90, "hr": 100 }
+    },
+    {
+      "block": "plan-b",
+      "prompt": "L'intubation a échoué. Que faites-vous ?",
+      "options": [
+        { "steps": ["plan-b-1", "plan-b-2"], "correct": true },
+        { "steps": ["plan-d-1"] },
+        { "text": "Faire encore 3 tentatives de laryngoscopie" }
+      ],
+      "result": "IGEL posé, mais la ventilation passe mal : pas de vraie courbe de CO2. SpO2 86 %.",
+      "after": { "spo2": 86, "etco2": 8, "hr": 108 }
+    },
+    {
+      "block": "plan-c",
+      "prompt": "La ventilation par IGEL ne marche pas. Que faites-vous ?",
+      "options": [
+        { "steps": ["plan-c-1", "plan-c-2", "plan-c-3"], "correct": true },
+        { "steps": ["plan-d-1"] },
+        { "text": "Tout retirer et attendre que le patient respire seul" }
+      ],
+      "result": "Ventilation au masque à 2 personnes avec Guedel : efficace. Courbe de CO2 présente, SpO2 94 %.",
+      "after": { "spo2": 94, "etco2": 36, "hr": 96 }
+    },
+    {
+      "block": "plan-c",
+      "prompt": "La ventilation au masque marche. Que faites-vous maintenant ?",
+      "options": [
+        { "callout": "plan-c", "correct": true },
+        { "steps": ["plan-d-1"] },
+        { "text": "Refaire une laryngoscopie directe tout de suite" }
+      ],
+      "result": "Vous continuez la ventilation au masque et laissez le patient se réveiller. Plan D pas nécessaire.",
+      "after": { "spo2": 97 }
+    }
+  ]
+}

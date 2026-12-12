@@ -41,7 +41,10 @@ Correct answers always quote the algorithm itself, so they are not listed. Every
 
 Also invented, in the app itself:
 - [ ] The score rule: 1 point per step answered right first time.
-- [ ] The scenario ends when the cause is identified; no treatment beyond the algorithm is shown.
+- [ ] Hypoxie and Hypotension end when the cause is identified; no treatment beyond the algorithm is shown.
+- [ ] Intubation difficile: the last question's right answer is the red box ("SI LA VENTILATION EST POSSIBLE, ENVISAGER DE RÉVEILLER LE PATIENT…"); Plan D is shown as "Pas nécessaire dans ce cas".
+- [ ] Laryngospasme: the child's monitor uses its own alarm limits (listed under that scenario).
+- [ ] Rachianesthésie totale: the first question asks which signs suggest it; the right answer is the ANTICIPER text, the two wrong ones are invented signs.
 
 
 <!-- GENERATED: run `npm run review` -->
@@ -53,6 +56,125 @@ Values at or beyond the first number turn amber, the second red.
 - **PA**: low 90 / 70 mmHg
 - **SpO2**: low 94 / 90 %
 - **EtCO2**: low 30 / 20; high 50 / 60 mmHg
+
+### hemorragie-grave-01 – Hémorragie grave (>1.5 litres) (`content/scenarios/hemorragie-grave-01.json`)
+
+- [ ] **Title:** Hémorragie pendant une césarienne
+- [ ] **Patient:** Femme, 26 ans, 60 kg
+- [ ] **Setting:** Bloc opératoire. Césarienne sous rachianesthésie, patiente consciente.
+- [ ] **Story:** Le bébé va bien. Mais l'utérus ne se contracte pas : le chirurgien annonce environ 1,8 litre de sang perdu, et ça continue.
+- [ ] **Monitor at start:** hr 128, sys 84, dia 48, spo2 96
+- [ ] **Each wrong choice:** hr 6, sys -6, dia -4, +45 s on the clock
+
+**Step 1 (block o2)**
+
+- [ ] Question: Pertes > 1,5 litre, FC 128, PA 84/48. Que faites-vous en premier ?
+- [ ] Wrong option (a real step, out of order): "Envisager l'acide tranexamique (1g ou 10-15mg/kg)" [MÉDICAMENT, later block]
+- [ ] Wrong option (a real step, out of order): "Appeler labo pour transfusion et dire que c'est urgent" [TRANSFUSION, later block]
+- [ ] Wrong option (invented): "Attendre la fin de l'intervention pour mesurer les pertes"
+- [ ] Result after the right choice: Oxygène à 100 %. Une collègue arrive.
+- [ ] Monitor after the right choice: spo2 99
+
+**Step 2 (block stabiliser)**
+
+- [ ] Question: Quelle est l'étape suivante ?
+- [ ] Wrong option (a real step, out of order): "Réchauffer le patient" [RÉCHAUFFEMENT, later block]
+- [ ] Wrong option (a real step, out of order): "Envisager l'administration de calcium IV après transfusion - 10ml de 10% calcium gluconate/chloride pendant 5 minutes" [MÉDICAMENT, later block]
+- [ ] Wrong option (invented): "Ralentir la perfusion pour ne pas diluer le sang"
+- [ ] Result after the right choice: Le cathéter fonctionne, un deuxième cathéter 18 G est posé. Flacon pressé, éphédrine donnée. PA 92/52.
+- [ ] Monitor after the right choice: hr 122, sys 92, dia 52
+
+**Step 3 (block transfusion)**
+
+- [ ] Question: Et ensuite ?
+- [ ] Wrong option (a real step, out of order): "Envisager l'administration de calcium IV après transfusion - 10ml de 10% calcium gluconate/chloride pendant 5 minutes" [MÉDICAMENT, later block]
+- [ ] Wrong option (invented): "Attendre le résultat de l'hémoglobine avant d'appeler le labo"
+- [ ] Result after the right choice: Le labo est prévenu : sang en urgence.
+- [ ] Monitor after the right choice: (no change)
+
+**Step 4 (block rechauffement)**
+
+- [ ] Question: La patiente tremble et a froid. Que faites-vous ?
+- [ ] Wrong option (a real step, out of order): "Envisager l'administration de calcium IV après transfusion - 10ml de 10% calcium gluconate/chloride pendant 5 minutes" [MÉDICAMENT, later block]
+- [ ] Wrong option (invented): "Mettre le climatiseur plus fort pour le confort de l'équipe"
+- [ ] Result after the right choice: Couverture chaude, climatiseur éteint, sérums réchauffés, bouillottes. Température surveillée.
+- [ ] Monitor after the right choice: hr 116, sys 96, dia 56
+
+**Step 5 (block medicament)**
+
+- [ ] Question: Quels médicaments envisager ?
+- [ ] Wrong option (invented): "Donner le calcium avant de commencer la transfusion"
+- [ ] Wrong option (invented): "Aucun médicament : seul le sang compte"
+- [ ] Result after the right choice: Acide tranexamique donné. Calcium prévu après la transfusion. Le saignement ralentit.
+- [ ] Monitor after the right choice: hr 108, sys 102, dia 60
+
+### hypotension-01 – Hypotension (`content/scenarios/hypotension-01.json`)
+
+- [ ] **Title:** Bradycardie et hypotension pendant une laparotomie
+- [ ] **Patient:** Homme, 52 ans, 70 kg
+- [ ] **Setting:** Bloc opératoire. Anesthésie générale, patient intubé et ventilé.
+- [ ] **Story:** Laparotomie pour une hernie étranglée. La chirurgienne tire sur le mésentère pour sortir l'intestin. Le moniteur sonne.
+- [ ] **Monitor at start:** hr 44, sys 72, dia 40, spo2 97, etco2 34
+- [ ] **Each wrong choice:** sys -5, dia -3, hr -2, +30 s on the clock
+
+**Step 1 (block pouls)**
+
+- [ ] Question: FC 44, PA 72/40. Que faites-vous en premier ?
+- [ ] Wrong option (a real step, out of order): "Assurer une profondeur adéquate d'anesthésie et d'analgésie" [D, later block]
+- [ ] Wrong option (a real step, out of order): "Équipement - un brassard de tensiomètre surdimensionné peut donner une mesure faussement basse" [E, later block]
+- [ ] Wrong option (invented): "Demander à la chirurgienne de se dépêcher de finir"
+- [ ] Result after the right choice: Pouls radial lent et faible, pouls carotidien présent. Oxygène à 100 %. Une collègue arrive.
+- [ ] Monitor after the right choice: spo2 99
+
+**Step 2 (block a)**
+
+- [ ] Question: Quelle est l'étape suivante ?
+- [ ] Wrong option (a real step, out of order): "Assurer une profondeur adéquate d'anesthésie et d'analgésie" [D, later block]
+- [ ] Wrong option (invented): "Changer le brassard de tension de bras"
+- [ ] Result after the right choice: La sonde endotrachéale est bien en place et dégagée.
+- [ ] Monitor after the right choice: (no change)
+
+**Step 3 (block b)**
+
+- [ ] Question: Et ensuite ?
+- [ ] Wrong option (a real step, out of order): "Si le pouls carotidien est absent, commencer massage cardiaque et administrer de l'ADRÉNALINE 1mg (1 ampoule)" [C, later block]
+- [ ] Wrong option (a real step, out of order): "Médicale - Pneumothorax, Ischémie cardiaque, Anaphylaxie, Tamponnade cardiaque, Toxicité des anesthésiques locaux, Septicémie, Problème valvulaire cardiaque, Cause endocrinienne (par exemple, dépendance aux stéroïdes)" [E, later block]
+- [ ] Wrong option (invented): "Arrêter la ventilation pour mieux écouter le cœur"
+- [ ] Result after the right choice: Murmure vésiculaire symétrique, fréquence normale, pas de bruits anormaux. SpO2 99 %, EtCO2 34.
+- [ ] Monitor after the right choice: (no change)
+
+**Step 4 (block c)**
+
+- [ ] Question: FC toujours à 44, PA 72/40. Que faites-vous ?
+- [ ] Wrong option (a real step, out of order): "Si le pouls carotidien est absent, commencer massage cardiaque et administrer de l'ADRÉNALINE 1mg (1 ampoule)" [C, same block]
+- [ ] Wrong option (a real step, out of order): "Assurer une profondeur adéquate d'anesthésie et d'analgésie" [D, later block]
+- [ ] Wrong option (invented): "Attendre que la chirurgienne ait fini de tirer"
+- [ ] Result after the right choice: Atropine donnée. La chirurgienne arrête de tirer. FC 76, mais PA encore basse : 86/48.
+- [ ] Monitor after the right choice: hr 76, sys 86, dia 48
+
+**Step 5 (block c)**
+
+- [ ] Question: FC 76, PA 86/48. Que faites-vous maintenant ?
+- [ ] Wrong option (a real step, out of order): "Si le pouls carotidien est absent, commencer massage cardiaque et administrer de l'ADRÉNALINE 1mg (1 ampoule)" [C, same block]
+- [ ] Wrong option (invented): "Rien : la fréquence cardiaque est normale, c'est suffisant"
+- [ ] Result after the right choice: Éphédrine, tête un peu basse, bolus de 500 ml. PA 108/64.
+- [ ] Monitor after the right choice: hr 80, sys 108, dia 64
+
+**Step 6 (block d)**
+
+- [ ] Question: La tension remonte. Quelle est l'étape suivante ?
+- [ ] Wrong option (a real step, out of order): "Équipement - un brassard de tensiomètre surdimensionné peut donner une mesure faussement basse" [E, later block]
+- [ ] Wrong option (invented): "Réveiller le patient tout de suite"
+- [ ] Result after the right choice: Profondeur d'anesthésie et analgésie adéquates.
+- [ ] Monitor after the right choice: (no change)
+
+**Step 7 (block e)**
+
+- [ ] Question: Exclure les causes. FC lente et PA basse juste quand la chirurgienne a tiré sur le mésentère. Quelle cause est la plus probable ?
+- [ ] Wrong option (a real step, out of order): "Médicale - Pneumothorax, Ischémie cardiaque, Anaphylaxie, Tamponnade cardiaque, Toxicité des anesthésiques locaux, Septicémie, Problème valvulaire cardiaque, Cause endocrinienne (par exemple, dépendance aux stéroïdes)" [E, same block]
+- [ ] Wrong option (a real step, out of order): "Équipement - un brassard de tensiomètre surdimensionné peut donner une mesure faussement basse" [E, same block]
+- [ ] Result after the right choice: Cause identifiée : réaction vagale à la stimulation chirurgicale (cause chirurgicale).
+- [ ] Monitor after the right choice: (no change)
 
 ### hypoxie-01 – Hypoxie (`content/scenarios/hypoxie-01.json`)
 
@@ -113,4 +235,172 @@ Values at or beyond the first number turn amber, the second red.
 - [ ] Wrong option (a real step, out of order): "C - hypotension, crise cardiaque, anaphylaxie" [E, same block]
 - [ ] Wrong option (a real step, out of order): "E - équipement - fuites, débranchements, obstructions des circuits ventilateur" [E, same block]
 - [ ] Result after the right choice: Cause identifiée : A - intubation bronchique sélective.
+- [ ] Monitor after the right choice: (no change)
+
+### intubation-difficile-01 – Intubation difficile (`content/scenarios/intubation-difficile-01.json`)
+
+- [ ] **Title:** On ne voit pas la glotte
+- [ ] **Patient:** Homme, 47 ans, obèse, 105 kg
+- [ ] **Setting:** Bloc opératoire. Anesthésie générale pour cholécystectomie. Induction faite, patient endormi et curarisé.
+- [ ] **Story:** À la laryngoscopie, vous ne voyez que l'épiglotte. Première tentative d'intubation échouée.
+- [ ] **Monitor at start:** hr 92, sys 128, dia 78, spo2 96, etco2 0
+- [ ] **Each wrong choice:** spo2 -4, hr 6, +30 s on the clock
+
+**Step 1 (block o2)**
+
+- [ ] Question: Intubation impossible au premier essai. SpO2 96 %. Que faites-vous en premier ?
+- [ ] Wrong option (a real step, out of order): "Ventiler par masque laryngé (IGEL est préféré)" [PLAN B, later block]
+- [ ] Wrong option (a real step, out of order): "Cricothyroïdotomie ou trachéostomie d'urgence par chirurgien/ne" [PLAN D, later block]
+- [ ] Wrong option (invented): "Continuer les tentatives d'intubation sans s'arrêter"
+- [ ] Result after the right choice: Oxygène à 100 %, aide appelée, chariot d'intubation difficile à côté de vous.
+- [ ] Monitor after the right choice: spo2 95
+
+**Step 2 (block plan-a)**
+
+- [ ] Question: Plan A : que faites-vous pour améliorer l'intubation ?
+- [ ] Wrong option (a real step, out of order): "Ventilation masque facial avec 2 personnes" [PLAN C, later block]
+- [ ] Wrong option (a real step, out of order): "Cricothyroïdotomie ou trachéostomie d'urgence par chirurgien/ne" [PLAN D, later block]
+- [ ] Result after the right choice: Position optimisée, bougie, manœuvre BURP : toujours impossible d'intuber. SpO2 90 %.
+- [ ] Monitor after the right choice: spo2 90, hr 100
+
+**Step 3 (block plan-b)**
+
+- [ ] Question: L'intubation a échoué. Que faites-vous ?
+- [ ] Wrong option (a real step, out of order): "Cricothyroïdotomie ou trachéostomie d'urgence par chirurgien/ne" [PLAN D, later block]
+- [ ] Wrong option (invented): "Faire encore 3 tentatives de laryngoscopie"
+- [ ] Result after the right choice: IGEL posé, mais la ventilation passe mal : pas de vraie courbe de CO2. SpO2 86 %.
+- [ ] Monitor after the right choice: spo2 86, etco2 8, hr 108
+
+**Step 4 (block plan-c)**
+
+- [ ] Question: La ventilation par IGEL ne marche pas. Que faites-vous ?
+- [ ] Wrong option (a real step, out of order): "Cricothyroïdotomie ou trachéostomie d'urgence par chirurgien/ne" [PLAN D, later block]
+- [ ] Wrong option (invented): "Tout retirer et attendre que le patient respire seul"
+- [ ] Result after the right choice: Ventilation au masque à 2 personnes avec Guedel : efficace. Courbe de CO2 présente, SpO2 94 %.
+- [ ] Monitor after the right choice: spo2 94, etco2 36, hr 96
+
+**Step 5 (block plan-c)**
+
+- [ ] Question: La ventilation au masque marche. Que faites-vous maintenant ?
+- [ ] Wrong option (a real step, out of order): "Cricothyroïdotomie ou trachéostomie d'urgence par chirurgien/ne" [PLAN D, later block]
+- [ ] Wrong option (invented): "Refaire une laryngoscopie directe tout de suite"
+- [ ] Result after the right choice: Vous continuez la ventilation au masque et laissez le patient se réveiller. Plan D pas nécessaire.
+- [ ] Monitor after the right choice: spo2 97
+
+### laryngospasme-pediatrie-01 – Laryngospasme en pédiatrie (`content/scenarios/laryngospasme-pediatrie-01.json`)
+
+- [ ] **Title:** Laryngospasme à l'induction
+- [ ] **Patient:** Garçon, 4 ans, 16 kg (child: per-kg doses are calculated)
+- [ ] **Setting:** Bloc opératoire. Induction inhalatoire au masque pour une cure de hernie inguinale.
+- [ ] **Story:** L'enfant s'endort. Pendant que vous posez la voie veineuse, il fait un bruit aigu (stridor), puis plus rien : le thorax bouge mais aucun air ne passe.
+- [ ] **Monitor at start:** hr 132, sys 95, dia 55, spo2 91, etco2 0
+- [ ] **Each wrong choice:** spo2 -5, hr -6, +20 s on the clock
+- [ ] **Alarm limits for this case:** hr low 90/70 high 160/180; sys low 75/65
+
+**Step 1 (block o2)**
+
+- [ ] Question: SpO2 91 % et en baisse, pas de courbe de CO2. Que faites-vous en premier ?
+- [ ] Wrong option (a real step, out of order): "Propofol 1-2mg/kg" [D, later block]
+- [ ] Wrong option (a real step, out of order): "Intubation si pas d'amélioration" [E, later block]
+- [ ] Wrong option (invented): "Enlever le masque pour laisser l'enfant respirer l'air de la salle"
+- [ ] Result after the right choice: Oxygène à 100 %, aide appelée, le chirurgien arrête. Toujours pas d'air qui passe.
+- [ ] Monitor after the right choice: spo2 87
+
+**Step 2 (block a)**
+
+- [ ] Question: Que faites-vous pour libérer les voies aériennes ?
+- [ ] Wrong option (a real step, out of order): "Propofol 1-2mg/kg" [D, later block]
+- [ ] Wrong option (a real step, out of order): "Décompression gastrique avec sonde" [E, later block]
+- [ ] Result after the right choice: Subluxation de la mâchoire et forte pression derrière l'angle de la mandibule.
+- [ ] Monitor after the right choice: spo2 85
+
+**Step 3 (block b)**
+
+- [ ] Question: Et ensuite ?
+- [ ] Wrong option (a real step, out of order): "Intubation si pas d'amélioration" [E, later block]
+- [ ] Wrong option (invented): "Attendre que le spasme cède tout seul"
+- [ ] Result after the right choice: Ventilation en pression positive : un peu d'air passe, petite courbe de CO2. La SpO2 ne remonte pas.
+- [ ] Monitor after the right choice: spo2 82, etco2 18, hr 118
+
+**Step 4 (block d)**
+
+- [ ] Question: Le spasme continue. Que faites-vous ?
+- [ ] Wrong option (a real step, out of order): "Intubation si pas d'amélioration" [E, later block]
+- [ ] Wrong option (invented): "Retirer le masque et stimuler l'enfant pour le réveiller"
+- [ ] Result after the right choice: Propofol donné. Le spasme cède à moitié, mais la SpO2 reste basse et la FC baisse.
+- [ ] Monitor after the right choice: spo2 78, hr 72, etco2 22
+
+**Step 5 (block e)**
+
+- [ ] Question: Pas d'amélioration, FC 72 (bradycardie pour son âge). Que faites-vous ?
+- [ ] Wrong option (invented): "Continuer à attendre au masque"
+- [ ] Wrong option (invented): "Réveiller l'enfant et reporter l'intervention"
+- [ ] Result after the right choice: Atropine, intubation, sonde gastrique. La SpO2 remonte à 97 %, FC 125.
+- [ ] Monitor after the right choice: spo2 97, hr 125, etco2 38
+
+### rachianesthesie-totale-01 – Rachianesthésie totale (`content/scenarios/rachianesthesie-totale-01.json`)
+
+- [ ] **Title:** Rachianesthésie pour césarienne
+- [ ] **Patient:** Femme, 29 ans, à terme, 68 kg
+- [ ] **Setting:** Bloc opératoire. Rachianesthésie pour césarienne programmée. Patiente consciente.
+- [ ] **Story:** Trois minutes après l'injection de la rachianesthésie, la patiente vous regarde, inquiète. Sa voix est très faible.
+- [ ] **Monitor at start:** hr 58, sys 82, dia 44, spo2 94
+- [ ] **Each wrong choice:** spo2 -3, sys -5, dia -3, hr -4, +30 s on the clock
+
+**Step 1 (block anticiper)**
+
+- [ ] Question: Quels signes doivent vous faire penser à une rachianesthésie totale ?
+- [ ] Wrong option (invented): "La patiente a des frissons et des nausées"
+- [ ] Wrong option (invented): "La patiente sent encore le froid au niveau des pieds"
+- [ ] Result after the right choice: Elle dit qu'elle a du mal à parler et à respirer. Elle est angoissée.
+- [ ] Monitor after the right choice: spo2 92, hr 54, sys 78, dia 42
+
+**Step 2 (block o2)**
+
+- [ ] Question: Que faites-vous en premier ?
+- [ ] Wrong option (a real step, out of order): "Se préparer pour une éventuelle césarienne en urgence" [C, later block]
+- [ ] Wrong option (a real step, out of order): "Si besoin d'intubation, envisager la sédation" [D, later block]
+- [ ] Wrong option (invented): "Attendre 5 minutes pour voir si les signes passent"
+- [ ] Result after the right choice: Oxygène à 100 %, aide appelée, table inclinée tête plus haute que les pieds. Elle respire de moins en moins.
+- [ ] Monitor after the right choice: spo2 90
+
+**Step 3 (block ab)**
+
+- [ ] Question: Elle respire très faiblement. Que faites-vous ?
+- [ ] Wrong option (a real step, out of order): "Si besoin d'intubation, envisager la sédation" [D, later block]
+- [ ] Wrong option (a real step, out of order): "S'attendre à continuer la ventilation jusqu'à l'anesthésie se léger (environ > 30 min)" [E, later block]
+- [ ] Result after the right choice: Ventilation assistée par AMBU avec Guedel : le thorax se soulève, la SpO2 remonte.
+- [ ] Monitor after the right choice: spo2 96
+
+**Step 4 (block c)**
+
+- [ ] Question: FC 50, PA 72/38. Que faites-vous ?
+- [ ] Wrong option (a real step, out of order): "Si arrêt cardiaque, commencer réanimation" [C, same block]
+- [ ] Wrong option (a real step, out of order): "Si besoin d'intubation, envisager la sédation" [D, later block]
+- [ ] Wrong option (invented): "Arrêter le remplissage pour éviter l'œdème pulmonaire"
+- [ ] Result after the right choice: Atropine, éphédrine, remplissage rapide. FC 76, PA 96/54.
+- [ ] Monitor after the right choice: hr 76, sys 96, dia 54
+
+**Step 5 (block c)**
+
+- [ ] Question: Et pour la patiente et le bébé, que faites-vous aussi ?
+- [ ] Wrong option (a real step, out of order): "Si arrêt cardiaque, commencer réanimation" [C, same block]
+- [ ] Wrong option (a real step, out of order): "S'attendre à continuer la ventilation jusqu'à l'anesthésie se léger (environ > 30 min)" [E, later block]
+- [ ] Result after the right choice: Décubitus latéral gauche. L'équipe se prépare pour une césarienne en urgence.
+- [ ] Monitor after the right choice: sys 102, dia 58
+
+**Step 6 (block d)**
+
+- [ ] Question: Il faut intuber pour protéger ses voies aériennes. Que faites-vous ?
+- [ ] Wrong option (a real step, out of order): "S'attendre à continuer la ventilation jusqu'à l'anesthésie se léger (environ > 30 min)" [E, later block]
+- [ ] Wrong option (invented): "Intuber sans rien donner : elle est déjà paralysée"
+- [ ] Result after the right choice: Sédation, puis intubation. Ventilation contrôlée.
+- [ ] Monitor after the right choice: spo2 99
+
+**Step 7 (block e)**
+
+- [ ] Question: Combien de temps faudra-t-il continuer la ventilation ?
+- [ ] Wrong option (invented): "Extuber dès la fin de la césarienne"
+- [ ] Wrong option (invented): "Arrêter la ventilation dès que la SpO2 est normale"
+- [ ] Result after the right choice: Ventilation poursuivie jusqu'à ce que la rachianesthésie s'estompe.
 - [ ] Monitor after the right choice: (no change)

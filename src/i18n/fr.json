@@ -68,5 +68,6 @@
   "print.foot": "Mise à jour oct 2022 · orthographe corrigée {date}",
   "print.title": "Les 6 algorithmes (PDF)",
   "print.button": "Imprimer ou enregistrer en PDF",
-  "print.download": "Télécharger le PDF des algorithmes"
+  "print.download": "Télécharger le PDF des algorithmes",
+  "end.notInCase": "Pas nécessaire dans ce cas"
 }

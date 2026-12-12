@@ -6,7 +6,7 @@ import { load, save } from '../store.js';
 // Traces are drawn on small canvases with a sweep bar, like a real monitor. Light enough for cheap phones:
 // one requestAnimationFrame loop, paused when the page is hidden; still traces if reduced motion is on.
 
-function level(key, v) {
+function levelIn(S, key, v) {
   const s = S[key]; if (!s || v == null) return 0;
   if ((s.low && v <= s.low[1]) || (s.high && v >= s.high[1])) return 2;
   if ((s.low && v <= s.low[0]) || (s.high && v >= s.high[0])) return 1;
@@ -37,7 +37,10 @@ const ROWS = {
 };
 const NAMES = { hr: 'FC', spo2: 'SpO2', etco2: 'EtCO2', sys: 'PA' };
 
-export function createMonitor(root, show) {
+// alarms: optional per-scenario limits (e.g. for a child), same shape as content/monitor.json
+export function createMonitor(root, show, alarms) {
+  const A = { ...S, ...(alarms || {}) };
+  const level = (key, val) => levelIn(A, key, val);
   let v = {}, raf = 0, last = 0, beepOn = load('beep', false), ac = null;
   const waves = show.filter((k) => ROWS[k]);
   const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -130,7 +133,7 @@ export function createMonitor(root, show) {
       .map((k) => ({ k, L: level(k, v[k]) })).filter((a) => a.L).sort((a, b) => b.L - a.L)[0];
     const bar = root.querySelector('.mon-alarm');
     if (al) {
-      const s = S[al.k], high = s.high && v[al.k] >= s.high[0];
+      const s = A[al.k], high = s.high && v[al.k] >= s.high[0];
       bar.textContent = `${al.L === 2 ? '*** ' : '** '}${NAMES[al.k]} ${v[al.k]} ${high ? 'HAUTE' : 'BASSE'}`;
       bar.dataset.level = al.L;
     } else { bar.textContent = ''; bar.dataset.level = 0; }

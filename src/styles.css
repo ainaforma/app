@@ -146,7 +146,9 @@ h1.page{font:700 26px/1.1 var(--cond);text-transform:uppercase;letter-spacing:.0
 .simbody h2{margin:20px 0 10px;font:700 20px var(--cond);text-transform:uppercase;letter-spacing:.04em;padding-bottom:6px;border-bottom:3px solid var(--ink)}
 .debrief-item{margin:0 0 14px}
 .st{margin:2px 0 0 84px;font:700 15px var(--cond);letter-spacing:.04em;text-transform:uppercase}
-.st.ok{color:var(--ok)} .st.bad{color:var(--bad)}
+.st.ok{color:var(--ok)} .st.bad{color:var(--bad)} .st.none{color:var(--muted)}
+.debrief-item .q{margin:8px 0 0 84px;font-style:italic}
+.opt-callout{display:block;color:var(--red);font:700 15px/1.25 var(--cond);letter-spacing:.02em}
 .debrief-item .small{margin-left:84px}
 .debrief-item ul.small{margin-top:2px;padding-left:20px}
 

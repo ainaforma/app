@@ -13,6 +13,7 @@ for (const { file, data: s } of readAll('scenarios')) {
   out += `- [ ] **Title:** ${s.title}\n- [ ] **Patient:** ${s.patient.label}, ${s.patient.weightKg} kg${s.patient.child ? ' (child: per-kg doses are calculated)' : ''}\n`;
   out += `- [ ] **Setting:** ${s.setting}\n- [ ] **Story:** ${s.story}\n- [ ] **Monitor at start:** ${v(s.monitor.start)}\n`;
   out += `- [ ] **Each wrong choice:** ${v(s.wrong && s.wrong.change)}, +${(s.wrong && s.wrong.seconds) || 0} s on the clock\n`;
+  if (s.monitor.alarms) out += `- [ ] **Alarm limits for this case:** ${Object.entries(s.monitor.alarms).map(([k, x]) => `${k} ${x.low ? 'low ' + x.low.join('/') : ''}${x.high ? ' high ' + x.high.join('/') : ''}`).join('; ')}\n`;
   (s.steps || []).forEach((st, i) => {
     out += `\n**Step ${i + 1} (block ${st.block})**\n\n- [ ] Question: ${st.prompt}\n`;
     for (const o of st.options) {

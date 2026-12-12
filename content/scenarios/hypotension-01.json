@@ -1,0 +1,96 @@
+{
+  "id": "hypotension-01",
+  "algorithm": "hypotension",
+  "order": 2,
+  "title": "Bradycardie et hypotension pendant une laparotomie",
+  "patient": { "label": "Homme, 52 ans", "weightKg": 70, "child": false },
+  "setting": "Bloc opératoire. Anesthésie générale, patient intubé et ventilé.",
+  "story": "Laparotomie pour une hernie étranglée. La chirurgienne tire sur le mésentère pour sortir l'intestin. Le moniteur sonne.",
+  "monitor": {
+    "show": ["hr", "bp", "spo2", "etco2"],
+    "start": { "hr": 44, "sys": 72, "dia": 40, "spo2": 97, "etco2": 34 }
+  },
+  "wrong": { "change": { "sys": -5, "dia": -3, "hr": -2 }, "seconds": 30 },
+  "steps": [
+    {
+      "block": "pouls",
+      "prompt": "FC 44, PA 72/40. Que faites-vous en premier ?",
+      "options": [
+        { "steps": ["pouls-1", "pouls-2", "pouls-3"], "correct": true },
+        { "steps": ["d-1"] },
+        { "steps": ["e-1c"] },
+        { "text": "Demander à la chirurgienne de se dépêcher de finir" }
+      ],
+      "result": "Pouls radial lent et faible, pouls carotidien présent. Oxygène à 100 %. Une collègue arrive.",
+      "after": { "spo2": 99 }
+    },
+    {
+      "block": "a",
+      "prompt": "Quelle est l'étape suivante ?",
+      "options": [
+        { "steps": ["a-1"], "correct": true },
+        { "steps": ["d-1"] },
+        { "text": "Changer le brassard de tension de bras" }
+      ],
+      "result": "La sonde endotrachéale est bien en place et dégagée.",
+      "after": {}
+    },
+    {
+      "block": "b",
+      "prompt": "Et ensuite ?",
+      "options": [
+        { "steps": ["b-1"], "correct": true },
+        { "steps": ["c-5"] },
+        { "steps": ["e-1b"] },
+        { "text": "Arrêter la ventilation pour mieux écouter le cœur" }
+      ],
+      "result": "Murmure vésiculaire symétrique, fréquence normale, pas de bruits anormaux. SpO2 99 %, EtCO2 34.",
+      "after": {}
+    },
+    {
+      "block": "c",
+      "prompt": "FC toujours à 44, PA 72/40. Que faites-vous ?",
+      "options": [
+        { "steps": ["c-1"], "correct": true },
+        { "steps": ["c-5"] },
+        { "steps": ["d-1"] },
+        { "text": "Attendre que la chirurgienne ait fini de tirer" }
+      ],
+      "result": "Atropine donnée. La chirurgienne arrête de tirer. FC 76, mais PA encore basse : 86/48.",
+      "after": { "hr": 76, "sys": 86, "dia": 48 }
+    },
+    {
+      "block": "c",
+      "prompt": "FC 76, PA 86/48. Que faites-vous maintenant ?",
+      "options": [
+        { "steps": ["c-2"], "correct": true },
+        { "steps": ["c-5"] },
+        { "text": "Rien : la fréquence cardiaque est normale, c'est suffisant" }
+      ],
+      "result": "Éphédrine, tête un peu basse, bolus de 500 ml. PA 108/64.",
+      "after": { "hr": 80, "sys": 108, "dia": 64 }
+    },
+    {
+      "block": "d",
+      "prompt": "La tension remonte. Quelle est l'étape suivante ?",
+      "options": [
+        { "steps": ["d-1"], "correct": true },
+        { "steps": ["e-1c"] },
+        { "text": "Réveiller le patient tout de suite" }
+      ],
+      "result": "Profondeur d'anesthésie et analgésie adéquates.",
+      "after": {}
+    },
+    {
+      "block": "e",
+      "prompt": "Exclure les causes. FC lente et PA basse juste quand la chirurgienne a tiré sur le mésentère. Quelle cause est la plus probable ?",
+      "options": [
+        { "steps": ["e-1a"], "correct": true },
+        { "steps": ["e-1b"] },
+        { "steps": ["e-1c"] }
+      ],
+      "result": "Cause identifiée : réaction vagale à la stimulation chirurgicale (cause chirurgicale).",
+      "after": {}
+    }
+  ]
+}

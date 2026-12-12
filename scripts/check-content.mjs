@@ -29,7 +29,12 @@ for (const { file, data: s } of scens) {
     if (correct.length !== 1) errors.push(`${where}: needs exactly one correct option`);
     if ((st.options || []).length < 2 || st.options.length > 4) errors.push(`${where}: needs 2 to 4 options`);
     for (const o of st.options || []) {
-      if (!o.text && !o.steps) errors.push(`${where}: option needs "steps" or "text"`);
+      if (!o.text && !o.steps && !o.callout) errors.push(`${where}: option needs "steps", "callout" or "text"`);
+      if (o.callout) {
+        const cb = a.blocks.find((b) => b.id === o.callout);
+        if (!cb || !cb.callout) errors.push(`${where}: block "${o.callout}" has no callout`);
+        else if (o.correct && cb.id !== st.block) errors.push(`${where}: correct callout must belong to block "${st.block}"`);
+      }
       if (o.correct && o.text) errors.push(`${where}: the correct option must quote the algorithm ("steps"), not free text`);
       for (const ref of o.steps || []) {
         const f = findStep(a, ref);

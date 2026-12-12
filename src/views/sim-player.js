@@ -21,16 +21,19 @@ export function mountSimulation(root, id) {
       <span class="simname">${esc(algo.title)}</span>
       <span class="clock"><b id="clock">0:00</b></span>
     </div><div id="mon"></div><div id="body" class="simbody"></div>`;
-  const mon = createMonitor(root.querySelector('#mon'), sc.monitor.show);
+  const mon = createMonitor(root.querySelector('#mon'), sc.monitor.show, sc.monitor.alarms);
   const body = root.querySelector('#body');
 
+  function calloutOf(id) { return (algo.blocks.find((b) => b.id === id) || {}).callout || ''; }
   function optionHtml(opt) {
     if (opt.text) return esc(opt.text);
+    if (opt.callout) return `<span class="opt-callout">${esc(calloutOf(opt.callout))}</span>`;
     const steps = opt.steps.map((s) => findStep(algo, s).step);
     if (steps.length === 1) return stepHtml(steps[0], patient);
     return '<ul>' + steps.map((s) => `<li>${stepHtml(s, patient)}</li>`).join('') + '</ul>';
   }
   function optionLabel(opt) { // plain text for the debrief
+    if (opt.callout) return calloutOf(opt.callout);
     return opt.text || opt.steps.map((s) => findStep(algo, s).step.text).join(' ; ');
   }
   function blockOf(step) { return algo.blocks.find((b) => b.id === step.block); }
@@ -136,20 +139,20 @@ export function mountSimulation(root, id) {
   }
 
   function renderEnd(score, total, time) {
+    // every block of the algorithm, with each question asked about it (a block can have several, or none)
     const rows = algo.blocks.map((b) => {
-      const k = sc.steps.findIndex((s) => s.block === b.id);
-      let status = '';
-      if (k >= 0) {
-        const l = log[k];
-        status = l.wrong.length === 0
+      const ks = sc.steps.map((s, k) => (s.block === b.id ? k : -1)).filter((k) => k >= 0);
+      const status = !ks.length ? `<p class="st none">${esc(t('end.notInCase'))}</p>` : ks.map((k) => {
+        const l = log[k], q = ks.length > 1 ? `<p class="small q">${esc(sc.steps[k].prompt)}</p>` : '';
+        return q + (l.wrong.length === 0
           ? `<p class="st ok">✓ ${esc(t('end.firstTry'))}</p>`
           : `<p class="st bad">✗ ${esc(t('end.afterWrong', { n: l.wrong.length }))}</p>
-             <p class="small">${esc(t('end.yourWrong'))}</p><ul class="small">${l.wrong.map((w) => `<li>${esc(w)}</li>`).join('')}</ul>`;
-      }
+             <p class="small">${esc(t('end.yourWrong'))}</p><ul class="small">${l.wrong.map((w) => `<li>${esc(w)}</li>`).join('')}</ul>`);
+      }).join('');
       return `<div class="debrief-item">${blockHtml(b, patient)}${status}</div>`;
     }).join('');
     const kg = patient.child ? `?kg=${encodeURIComponent(patient.weightKg)}` : '';
-    const strip = sc.steps.map((st, k) => `<span class="ch ${log[k].wrong.length ? 'bad' : 'ok'}">${labelHtml(blockOf(st).label)}</span>`).join('');
+    const strip = sc.steps.map((st, k) => `<span class="ch ${log[k].wrong.length ? 'bad' : 'ok'}"><span>${labelHtml(blockOf(st).label)}</span></span>`).join('');
     body.innerHTML = `
       <p class="kicker">${esc(t('end.title'))}</p>
       <div class="score">

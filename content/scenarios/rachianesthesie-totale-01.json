@@ -1,0 +1,95 @@
+{
+  "id": "rachianesthesie-totale-01",
+  "algorithm": "rachianesthesie-totale",
+  "order": 3,
+  "title": "Rachianesthésie pour césarienne",
+  "patient": { "label": "Femme, 29 ans, à terme", "weightKg": 68, "child": false },
+  "setting": "Bloc opératoire. Rachianesthésie pour césarienne programmée. Patiente consciente.",
+  "story": "Trois minutes après l'injection de la rachianesthésie, la patiente vous regarde, inquiète. Sa voix est très faible.",
+  "monitor": {
+    "show": ["hr", "bp", "spo2"],
+    "start": { "hr": 58, "sys": 82, "dia": 44, "spo2": 94 }
+  },
+  "wrong": { "change": { "spo2": -3, "sys": -5, "dia": -3, "hr": -4 }, "seconds": 30 },
+  "steps": [
+    {
+      "block": "anticiper",
+      "prompt": "Quels signes doivent vous faire penser à une rachianesthésie totale ?",
+      "options": [
+        { "steps": ["anticiper-1"], "correct": true },
+        { "text": "La patiente a des frissons et des nausées" },
+        { "text": "La patiente sent encore le froid au niveau des pieds" }
+      ],
+      "result": "Elle dit qu'elle a du mal à parler et à respirer. Elle est angoissée.",
+      "after": { "spo2": 92, "hr": 54, "sys": 78, "dia": 42 }
+    },
+    {
+      "block": "o2",
+      "prompt": "Que faites-vous en premier ?",
+      "options": [
+        { "steps": ["o2-1", "o2-2", "o2-3"], "correct": true },
+        { "steps": ["c-5"] },
+        { "steps": ["d-1"] },
+        { "text": "Attendre 5 minutes pour voir si les signes passent" }
+      ],
+      "result": "Oxygène à 100 %, aide appelée, table inclinée tête plus haute que les pieds. Elle respire de moins en moins.",
+      "after": { "spo2": 90 }
+    },
+    {
+      "block": "ab",
+      "prompt": "Elle respire très faiblement. Que faites-vous ?",
+      "options": [
+        { "steps": ["ab-1"], "correct": true },
+        { "steps": ["d-1"] },
+        { "steps": ["e-1"] }
+      ],
+      "result": "Ventilation assistée par AMBU avec Guedel : le thorax se soulève, la SpO2 remonte.",
+      "after": { "spo2": 96 }
+    },
+    {
+      "block": "c",
+      "prompt": "FC 50, PA 72/38. Que faites-vous ?",
+      "options": [
+        { "steps": ["c-1", "c-2", "c-3"], "correct": true },
+        { "steps": ["c-6"] },
+        { "steps": ["d-1"] },
+        { "text": "Arrêter le remplissage pour éviter l'œdème pulmonaire" }
+      ],
+      "result": "Atropine, éphédrine, remplissage rapide. FC 76, PA 96/54.",
+      "after": { "hr": 76, "sys": 96, "dia": 54 }
+    },
+    {
+      "block": "c",
+      "prompt": "Et pour la patiente et le bébé, que faites-vous aussi ?",
+      "options": [
+        { "steps": ["c-4", "c-5"], "correct": true },
+        { "steps": ["c-6"] },
+        { "steps": ["e-1"] }
+      ],
+      "result": "Décubitus latéral gauche. L'équipe se prépare pour une césarienne en urgence.",
+      "after": { "sys": 102, "dia": 58 }
+    },
+    {
+      "block": "d",
+      "prompt": "Il faut intuber pour protéger ses voies aériennes. Que faites-vous ?",
+      "options": [
+        { "steps": ["d-1"], "correct": true },
+        { "steps": ["e-1"] },
+        { "text": "Intuber sans rien donner : elle est déjà paralysée" }
+      ],
+      "result": "Sédation, puis intubation. Ventilation contrôlée.",
+      "after": { "spo2": 99 }
+    },
+    {
+      "block": "e",
+      "prompt": "Combien de temps faudra-t-il continuer la ventilation ?",
+      "options": [
+        { "steps": ["e-1"], "correct": true },
+        { "text": "Extuber dès la fin de la césarienne" },
+        { "text": "Arrêter la ventilation dès que la SpO2 est normale" }
+      ],
+      "result": "Ventilation poursuivie jusqu'à ce que la rachianesthésie s'estompe.",
+      "after": {}
+    }
+  ]
+}

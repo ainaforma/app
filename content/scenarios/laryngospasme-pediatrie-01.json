@@ -1,0 +1,76 @@
+{
+  "id": "laryngospasme-pediatrie-01",
+  "algorithm": "laryngospasme-pediatrie",
+  "order": 4,
+  "title": "Laryngospasme à l'induction",
+  "patient": { "label": "Garçon, 4 ans", "weightKg": 16, "child": true },
+  "setting": "Bloc opératoire. Induction inhalatoire au masque pour une cure de hernie inguinale.",
+  "story": "L'enfant s'endort. Pendant que vous posez la voie veineuse, il fait un bruit aigu (stridor), puis plus rien : le thorax bouge mais aucun air ne passe.",
+  "monitor": {
+    "show": ["hr", "spo2", "etco2", "bp"],
+    "start": { "hr": 132, "sys": 95, "dia": 55, "spo2": 91, "etco2": 0 },
+    "alarms": {
+      "hr": { "low": [90, 70], "high": [160, 180] },
+      "sys": { "low": [75, 65] }
+    }
+  },
+  "wrong": { "change": { "spo2": -5, "hr": -6 }, "seconds": 20 },
+  "steps": [
+    {
+      "block": "o2",
+      "prompt": "SpO2 91 % et en baisse, pas de courbe de CO2. Que faites-vous en premier ?",
+      "options": [
+        { "steps": ["o2-1", "o2-2", "o2-3"], "correct": true },
+        { "steps": ["d-1"] },
+        { "steps": ["e-1"] },
+        { "text": "Enlever le masque pour laisser l'enfant respirer l'air de la salle" }
+      ],
+      "result": "Oxygène à 100 %, aide appelée, le chirurgien arrête. Toujours pas d'air qui passe.",
+      "after": { "spo2": 87 }
+    },
+    {
+      "block": "a",
+      "prompt": "Que faites-vous pour libérer les voies aériennes ?",
+      "options": [
+        { "steps": ["a-1", "a-2"], "correct": true },
+        { "steps": ["d-1"] },
+        { "steps": ["e-2"] }
+      ],
+      "result": "Subluxation de la mâchoire et forte pression derrière l'angle de la mandibule.",
+      "after": { "spo2": 85 }
+    },
+    {
+      "block": "b",
+      "prompt": "Et ensuite ?",
+      "options": [
+        { "steps": ["b-1", "b-2"], "correct": true },
+        { "steps": ["e-1"] },
+        { "text": "Attendre que le spasme cède tout seul" }
+      ],
+      "result": "Ventilation en pression positive : un peu d'air passe, petite courbe de CO2. La SpO2 ne remonte pas.",
+      "after": { "spo2": 82, "etco2": 18, "hr": 118 }
+    },
+    {
+      "block": "d",
+      "prompt": "Le spasme continue. Que faites-vous ?",
+      "options": [
+        { "steps": ["d-1"], "correct": true },
+        { "steps": ["e-1"] },
+        { "text": "Retirer le masque et stimuler l'enfant pour le réveiller" }
+      ],
+      "result": "Propofol donné. Le spasme cède à moitié, mais la SpO2 reste basse et la FC baisse.",
+      "after": { "spo2": 78, "hr": 72, "etco2": 22 }
+    },
+    {
+      "block": "e",
+      "prompt": "Pas d'amélioration, FC 72 (bradycardie pour son âge). Que faites-vous ?",
+      "options": [
+        { "steps": ["e-1", "e-2", "e-3"], "correct": true },
+        { "text": "Continuer à attendre au masque" },
+        { "text": "Réveiller l'enfant et reporter l'intervention" }
+      ],
+      "result": "Atropine, intubation, sonde gastrique. La SpO2 remonte à 97 %, FC 125.",
+      "after": { "spo2": 97, "hr": 125, "etco2": 38 }
+    }
+  ]
+}

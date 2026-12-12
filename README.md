@@ -20,3 +20,12 @@ npm run build && npm run preview   # the real offline build, http://localhost:41
 Offline mode and "Ajouter à l'écran d'accueil" need HTTPS, so on a phone they work on the GitHub Pages site, not over the LAN.
 
 No backend, no logins, no analytics. Progress is stored only on the phone.
+
+## Publishing
+
+Every push to `main` runs `.github/workflows/deploy.yml`: it installs, checks the content, builds and publishes to
+https://mandritsara.github.io/anesthesie/ (about 2 minutes). Phones pick up the new version the next time they are online.
+
+One-time setting: repository **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+
+The source PDF in `sources/` is not in the repository (see `.gitignore`).

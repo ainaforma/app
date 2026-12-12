@@ -1,0 +1,73 @@
+{
+  "id": "hemorragie-grave-01",
+  "algorithm": "hemorragie-grave",
+  "order": 5,
+  "title": "Hémorragie pendant une césarienne",
+  "patient": { "label": "Femme, 26 ans", "weightKg": 60, "child": false },
+  "setting": "Bloc opératoire. Césarienne sous rachianesthésie, patiente consciente.",
+  "story": "Le bébé va bien. Mais l'utérus ne se contracte pas : le chirurgien annonce environ 1,8 litre de sang perdu, et ça continue.",
+  "monitor": {
+    "show": ["hr", "bp", "spo2"],
+    "start": { "hr": 128, "sys": 84, "dia": 48, "spo2": 96 }
+  },
+  "wrong": { "change": { "hr": 6, "sys": -6, "dia": -4 }, "seconds": 45 },
+  "steps": [
+    {
+      "block": "o2",
+      "prompt": "Pertes > 1,5 litre, FC 128, PA 84/48. Que faites-vous en premier ?",
+      "options": [
+        { "steps": ["o2-1", "o2-2"], "correct": true },
+        { "steps": ["medicament-1"] },
+        { "steps": ["transfusion-1"] },
+        { "text": "Attendre la fin de l'intervention pour mesurer les pertes" }
+      ],
+      "result": "Oxygène à 100 %. Une collègue arrive.",
+      "after": { "spo2": 99 }
+    },
+    {
+      "block": "stabiliser",
+      "prompt": "Quelle est l'étape suivante ?",
+      "options": [
+        { "steps": ["stabiliser-1", "stabiliser-2"], "correct": true },
+        { "steps": ["rechauffement-1"] },
+        { "steps": ["medicament-2"] },
+        { "text": "Ralentir la perfusion pour ne pas diluer le sang" }
+      ],
+      "result": "Le cathéter fonctionne, un deuxième cathéter 18 G est posé. Flacon pressé, éphédrine donnée. PA 92/52.",
+      "after": { "hr": 122, "sys": 92, "dia": 52 }
+    },
+    {
+      "block": "transfusion",
+      "prompt": "Et ensuite ?",
+      "options": [
+        { "steps": ["transfusion-1"], "correct": true },
+        { "steps": ["medicament-2"] },
+        { "text": "Attendre le résultat de l'hémoglobine avant d'appeler le labo" }
+      ],
+      "result": "Le labo est prévenu : sang en urgence.",
+      "after": {}
+    },
+    {
+      "block": "rechauffement",
+      "prompt": "La patiente tremble et a froid. Que faites-vous ?",
+      "options": [
+        { "steps": ["rechauffement-1"], "correct": true },
+        { "steps": ["medicament-2"] },
+        { "text": "Mettre le climatiseur plus fort pour le confort de l'équipe" }
+      ],
+      "result": "Couverture chaude, climatiseur éteint, sérums réchauffés, bouillottes. Température surveillée.",
+      "after": { "hr": 116, "sys": 96, "dia": 56 }
+    },
+    {
+      "block": "medicament",
+      "prompt": "Quels médicaments envisager ?",
+      "options": [
+        { "steps": ["medicament-1", "medicament-2"], "correct": true },
+        { "text": "Donner le calcium avant de commencer la transfusion" },
+        { "text": "Aucun médicament : seul le sang compte" }
+      ],
+      "result": "Acide tranexamique donné. Calcium prévu après la transfusion. Le saignement ralentit.",
+      "after": { "hr": 108, "sys": 102, "dia": 60 }
+    }
+  ]
+}
