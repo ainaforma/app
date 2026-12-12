@@ -7,7 +7,8 @@
     "build": "node scripts/check-content.mjs && vite build",
     "preview": "vite preview --host",
     "review": "node scripts/review.mjs",
-    "check": "node scripts/check-content.mjs"
+    "check": "node scripts/check-content.mjs",
+    "pdf": "node scripts/check-content.mjs && node scripts/pdf.mjs"
   },
   "devDependencies": {
     "vite": "^8.4.2",

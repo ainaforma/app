@@ -29,6 +29,12 @@ No word, drug, dose or order was changed beyond these.
 - **Hémorragie grave:** Verifier le catheter veineuse → Vérifier le cathéter veineux; d'autre catheter → d'autre cathéter; verte → vert; un couverture → une couverture; eteindre l'acclimatiseur → éteindre le climatiseur; rechauffer IV serum dans l'eau chaud → Réchauffer IV sérum dans l'eau chaude; bouillotte → bouillottes; le temperature → la température; MEDICAMENT → MÉDICAMENT; d'administration → l'administration; 5 minute → 5 minutes.
 - **Intubation difficile:** approacher → approcher; Laryngoscopy → Laryngoscopie.
 
+## 2b. The corrected PDF (`public/algorithmes-hvmm.pdf`)
+
+- [ ] Same text as the app cards: the original wording with only the spelling fixes in section 2. The possible errors in section 1 are **not** corrected in it.
+- [ ] Footer reads "Mise à jour oct 2022 · orthographe corrigée 12/2026". Header as on the original.
+- [ ] Layout differs slightly from the original poster (same colours and order, simpler arrows).
+
 ## 3. Content written for the app (not in the PDF)
 
 Correct answers always quote the algorithm itself, so they are not listed. Everything below was written by Claude and needs checking.

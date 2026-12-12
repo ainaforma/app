@@ -35,6 +35,8 @@ One file per algorithm. It is used by both the reference card and the simulation
 - `dose.perKg` is `[lowest, highest]` per kg (use the same number twice for a single dose). The app shows weight × dose with no rounding, minimum or maximum. Doses are shown only in a scenario whose patient has `"child": true`, or on a card opened with `#/algo/<id>?kg=<weight>`.
 - `"childOnly": true` on a dose is a reminder that the adult dose is different (written in the text).
 
+**After changing an algorithm, run `npm run pdf`** (needs Google Chrome on the computer). It rebuilds `public/algorithmes-hvmm.pdf`, the printable version offered under "Algorithmes", so the PDF always matches the app. It stops without saving if a page no longer fits on A4.
+
 ## Scenario (`content/scenarios/<id>.json`)
 
 ```json

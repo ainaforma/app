@@ -1,33 +1,59 @@
 import { t } from '../i18n.js';
 import { esc } from '../util.js';
-import { sections } from '../content.js';
+import { sections, scenarios, algorithms, algorithm } from '../content.js';
 import { release } from '../release.js';
+import { load } from '../store.js';
+import { miniChev, labelHtml } from '../components/algo-card.js';
 
-const ICONS = {
-  simulations: '<path d="M3 12h4l2-5 4 10 2-5h6"/>',
-  algorithmes: '<path d="M6 3h12v18H6z"/><path d="M9 8h6M9 12h6M9 16h4"/>',
-  protocoles: '<path d="M7 3h10l2 3v15H5V3z"/>',
-  calculs: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M8 16h2M12 16h2"/>',
-  quiz: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/>'
+// A flat ECG trace for the top band (static SVG; a CSS sweep moves over it).
+const TRACE = (() => {
+  let d = 'M0 30', x = 0;
+  while (x < 600) { d += ` H${x + 30} l4 -4 l4 4 H${x + 44} l3 4 l5 -26 l5 30 l3 -8 H${x + 74} q8 -10 16 0 H${x + 100}`; x += 100; }
+  return d;
+})();
+
+const SECTIONS = {
+  simulations() {
+    const progress = load('progress', {});
+    const rows = scenarios.map((s) => {
+      const a = algorithm(s.algorithm), p = progress[s.id];
+      return `<a class="idx" href="#/sim/${esc(s.id)}">
+        ${miniChev(a ? a.order : '?')}
+        <span class="idx-t"><b>${esc(a ? a.title : s.algorithm)}</b><small>${esc(s.title)}</small></span>
+        <span class="idx-s ${p ? 'done' : ''}">${p ? `${p.best}/${p.total}` : esc(t('home.simulate'))}</span></a>`;
+    }).join('');
+    return { count: t('home.cases', { n: scenarios.length }), rows };
+  },
+  algorithmes() {
+    const rows = algorithms.map((a) => `<a class="idx" href="#/algo/${esc(a.id)}">
+        ${miniChev(a.order, 'ink')}
+        <span class="idx-t"><b>${esc(a.title)}</b><small>${a.blocks.map((b) => labelHtml(b.label)).join(' › ')}</small></span></a>`).join('');
+    return { count: t('home.cards', { n: algorithms.length }), rows };
+  }
 };
 
 export function home() {
-  const tiles = sections.filter((s) => s.visible).map((s) => `
-    <a class="tile" href="#/${s.id}">
-      <svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[s.id] || ''}</svg>
-      <span><b>${esc(t('section.' + s.id))}</b><small>${esc(t('section.' + s.id + '.desc'))}</small></span>
-    </a>`).join('');
+  const body = sections.filter((s) => s.visible && SECTIONS[s.id]).map((s) => {
+    const x = SECTIONS[s.id]();
+    return `<section class="hsec">
+      <h2><a href="#/${s.id}">${esc(t('section.' + s.id))}</a><span>${esc(x.count)}</span></h2>
+      <div class="idx-list">${x.rows}</div></section>`;
+  }).join('');
   const notes = release.notes.map((n) => `<li>${esc(n)}</li>`).join('');
   return `
-    <header class="hero">
-      <h1>${esc(t('app.name'))}</h1>
-      <p>${esc(t('app.hospital'))}</p>
+    <header class="band">
+      <svg class="trace" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true"><path d="${TRACE}"/></svg>
+      <div class="band-t">
+        <p class="band-k">HVMM · Mandritsara</p>
+        <h1>Anesthésie</h1>
+        <p class="band-s">${esc(t('home.sub'))}</p>
+      </div>
     </header>
-    <nav class="tiles">${tiles}</nav>
-    <section class="release">
-      <p class="ver">${esc(t('home.version', { version: release.version, date: release.date }))}</p>
+    ${body}
+    <footer class="foot">
+      <p class="ver">v${esc(release.version)} · ${esc(release.date)}</p>
       ${notes ? `<details><summary>${esc(t('home.whatsNew'))}</summary><ul>${notes}</ul></details>` : ''}
-      <p class="offline" id="offline" hidden>${esc(t('home.offlineReady'))}</p>
-    </section>
-    <p class="disclaimer">${esc(t('app.disclaimer'))}</p>`;
+      <p class="offline" id="offline" hidden>● ${esc(t('home.offlineReady'))}</p>
+      <p class="disclaimer">${esc(t('app.disclaimer'))}</p>
+    </footer>`;
 }

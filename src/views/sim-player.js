@@ -1,8 +1,8 @@
 import { t } from '../i18n.js';
 import { esc, mmss } from '../util.js';
 import { scenario as getScenario, algorithm as getAlgorithm, findStep } from '../content.js';
-import { stepHtml, blockHtml } from '../components/algo-card.js';
-import { monitorHtml } from '../components/monitor.js';
+import { stepHtml, blockHtml, labelHtml } from '../components/algo-card.js';
+import { createMonitor } from '../components/monitor.js';
 import { load, save } from '../store.js';
 
 const LIMITS = { hr: [0, 250], sys: [0, 250], dia: [0, 200], spo2: [0, 100], etco2: [0, 120] };
@@ -16,6 +16,13 @@ export function mountSimulation(root, id) {
 
   const patient = sc.patient;
   let vitals, idx, penalty, t0, timer, log, phase, order, tried;
+  root.innerHTML = `<div class="simbar">
+      <a href="#/simulations" class="quit">← ${esc(t('sim.quit'))}</a>
+      <span class="simname">${esc(algo.title)}</span>
+      <span class="clock"><b id="clock">0:00</b></span>
+    </div><div id="mon"></div><div id="body" class="simbody"></div>`;
+  const mon = createMonitor(root.querySelector('#mon'), sc.monitor.show);
+  const body = root.querySelector('#body');
 
   function optionHtml(opt) {
     if (opt.text) return esc(opt.text);
@@ -33,6 +40,8 @@ export function mountSimulation(root, id) {
   function start() {
     vitals = { ...sc.monitor.start };
     idx = 0; penalty = 0; t0 = 0; log = []; phase = 'intro';
+    clearInterval(timer); root.querySelector('#clock').textContent = '0:00';
+    mon.update(vitals);
     render();
   }
   function begin() {
@@ -56,12 +65,15 @@ export function mountSimulation(root, id) {
       Object.entries(step.after || {}).forEach(([k, v]) => { vitals[k] = v; });
       phase = 'result';
       log[idx].chosen = optionLabel(opt);
+      mon.update(vitals);
       render();
     } else {
       const w = sc.wrong || { change: {}, seconds: 30 };
       Object.entries(w.change || {}).forEach(([k, d]) => { vitals[k] = clamp(k, vitals[k] + d); });
       penalty += w.seconds || 0;
       log[idx].wrong.push(optionLabel(opt));
+      mon.update(vitals);
+      root.querySelector('#clock').textContent = mmss(elapsed());
       render(i);
     }
   }
@@ -81,52 +93,46 @@ export function mountSimulation(root, id) {
     renderEnd(score, total, time);
   }
 
-  function header() {
-    return `<div class="simbar">
-      <a href="#/simulations" class="quit">${esc(t('sim.quit'))}</a>
-      <span class="clock">${esc(t('sim.time'))} <b id="clock">${mmss(elapsed())}</b></span>
-    </div>${monitorHtml(sc.monitor.show, vitals)}`;
-  }
-
   function render(wrongIdx) {
     if (phase === 'intro') {
-      root.innerHTML = `${header()}
-        <h1 class="page">${esc(algo.title)}</h1>
+      body.innerHTML = `
+        <p class="kicker">${esc(t('sim.caseLabel'))}</p>
+        <h1 class="case-title">${esc(sc.title)}</h1>
         <div class="case">
           <p><b>${esc(t('sim.patient'))} :</b> ${esc(patient.label)}, ${esc(t('sim.weight', { kg: patient.weightKg }))}</p>
           <p><b>${esc(t('sim.setting'))} :</b> ${esc(sc.setting)}</p>
           <p><b>${esc(t('sim.story'))} :</b> ${esc(sc.story)}</p>
         </div>
         <button class="btn primary big" id="go">${esc(t('sim.start'))}</button>`;
-      root.querySelector('#go').onclick = begin;
+      body.querySelector('#go').onclick = begin;
       return;
     }
     const step = sc.steps[idx];
-    let body = `<p class="progress">${esc(t('sim.step', { n: idx + 1, total: sc.steps.length }))}</p>
+    let html = `<div class="stepline">${sc.steps.map((s2, k) => `<i class="${k < idx ? 'dn' : k === idx ? 'now' : ''}"></i>`).join('')}<span>${esc(t('sim.step', { n: idx + 1, total: sc.steps.length }))}</span></div>
       <p class="prompt">${esc(step.prompt)}</p>`;
     if (phase === 'question') {
-      body += `<div class="options">` + order.map((i) => {
+      html += `<div class="options">` + order.map((i) => {
         const o = step.options[i], used = tried.has(i);
         return `<button class="opt ${used ? 'no' : ''}" data-i="${i}" ${used ? 'disabled' : ''}>${optionHtml(o)}</button>`;
       }).join('') + `</div>`;
       if (wrongIdx != null) {
         const opt = step.options[wrongIdx], b = blockOf(step);
-        body += `<div class="feedback bad" role="alert"><b>${esc(t('sim.wrong'))}.</b>
+        html += `<div class="feedback bad" role="alert"><b>${esc(t('sim.wrong'))}.</b>
           ${opt.feedback ? `<p>${esc(opt.feedback)}</p>` : ''}
-          <p>${esc(t('sim.wrongNext', { label: b.label }))}</p>${blockHtml(b, patient, 'quote')}
+          <p>${t('sim.wrongNext', { label: labelHtml(b.label) })}</p>${blockHtml(b, patient, 'quote')}
           <p>${esc(t('sim.tryAgain'))}</p></div>`;
       }
     } else if (phase === 'result') {
       const opt = step.options.find((o) => o.correct);
-      body += `<div class="feedback good" role="status"><b>${esc(t('sim.correct'))}</b>
+      html += `<div class="feedback good" role="status"><b>${esc(t('sim.correct'))}</b>
         <div class="chosen">${optionHtml(opt)}</div>
         ${step.result ? `<p class="result">${esc(step.result)}</p>` : ''}</div>
         <button class="btn primary big" id="next">${esc(t(idx + 1 < sc.steps.length ? 'sim.continue' : 'sim.finish'))}</button>`;
     }
-    root.innerHTML = header() + body;
-    root.querySelectorAll('.opt').forEach((b) => { b.onclick = () => choose(+b.dataset.i); });
-    const nx = root.querySelector('#next'); if (nx) nx.onclick = next;
-    const fb = root.querySelector('.feedback'); if (fb) fb.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    body.innerHTML = html;
+    body.querySelectorAll('.opt').forEach((b) => { b.onclick = () => choose(+b.dataset.i); });
+    const nx = body.querySelector('#next'); if (nx) nx.onclick = next;
+    const fb = body.querySelector('.feedback'); if (fb) fb.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
 
   function renderEnd(score, total, time) {
@@ -143,11 +149,14 @@ export function mountSimulation(root, id) {
       return `<div class="debrief-item">${blockHtml(b, patient)}${status}</div>`;
     }).join('');
     const kg = patient.child ? `?kg=${encodeURIComponent(patient.weightKg)}` : '';
-    root.innerHTML = `${monitorHtml(sc.monitor.show, vitals)}
-      <h1 class="page">${esc(t('end.title'))} – ${esc(algo.title)}</h1>
-      <div class="score"><p class="big-score">${esc(t('end.score', { score, total }))}</p>
-        <p class="small">${esc(t('end.scoreNote'))}</p>
-        <p>${esc(t('end.time', { time: mmss(time) }))}</p></div>
+    const strip = sc.steps.map((st, k) => `<span class="ch ${log[k].wrong.length ? 'bad' : 'ok'}">${labelHtml(blockOf(st).label)}</span>`).join('');
+    body.innerHTML = `
+      <p class="kicker">${esc(t('end.title'))}</p>
+      <div class="score">
+        <div class="big-score"><strong>${score}</strong><span>/${total}</span></div>
+        <div><p class="time">${esc(t('end.time', { time: mmss(time) }))}</p><p class="small">${esc(t('end.scoreNote'))}</p></div>
+      </div>
+      <div class="chev-strip">${strip}</div>
       <div class="btns">
         <a class="btn primary" href="#/algo/${esc(algo.id)}${kg}">${esc(t('end.viewAlgo'))}</a>
         <button class="btn" id="again">${esc(t('end.again'))}</button>
@@ -156,10 +165,10 @@ export function mountSimulation(root, id) {
       <h2>${esc(t('end.debrief'))}</h2>
       <div class="debrief">${rows}</div>
       <p class="disclaimer">${esc(t('app.disclaimer'))}</p>`;
-    root.querySelector('#again').onclick = start;
+    body.querySelector('#again').onclick = start;
     window.scrollTo(0, 0);
   }
 
   start();
-  return () => clearInterval(timer);
+  return () => { clearInterval(timer); mon.destroy(); };
 }

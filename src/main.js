@@ -3,7 +3,7 @@ import { t } from './i18n.js';
 import { esc } from './util.js';
 import { home } from './views/home.js';
 import { simulationsList } from './views/simulations.js';
-import { algorithmsList, algorithmPage } from './views/algorithms.js';
+import { algorithmsList, algorithmPage, printPage, fitSheets } from './views/algorithms.js';
 import { mountSimulation } from './views/sim-player.js';
 import { setupUpdates } from './update.js';
 
@@ -22,6 +22,7 @@ function route() {
   if (parts.length === 0) html = home();
   else if (parts[0] === 'simulations') html = back('#/') + simulationsList();
   else if (parts[0] === 'algorithmes') html = back('#/') + algorithmsList();
+  else if (parts[0] === 'imprimer') html = back('#/algorithmes') + printPage();
   else if (parts[0] === 'algo' && parts[1]) html = back('#/algorithmes') + algorithmPage(parts[1], params);
   else if (parts[0] === 'sim' && parts[1]) {
     app.innerHTML = '<div id="sim"></div>';
@@ -31,6 +32,7 @@ function route() {
   } else html = back('#/') + `<p>${esc(t('notFound'))}</p>`;
 
   app.innerHTML = html;
+  if (parts[0] === 'imprimer') fitSheets(app);
   if (parts.length === 0) {
     let ready = false; try { ready = localStorage.getItem('hvmm-anes:offline') === '1'; } catch { /* ignore */ }
     const el = document.getElementById('offline'); if (el && ready) el.hidden = false;

@@ -8,7 +8,6 @@
   "update.banner": "Nouvelle version disponible – toucher pour mettre à jour",
   "nav.back": "Retour",
   "nav.home": "Accueil",
-
   "section.simulations": "Simulations",
   "section.simulations.desc": "Cas d'urgence au bloc : choisissez la bonne action, étape par étape.",
   "section.algorithmes": "Algorithmes",
@@ -19,16 +18,13 @@
   "section.calculs.desc": "Calculs de doses (bientôt).",
   "section.quiz": "Quiz",
   "section.quiz.desc": "Questions de révision (bientôt).",
-
   "sims.title": "Simulations",
   "sims.done": "Fait – meilleur score {score}/{total}",
   "sims.notDone": "Pas encore fait",
   "sims.none": "Aucune simulation pour l'instant.",
-
   "algos.title": "Algorithmes",
   "algo.source": "Source : {source}",
   "algo.forWeight": "pour {kg} kg",
-
   "sim.patient": "Patient",
   "sim.weight": "{kg} kg",
   "sim.setting": "Contexte",
@@ -43,7 +39,6 @@
   "sim.finish": "Voir le bilan",
   "sim.quit": "Quitter",
   "sim.time": "Temps",
-
   "end.title": "Bilan",
   "end.score": "Score : {score}/{total}",
   "end.scoreNote": "1 point par étape trouvée du premier coup.",
@@ -55,11 +50,23 @@
   "end.viewAlgo": "Voir l'algorithme",
   "end.again": "Recommencer",
   "end.backList": "Autres simulations",
-
   "monitor.hr": "FC",
   "monitor.bp": "PA",
   "monitor.spo2": "SpO2",
   "monitor.etco2": "EtCO2",
-
-  "notFound": "Page introuvable."
+  "notFound": "Page introuvable.",
+  "sim.caseLabel": "Cas clinique",
+  "home.cases": "{n} cas",
+  "home.cards": "{n} fiches",
+  "home.simulate": "Simuler",
+  "home.notYet": "—",
+  "home.sub": "Bloc opératoire · Situations critiques",
+  "app.dept": "Département d'Anesthésie – prise en charge des situations critiques",
+  "print.dept": "Département d'Anesthésie",
+  "print.deptSub": "prise en charge des situations critiques",
+  "print.hospital": "Hôpitaly Vaovao Mahafaly, Mandritsara",
+  "print.foot": "Mise à jour oct 2022 · orthographe corrigée {date}",
+  "print.title": "Les 6 algorithmes (PDF)",
+  "print.button": "Imprimer ou enregistrer en PDF",
+  "print.download": "Télécharger le PDF des algorithmes"
 }
