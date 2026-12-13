@@ -5,6 +5,7 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 const run = promisify(execFile); // async, so the preview server keeps answering Chrome
 import { existsSync } from 'node:fs';
+import { SITE } from './lib.mjs';
 
 const CHROME = process.env.CHROME || [
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
@@ -14,7 +15,7 @@ if (!CHROME) { console.error('Google Chrome not found (set CHROME=/path/to/chrom
 
 await build({ logLevel: 'warn' });
 const server = await preview({ preview: { port: 4179, strictPort: true }, logLevel: 'warn' });
-const url = 'http://localhost:4179/anesthesie/#/imprimer';
+const url = `http://localhost:4179/${SITE}/#/imprimer`;
 const flags = ['--headless=new', '--disable-gpu', '--no-pdf-header-footer', '--virtual-time-budget=4000'];
 try {
   const { stdout: dom } = await run(CHROME, [...flags, '--dump-dom', url], { timeout: 60000, maxBuffer: 20e6 });

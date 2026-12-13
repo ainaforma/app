@@ -27,6 +27,7 @@ h1.page{font:700 26px/1.1 var(--cond);text-transform:uppercase;letter-spacing:.0
 .band-t{position:relative;z-index:2;padding-bottom:30px}
 .band-k{margin:0;font:600 13px var(--cond);letter-spacing:.18em;text-transform:uppercase;color:#39ff7a}
 .band h1{margin:2px 0 0;font:700 44px/1 var(--cond);text-transform:uppercase;letter-spacing:.01em}
+.band-tag{margin:6px 0 0;color:#fff;font-size:16px;font-weight:600}
 .band-s{margin:6px 0 0;color:#a9b3bb;font-size:15px}
 .hsec{margin-top:22px}
 .hsec h2{display:flex;justify-content:space-between;align-items:baseline;margin:0;padding:0 0 6px;border-bottom:3px solid var(--ink);font:700 20px var(--cond);text-transform:uppercase;letter-spacing:.04em}

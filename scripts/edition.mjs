@@ -1,0 +1,109 @@
+// Builds one edition's content: content/core plus content/sites/<id>, merged at build time.
+// Used by the Vite plugin (the app) and by the scripts (check, review, pdf), so they all see the same thing.
+//
+// - Folders (algorithms, scenarios): files are matched by their "id". A site file with the same id as a
+//   core file replaces it.
+// - Single files (monitor.json, sections.json): the site's copy, if it has one, replaces the core one.
+// - "requires": ["etco2", ...] on any object (block, step, option, ...) or on a monitor field
+//   ({ "id": "etco2", "requires": ["etco2"] } in monitor.show) drops it when the site's
+//   equipment lacks one of the items. Nothing in the content uses it yet.
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
+export const ROOT = fileURLToPath(new URL('../', import.meta.url));
+const CONTENT = new URL('../content/', import.meta.url);
+const rel = (u) => fileURLToPath(u).slice(ROOT.length);
+const json = (u) => JSON.parse(readFileSync(u, 'utf8'));
+
+export const DEFAULT_SITE = 'mandritsara';
+
+export function siteIds() {
+  return readdirSync(new URL('sites/', CONTENT), { withFileTypes: true })
+    .filter((d) => d.isDirectory() && existsSync(new URL(`sites/${d.name}/site.json`, CONTENT)))
+    .map((d) => d.name).sort();
+}
+
+function folder(sub) {
+  const u = new URL(sub, CONTENT);
+  if (!existsSync(u)) return [];
+  return readdirSync(u).filter((f) => f.endsWith('.json')).sort()
+    .map((f) => ({ file: rel(new URL(f, u)), data: json(new URL(f, u)) }));
+}
+
+function single(siteId, name) {
+  for (const u of [new URL(`sites/${siteId}/${name}`, CONTENT), new URL(`core/${name}`, CONTENT)]) {
+    if (existsSync(u)) return { file: rel(u), data: json(u) };
+  }
+  return null;
+}
+
+// Drop everything whose "requires" lists equipment the site doesn't have. Returns a new value.
+export function filterRequires(value, equipment) {
+  const ok = (x) => !(x && typeof x === 'object' && Array.isArray(x.requires)) || x.requires.every((r) => equipment[r] === true);
+  const walk = (v) => {
+    if (Array.isArray(v)) return v.filter(ok).map(walk);
+    if (v && typeof v === 'object') {
+      const out = {};
+      for (const [k, x] of Object.entries(v)) if (k !== 'requires' && ok(x)) out[k] = walk(x);
+      return out;
+    }
+    return v;
+  };
+  return walk(value);
+}
+
+// monitor.show entries may be "etco2" or { "id": "etco2", "requires": [...] }; the app wants plain names.
+function plainMonitor(scenario) {
+  if (!scenario.monitor || !Array.isArray(scenario.monitor.show)) return scenario;
+  return { ...scenario, monitor: { ...scenario.monitor, show: scenario.monitor.show.map((x) => (typeof x === 'string' ? x : x.id)) } };
+}
+
+export function loadEdition(siteId = DEFAULT_SITE) {
+  const siteUrl = new URL(`sites/${siteId}/site.json`, CONTENT);
+  if (!existsSync(siteUrl)) throw new Error(`Unknown edition "${siteId}": no content/sites/${siteId}/site.json`);
+  const site = json(siteUrl);
+  const equipment = site.equipment || {};
+
+  const merged = (kind) => {
+    const byId = new Map();
+    for (const f of [...folder(`core/${kind}/`), ...folder(`sites/${siteId}/${kind}/`)]) byId.set(f.data.id, f);
+    return [...byId.values()].map((f) => ({ file: f.file, data: filterRequires(f.data, equipment) }));
+  };
+  const algorithms = merged('algorithms');
+  const scenarios = merged('scenarios').map((f) => ({ file: f.file, data: plainMonitor(f.data) }));
+  const sections = single(siteId, 'sections.json');
+  const monitor = single(siteId, 'monitor.json');
+  return {
+    id: siteId,
+    site,
+    algorithms,                       // [{ file, data }]
+    scenarios,
+    sections: sections ? sections.data : { sections: [] },
+    monitor: monitor ? monitor.data : {},
+    files: { sections: sections && sections.file, monitor: monitor && monitor.file }
+  };
+}
+
+// The Vite plugin: `import edition from 'virtual:edition'` gives the merged content as plain JSON.
+export function editionPlugin(siteId) {
+  const ID = 'virtual:edition', RID = '\0' + ID;
+  return {
+    name: 'aina-edition',
+    resolveId: (id) => (id === ID ? RID : null),
+    load(id) {
+      if (id !== RID) return null;
+      const e = loadEdition(siteId);
+      // Watch every content file so `npm run dev` reloads when one changes.
+      for (const f of [...e.algorithms, ...e.scenarios]) this.addWatchFile(ROOT + f.file);
+      for (const f of Object.values(e.files)) if (f) this.addWatchFile(ROOT + f);
+      this.addWatchFile(ROOT + `content/sites/${siteId}/site.json`);
+      return 'export default ' + JSON.stringify({
+        site: e.site,
+        algorithms: e.algorithms.map((f) => f.data),
+        scenarios: e.scenarios.map((f) => f.data),
+        sections: e.sections.sections || [],
+        monitor: e.monitor
+      });
+    }
+  };
+}

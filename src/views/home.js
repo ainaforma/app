@@ -1,6 +1,6 @@
 import { t } from '../i18n.js';
 import { esc } from '../util.js';
-import { sections, scenarios, algorithms, algorithm } from '../content.js';
+import { site, sections, scenarios, algorithms, algorithm } from '../content.js';
 import { release } from '../release.js';
 import { load } from '../store.js';
 import { miniChev, labelHtml } from '../components/algo-card.js';
@@ -44,8 +44,9 @@ export function home() {
     <header class="band">
       <svg class="trace" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true"><path d="${TRACE}"/></svg>
       <div class="band-t">
-        <p class="band-k">HVMM · Mandritsara</p>
-        <h1>Anesthésie</h1>
+        <p class="band-k">${esc(site.bandLabel || '')}</p>
+        <h1>${esc(site.title || 'Aina')}</h1>
+        <p class="band-tag">${esc(t('home.tagline'))}</p>
         <p class="band-s">${esc(t('home.sub'))}</p>
       </div>
     </header>

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "mandritsara",
+  "name": "Aina HVMM",
+  "shortName": "Aina HVMM",
+  "title": "Aina",
+  "bandLabel": "HVMM · Mandritsara",
+  "hospital": "Hôpitaly Vaovao Mahafaly, Mandritsara",
+  "place": "Mandritsara",
+  "theme": "#0b5d7a",
+  "languages": ["fr"],
+  "staffing": { "anaesthetistOnSite": false, "referral": "", "transferHours": null },
+  "equipment": { "spo2": true, "nibp": true, "ecg": true, "etco2": true, "ventilators": [] },
+  "drugs": {},
+  "signoff": { "by": "", "date": "", "note": "Algorithmes du service, mise à jour oct 2022" }
+}

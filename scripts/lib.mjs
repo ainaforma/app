@@ -1,9 +1,9 @@
-import { readFileSync, readdirSync } from 'node:fs';
-const dir = (d) => new URL(`../content/${d}/`, import.meta.url);
-export function readAll(d) {
-  return readdirSync(dir(d)).filter((f) => f.endsWith('.json')).sort()
-    .map((f) => ({ file: `content/${d}/${f}`, data: JSON.parse(readFileSync(new URL(f, dir(d)), 'utf8')) }));
-}
+// Content for the scripts: one edition (SITE=<id>, default mandritsara), merged exactly as the app sees it.
+import { loadEdition, DEFAULT_SITE } from './edition.mjs';
+export const SITE = process.env.SITE || DEFAULT_SITE;
+let cache;
+export function edition() { return (cache ||= loadEdition(SITE)); }
+export function readAll(kind) { return edition()[kind]; }
 export function findStep(algo, id) {
   for (const b of algo.blocks) for (const s of b.steps) {
     if (s.id === id) return { step: s, block: b };

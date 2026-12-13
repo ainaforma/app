@@ -1,6 +1,11 @@
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import { readFileSync } from 'node:fs';
+import { editionPlugin, DEFAULT_SITE } from './scripts/edition.mjs';
+
+// One build per edition: SITE=<id> (a folder in content/sites/). Output in dist/<id>/, served at /<id>/.
+const SITE = process.env.SITE || DEFAULT_SITE;
+const BASE = `/${SITE}/`;
 
 // The newest CHANGELOG.md entry gives the version, date and "Quoi de neuf" shown on the home screen.
 //   ## 0.2.0 – 2026-12-20
@@ -16,10 +21,11 @@ function latestRelease() {
 }
 
 export default defineConfig({
-  base: '/anesthesie/',
+  base: BASE,
   define: { __APP_RELEASE__: JSON.stringify(latestRelease()) },
-  build: { target: 'es2018' },
+  build: { target: 'es2018', outDir: `dist/${SITE}`, emptyOutDir: true },
   plugins: [
+    editionPlugin(SITE),
     VitePWA({
       registerType: 'prompt',
       injectRegister: false,
@@ -29,8 +35,8 @@ export default defineConfig({
         short_name: 'Anesthésie',
         description: "Simulations et algorithmes d'urgence en anesthésie – Hôpitaly Vaovao Mahafaly",
         lang: 'fr',
-        start_url: '/anesthesie/',
-        scope: '/anesthesie/',
+        start_url: BASE,
+        scope: BASE,
         display: 'standalone',
         orientation: 'portrait',
         background_color: '#f4f6f8',
