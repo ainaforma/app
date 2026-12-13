@@ -48,6 +48,8 @@ h1.page{font:700 26px/1.1 var(--cond);text-transform:uppercase;letter-spacing:.0
 .foot .ver{margin:0;font:600 14px var(--cond);letter-spacing:.08em}
 .foot summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--ink);font:700 15px var(--cond);letter-spacing:.06em;text-transform:uppercase}
 .foot ul{margin:0 0 8px;padding-left:20px}
+.change-site{margin:14px 0 0;font:600 15px var(--cond);letter-spacing:.04em}
+.change-site a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink)}
 .offline{color:var(--ok);margin:4px 0}
 .disclaimer{margin:16px 0 0;padding:10px 0 10px 12px;border-left:4px solid var(--red);color:var(--ink);font-size:14px}
 

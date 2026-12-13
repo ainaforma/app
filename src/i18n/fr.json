@@ -1,6 +1,4 @@
 {
-  "app.name": "Anesthésie HVMM",
-  "app.hospital": "Hôpitaly Vaovao Mahafaly, Mandritsara",
   "app.disclaimer": "Outil pédagogique – ne remplace pas le jugement clinique ni les protocoles du service.",
   "home.version": "Version {version} – {date}",
   "home.whatsNew": "Quoi de neuf",
@@ -65,10 +63,10 @@
   "app.dept": "Département d'Anesthésie – prise en charge des situations critiques",
   "print.dept": "Département d'Anesthésie",
   "print.deptSub": "prise en charge des situations critiques",
-  "print.hospital": "Hôpitaly Vaovao Mahafaly, Mandritsara",
   "print.foot": "Mise à jour oct 2022 · orthographe corrigée {date}",
   "print.title": "Les 6 algorithmes (PDF)",
   "print.button": "Imprimer ou enregistrer en PDF",
   "print.download": "Télécharger le PDF des algorithmes",
-  "end.notInCase": "Pas nécessaire dans ce cas"
+  "end.notInCase": "Pas nécessaire dans ce cas",
+  "home.changeSite": "Changer d'hôpital"
 }

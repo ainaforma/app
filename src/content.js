@@ -5,6 +5,7 @@ import edition from 'virtual:edition';
 const byOrder = (a, b) => (a.order ?? 99) - (b.order ?? 99) || a.title.localeCompare(b.title, 'fr');
 
 export const site = edition.site;
+export const pdfFile = edition.pdf;   // e.g. "algorithmes-mandritsara.pdf", or null
 export const algorithms = edition.algorithms.slice().sort(byOrder);
 export const scenarios = edition.scenarios.slice().sort(byOrder);
 export const sections = edition.sections;

@@ -7,7 +7,8 @@
 // - "requires": ["etco2", ...] on any object (block, step, option, ...) or on a monitor field
 //   ({ "id": "etco2", "requires": ["etco2"] } in monitor.show) drops it when the site's
 //   equipment lacks one of the items. Nothing in the content uses it yet.
-import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync, rmSync } from 'node:fs';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const ROOT = fileURLToPath(new URL('../', import.meta.url));
@@ -58,6 +59,12 @@ function plainMonitor(scenario) {
   return { ...scenario, monitor: { ...scenario.monitor, show: scenario.monitor.show.map((x) => (typeof x === 'string' ? x : x.id)) } };
 }
 
+export const TAGLINE = 'Formation en anesthésie et salle de réveil';
+// The printable algorithms PDF of an edition, if it has one: public/algorithmes-<id>.pdf
+export const pdfName = (siteId) => `algorithmes-${siteId}.pdf`;
+export const hasPdf = (siteId) => existsSync(new URL(`../public/${pdfName(siteId)}`, import.meta.url));
+export const description = (site) => TAGLINE + (site.hospital ? ` – ${site.hospital}` : '');
+
 export function loadEdition(siteId = DEFAULT_SITE) {
   const siteUrl = new URL(`sites/${siteId}/site.json`, CONTENT);
   if (!existsSync(siteUrl)) throw new Error(`Unknown edition "${siteId}": no content/sites/${siteId}/site.json`);
@@ -87,8 +94,24 @@ export function loadEdition(siteId = DEFAULT_SITE) {
 // The Vite plugin: `import edition from 'virtual:edition'` gives the merged content as plain JSON.
 export function editionPlugin(siteId) {
   const ID = 'virtual:edition', RID = '\0' + ID;
+  let outDir;
   return {
     name: 'aina-edition',
+    configResolved(c) { outDir = c.build.outDir; },
+    // index.html placeholders: page title, description and theme colour of this edition.
+    transformIndexHtml(html) {
+      const s = loadEdition(siteId).site;
+      const attr = (v) => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+      return html.replace(/%AINA_NAME%/g, attr(s.name)).replace(/%AINA_THEME%/g, attr(s.theme))
+        .replace(/%AINA_DESCRIPTION%/g, attr(description(s)));
+    },
+    // public/ holds every edition's PDF; keep only this edition's one in its output.
+    closeBundle() {
+      if (!outDir || !existsSync(outDir)) return;
+      for (const f of readdirSync(outDir)) {
+        if (/^algorithmes-.+\.pdf$/.test(f) && f !== pdfName(siteId)) rmSync(join(outDir, f));
+      }
+    },
     resolveId: (id) => (id === ID ? RID : null),
     load(id) {
       if (id !== RID) return null;
@@ -102,7 +125,8 @@ export function editionPlugin(siteId) {
         algorithms: e.algorithms.map((f) => f.data),
         scenarios: e.scenarios.map((f) => f.data),
         sections: e.sections.sections || [],
-        monitor: e.monitor
+        monitor: e.monitor,
+        pdf: hasPdf(siteId) ? pdfName(siteId) : null
       });
     }
   };

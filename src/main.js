@@ -6,6 +6,8 @@ import { simulationsList } from './views/simulations.js';
 import { algorithmsList, algorithmPage, printPage, fitSheets } from './views/algorithms.js';
 import { mountSimulation } from './views/sim-player.js';
 import { setupUpdates } from './update.js';
+import { load } from './store.js';
+import { site } from './content.js';
 
 const app = document.getElementById('app');
 let cleanup = () => {};
@@ -34,13 +36,13 @@ function route() {
   app.innerHTML = html;
   if (parts[0] === 'imprimer') fitSheets(app);
   if (parts.length === 0) {
-    let ready = false; try { ready = localStorage.getItem('hvmm-anes:offline') === '1'; } catch { /* ignore */ }
+    const ready = load('offline', false) === true;
     const el = document.getElementById('offline'); if (el && ready) el.hidden = false;
   }
   window.scrollTo(0, 0);
 }
 
-document.title = t('app.name');
+document.title = site.name;
 window.addEventListener('hashchange', route);
 route();
 setupUpdates();

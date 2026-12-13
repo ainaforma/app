@@ -1,11 +1,12 @@
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import { readFileSync } from 'node:fs';
-import { editionPlugin, DEFAULT_SITE } from './scripts/edition.mjs';
+import { editionPlugin, loadEdition, description, DEFAULT_SITE } from './scripts/edition.mjs';
 
 // One build per edition: SITE=<id> (a folder in content/sites/). Output in dist/<id>/, served at /<id>/.
 const SITE = process.env.SITE || DEFAULT_SITE;
 const BASE = `/${SITE}/`;
+const site = loadEdition(SITE).site;
 
 // The newest CHANGELOG.md entry gives the version, date and "Quoi de neuf" shown on the home screen.
 //   ## 0.2.0 – 2026-12-20
@@ -31,16 +32,17 @@ export default defineConfig({
       injectRegister: false,
       includeAssets: ['icons/icon.svg'],
       manifest: {
-        name: 'Anesthésie HVMM',
-        short_name: 'Anesthésie',
-        description: "Simulations et algorithmes d'urgence en anesthésie – Hôpitaly Vaovao Mahafaly",
+        id: BASE,
+        name: site.name,
+        short_name: site.shortName || site.name,
+        description: description(site),
         lang: 'fr',
         start_url: BASE,
         scope: BASE,
         display: 'standalone',
         orientation: 'portrait',
         background_color: '#f4f6f8',
-        theme_color: '#0b5d7a',
+        theme_color: site.theme || '#0b5d7a',
         icons: [
           { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' },

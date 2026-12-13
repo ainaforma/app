@@ -22,13 +22,13 @@ const SECTIONS = {
         <span class="idx-t"><b>${esc(a ? a.title : s.algorithm)}</b><small>${esc(s.title)}</small></span>
         <span class="idx-s ${p ? 'done' : ''}">${p ? `${p.best}/${p.total}` : esc(t('home.simulate'))}</span></a>`;
     }).join('');
-    return { count: t('home.cases', { n: scenarios.length }), rows };
+    return { count: scenarios.length ? t('home.cases', { n: scenarios.length }) : t('home.notYet'), rows };
   },
   algorithmes() {
     const rows = algorithms.map((a) => `<a class="idx" href="#/algo/${esc(a.id)}">
         ${miniChev(a.order, 'ink')}
         <span class="idx-t"><b>${esc(a.title)}</b><small>${a.blocks.map((b) => labelHtml(b.label)).join(' › ')}</small></span></a>`).join('');
-    return { count: t('home.cards', { n: algorithms.length }), rows };
+    return { count: algorithms.length ? t('home.cards', { n: algorithms.length }) : t('home.notYet'), rows };
   }
 };
 
@@ -56,5 +56,6 @@ export function home() {
       ${notes ? `<details><summary>${esc(t('home.whatsNew'))}</summary><ul>${notes}</ul></details>` : ''}
       <p class="offline" id="offline" hidden>● ${esc(t('home.offlineReady'))}</p>
       <p class="disclaimer">${esc(t('app.disclaimer'))}</p>
+      <p class="change-site"><a href="/">${esc(t('home.changeSite'))}</a></p>
     </footer>`;
 }
