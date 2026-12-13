@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "algorithm.schema.json",
+  "title": "Algorithm (content/*/algorithms/<id>.json)",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "blocks"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "order": {
+      "type": "number"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "string"
+    },
+    "requires": {
+      "$ref": "#/$defs/requires"
+    },
+    "blocks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "colour",
+          "steps"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "colour": {
+            "enum": [
+              "red",
+              "amber",
+              "green"
+            ]
+          },
+          "callout": {
+            "type": "string"
+          },
+          "requires": {
+            "$ref": "#/$defs/requires"
+          },
+          "steps": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/$defs/step"
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "requires": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "spo2",
+          "nibp",
+          "ecg",
+          "etco2"
+        ]
+      },
+      "minItems": 1
+    },
+    "dose": {
+      "type": "object",
+      "required": [
+        "drug",
+        "perKg",
+        "unit"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "drug": {
+          "type": "string"
+        },
+        "perKg": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "unit": {
+          "type": "string"
+        },
+        "childOnly": {
+          "type": "boolean"
+        }
+      }
+    },
+    "sub": {
+      "type": "object",
+      "required": [
+        "id",
+        "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dose": {
+          "$ref": "#/$defs/dose"
+        },
+        "requires": {
+          "$ref": "#/$defs/requires"
+        }
+      }
+    },
+    "step": {
+      "type": "object",
+      "required": [
+        "id",
+        "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dose": {
+          "$ref": "#/$defs/dose"
+        },
+        "requires": {
+          "$ref": "#/$defs/requires"
+        },
+        "sub": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sub"
+          }
+        }
+      }
+    }
+  }
+}

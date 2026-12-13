@@ -68,5 +68,19 @@
   "print.button": "Imprimer ou enregistrer en PDF",
   "print.download": "Télécharger le PDF des algorithmes",
   "end.notInCase": "Pas nécessaire dans ce cas",
-  "home.changeSite": "Changer d'hôpital"
+  "home.changeSite": "Changer d'hôpital",
+  "section.reveil": "Salle de réveil",
+  "section.reveil.desc": "Surveillance en salle de réveil (bientôt).",
+  "section.materiel": "Matériel",
+  "section.materiel.desc": "Le matériel et son utilisation (bientôt).",
+  "section.apprendre": "Apprendre",
+  "section.apprendre.desc": "Notions de base (bientôt).",
+  "role.question": "Je suis :",
+  "role.anesthesiste": "Infirmier(ère) anesthésiste",
+  "role.reveil": "Infirmier(ère) de salle de réveil",
+  "role.autre": "Autre",
+  "role.note": "Cela change seulement l'ordre des rubriques sur l'accueil. Vous pouvez le modifier dans « À propos ».",
+  "about.title": "À propos",
+  "about.edition": "Édition",
+  "about.version": "Version"
 }

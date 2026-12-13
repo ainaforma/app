@@ -26,7 +26,7 @@ const general = sites.find((s) => s.id === 'general');
 const buttons = hospitals.map((s) => `<a class="site" href="/${esc(s.id)}/"><b>${esc(s.place || s.name)}</b><span>${esc(s.hospital)}</span></a>`)
   .concat(general ? [`<a class="site general" href="/general/"><b>Version générale</b><span>Pour tout hôpital</span></a>`] : []).join('\n      ');
 const html = readFileSync('chooser/index.html', 'utf8')
-  .replace('%TAGLINE%', esc(TAGLINE))
+  .replaceAll('%TAGLINE%', esc(TAGLINE))
   .replace('%BUTTONS%', buttons);
 mkdirSync('dist', { recursive: true });
 writeFileSync('dist/index.html', html);
