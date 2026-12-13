@@ -74,7 +74,9 @@ export function loadEdition(siteId = DEFAULT_SITE) {
   const merged = (kind) => {
     const byId = new Map();
     for (const f of [...folder(`core/${kind}/`), ...folder(`sites/${siteId}/${kind}/`)]) byId.set(f.data.id, f);
-    return [...byId.values()].map((f) => ({ file: f.file, data: filterRequires(f.data, equipment) }));
+    // A whole algorithm or scenario with "requires" the site can't meet is left out too.
+    const meets = (d) => !Array.isArray(d.requires) || d.requires.every((r) => equipment[r] === true);
+    return [...byId.values()].filter((f) => meets(f.data)).map((f) => ({ file: f.file, data: filterRequires(f.data, equipment) }));
   };
   const algorithms = merged('algorithms');
   const scenarios = merged('scenarios').map((f) => ({ file: f.file, data: plainMonitor(f.data) }));

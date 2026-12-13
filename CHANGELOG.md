@@ -3,6 +3,20 @@
 The newest entry appears in the app: version, date, and the "Quoi de neuf" bullets (in French, for the nurses).
 Add a new entry at the top for every release. "Notes" is for us only.
 
+## 0.2.0 – 2026-12-13
+### Quoi de neuf
+- Nouvelle adresse : ainaforma.org/mandritsara. Même contenu.
+### Notes
+- The app is now Aina, at ainaforma.org, from the repository ainaforma/app (formerly mandritsara/anesthesie).
+- Editions: content/core plus content/sites/<id>, merged at build time (scripts/edition.mjs); site.json profile per hospital; optional "requires" filtering by equipment (no content tagged yet).
+- One build per edition into dist/<id>/ with its own manifest, service worker scope and storage prefix aina:<id>: (progress saved at the old address does not carry over: it belongs to the old address).
+- Mandritsara and General editions; chooser page at the root (no service worker); dist/CNAME ainaforma.org.
+- npm run check: JSON Schemas (content/schema/) and every rule, per edition after merging and filtering.
+- Role question on first launch (only reorders the home sections), À propos screen, hidden section placeholders.
+- Home title "Aina" plus the tagline "Formation en anesthésie et salle de réveil"; hospital names now come from site.json.
+- PDF per edition: public/algorithmes-<id>.pdf; npm run pdf takes SITE.
+- moved/: redirect page and self-unregistering service worker for the old address (not published).
+
 ## 0.1.0 – 2026-12-12
 ### Quoi de neuf
 - Première version : 6 simulations (une par algorithme) et fiches des 6 algorithmes du service.

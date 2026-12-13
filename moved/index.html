@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="refresh" content="6; url=https://ainaforma.org/mandritsara/">
+  <title>L'application a déménagé</title>
+  <style>
+    body { margin: 0; background: #f1eee8; color: #14202a; font: 18px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    main { max-width: 520px; margin: 0 auto; padding: 40px 20px; }
+    h1 { font-size: 26px; margin: 0 0 12px; }
+    a.btn { display: block; margin: 22px 0 10px; padding: 16px; text-align: center; background: #14202a; color: #fff;
+      border-radius: 6px; text-decoration: none; font-weight: 700; }
+    .small { color: #55606a; font-size: 15px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>L'application a déménagé</h1>
+    <p>L'application a déménagé : <b>https://ainaforma.org/mandritsara/</b></p>
+    <p>Même contenu, nouvelle adresse. Elle s'appelle maintenant <b>Aina</b>.</p>
+    <a class="btn" href="https://ainaforma.org/mandritsara/">Ouvrir la nouvelle adresse</a>
+    <p class="small">Vous serez redirigé automatiquement dans quelques secondes. Pensez à ajouter la nouvelle adresse à l'écran d'accueil, puis à supprimer l'ancienne icône.</p>
+  </main>
+  <script>
+    // Old installs: remove any service worker left on this address, then go to the new one.
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); }).catch(function () {});
+    }
+    setTimeout(function () { location.replace('https://ainaforma.org/mandritsara/'); }, 6000);
+  </script>
+</body>
+</html>

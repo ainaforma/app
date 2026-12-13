@@ -37,7 +37,7 @@ const ROWS = {
 };
 const NAMES = { hr: 'FC', spo2: 'SpO2', etco2: 'EtCO2', sys: 'PA' };
 
-// alarms: optional per-scenario limits (e.g. for a child), same shape as content/monitor.json
+// alarms: optional per-scenario limits (e.g. for a child), same shape as content/core/monitor.json
 export function createMonitor(root, show, alarms) {
   const A = { ...S, ...(alarms || {}) };
   const level = (key, val) => levelIn(A, key, val);

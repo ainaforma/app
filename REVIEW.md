@@ -29,11 +29,27 @@ No word, drug, dose or order was changed beyond these.
 - **Hémorragie grave:** Verifier le catheter veineuse → Vérifier le cathéter veineux; d'autre catheter → d'autre cathéter; verte → vert; un couverture → une couverture; eteindre l'acclimatiseur → éteindre le climatiseur; rechauffer IV serum dans l'eau chaud → Réchauffer IV sérum dans l'eau chaude; bouillotte → bouillottes; le temperature → la température; MEDICAMENT → MÉDICAMENT; d'administration → l'administration; 5 minute → 5 minutes.
 - **Intubation difficile:** approacher → approcher; Laryngoscopy → Laryngoscopie.
 
-## 2b. The corrected PDF (`public/algorithmes-hvmm.pdf`)
+## 2b. The corrected PDF (`public/algorithmes-mandritsara.pdf`)
 
 - [ ] Same text as the app cards: the original wording with only the spelling fixes in section 2. The possible errors in section 1 are **not** corrected in it.
 - [ ] Footer reads "Mise à jour oct 2022 · orthographe corrigée 12/2026". Header as on the original.
 - [ ] Layout differs slightly from the original poster (same colours and order, simpler arrows).
+
+## 2c. site.json – à confirmer
+
+The Mandritsara edition's profile (`content/sites/mandritsara/site.json`). Nothing here changes what the nurses see yet, except the names and the theme colour. `equipment` is what the current scenarios already assume; no `requires` tags are in the content yet, so it filters nothing today.
+
+- [ ] `name` / `shortName`: "Aina HVMM" (app name on the phone's home screen and in the browser tab)
+- [ ] `title`: "Aina"; `bandLabel`: "HVMM · Mandritsara" (top of the home screen)
+- [ ] `hospital`: "Hôpitaly Vaovao Mahafaly, Mandritsara" (PDF header, À propos, chooser); `place`: "Mandritsara" (chooser button)
+- [ ] `theme`: #0b5d7a (as before)
+- [ ] `languages`: fr
+- [ ] `staffing.anaesthetistOnSite`: false. `referral`: empty. `transferHours`: empty. Not yet used.
+- [ ] `equipment.spo2`: true; `nibp`: true; `ecg`: true; `etco2`: **true** (the Hypoxie, Hypotension, Laryngospasme and Intubation difficile scenarios show EtCO2; Rachianesthésie totale and Hémorragie grave do not). `ventilators`: empty list.
+- [ ] `drugs`: empty. Not yet used.
+- [ ] `signoff`: by and date empty; note "Algorithmes du service, mise à jour oct 2022".
+
+The general edition (`content/sites/general/site.json`), written by Claude for the brief: name "Aina", bandLabel "Version générale", no hospital, `anaesthetistOnSite` false, equipment SpO2, NIBP and ECG true, **EtCO2 false**, signoff empty.
 
 ## 3. Content written for the app (not in the PDF)
 
@@ -45,11 +61,16 @@ Also invented, in the app itself:
 - [ ] Intubation difficile: the last question's right answer is the red box ("SI LA VENTILATION EST POSSIBLE, ENVISAGER DE RÉVEILLER LE PATIENT…"); Plan D is shown as "Pas nécessaire dans ce cas".
 - [ ] Laryngospasme: the child's monitor uses its own alarm limits (listed under that scenario).
 - [ ] Rachianesthésie totale: the first question asks which signs suggest it; the right answer is the ANTICIPER text, the two wrong ones are invented signs.
+- [ ] Role question on first launch: "Je suis : Infirmier(ère) anesthésiste / Infirmier(ère) de salle de réveil / Autre", with the note "Cela change seulement l'ordre des rubriques sur l'accueil…".
+- [ ] Home order by role (only Simulations and Algorithmes are visible today): anesthésiste → Simulations, then Algorithmes; salle de réveil and Autre → Algorithmes, then Simulations. Full order in `src/role.js`.
+- [ ] Chooser page (ainaforma.org): "Choisissez votre hôpital", the general button's subtitle "Pour tout hôpital", and the line "Simulations d'urgence et fiches d'algorithmes pour les infirmiers anesthésistes et de salle de réveil. Fonctionne hors ligne après la première visite."
+- [ ] Hidden placeholder sections: Salle de réveil, Matériel, Apprendre (plus Calculs, Quiz, Protocoles as before), each "(bientôt)".
+- [ ] The old-address page (`moved/index.html`, not published): "L'application a déménagé…", redirect after 6 seconds.
 
 
 <!-- GENERATED: run `npm run review` -->
 
-### Monitor alarm thresholds (content/monitor.json)
+### Monitor alarm thresholds (content/core/monitor.json)
 Values at or beyond the first number turn amber, the second red.
 
 - **FC**: low 50 / 40; high 120 / 140 /min
@@ -57,7 +78,7 @@ Values at or beyond the first number turn amber, the second red.
 - **SpO2**: low 94 / 90 %
 - **EtCO2**: low 30 / 20; high 50 / 60 mmHg
 
-### hemorragie-grave-01 – Hémorragie grave (>1.5 litres) (`content/scenarios/hemorragie-grave-01.json`)
+### hemorragie-grave-01 – Hémorragie grave (>1.5 litres) (`content/sites/mandritsara/scenarios/hemorragie-grave-01.json`)
 
 - [ ] **Title:** Hémorragie pendant une césarienne
 - [ ] **Patient:** Femme, 26 ans, 60 kg
@@ -108,7 +129,7 @@ Values at or beyond the first number turn amber, the second red.
 - [ ] Result after the right choice: Acide tranexamique donné. Calcium prévu après la transfusion. Le saignement ralentit.
 - [ ] Monitor after the right choice: hr 108, sys 102, dia 60
 
-### hypotension-01 – Hypotension (`content/scenarios/hypotension-01.json`)
+### hypotension-01 – Hypotension (`content/sites/mandritsara/scenarios/hypotension-01.json`)
 
 - [ ] **Title:** Bradycardie et hypotension pendant une laparotomie
 - [ ] **Patient:** Homme, 52 ans, 70 kg
@@ -176,7 +197,7 @@ Values at or beyond the first number turn amber, the second red.
 - [ ] Result after the right choice: Cause identifiée : réaction vagale à la stimulation chirurgicale (cause chirurgicale).
 - [ ] Monitor after the right choice: (no change)
 
-### hypoxie-01 – Hypoxie (`content/scenarios/hypoxie-01.json`)
+### hypoxie-01 – Hypoxie (`content/sites/mandritsara/scenarios/hypoxie-01.json`)
 
 - [ ] **Title:** Désaturation pendant une laparotomie
 - [ ] **Patient:** Homme, 36 ans, 60 kg
@@ -237,7 +258,7 @@ Values at or beyond the first number turn amber, the second red.
 - [ ] Result after the right choice: Cause identifiée : A - intubation bronchique sélective.
 - [ ] Monitor after the right choice: (no change)
 
-### intubation-difficile-01 – Intubation difficile (`content/scenarios/intubation-difficile-01.json`)
+### intubation-difficile-01 – Intubation difficile (`content/sites/mandritsara/scenarios/intubation-difficile-01.json`)
 
 - [ ] **Title:** On ne voit pas la glotte
 - [ ] **Patient:** Homme, 47 ans, obèse, 105 kg
@@ -287,7 +308,7 @@ Values at or beyond the first number turn amber, the second red.
 - [ ] Result after the right choice: Vous continuez la ventilation au masque et laissez le patient se réveiller. Plan D pas nécessaire.
 - [ ] Monitor after the right choice: spo2 97
 
-### laryngospasme-pediatrie-01 – Laryngospasme en pédiatrie (`content/scenarios/laryngospasme-pediatrie-01.json`)
+### laryngospasme-pediatrie-01 – Laryngospasme en pédiatrie (`content/sites/mandritsara/scenarios/laryngospasme-pediatrie-01.json`)
 
 - [ ] **Title:** Laryngospasme à l'induction
 - [ ] **Patient:** Garçon, 4 ans, 16 kg (child: per-kg doses are calculated)
@@ -338,7 +359,7 @@ Values at or beyond the first number turn amber, the second red.
 - [ ] Result after the right choice: Atropine, intubation, sonde gastrique. La SpO2 remonte à 97 %, FC 125.
 - [ ] Monitor after the right choice: spo2 97, hr 125, etco2 38
 
-### rachianesthesie-totale-01 – Rachianesthésie totale (`content/scenarios/rachianesthesie-totale-01.json`)
+### rachianesthesie-totale-01 – Rachianesthésie totale (`content/sites/mandritsara/scenarios/rachianesthesie-totale-01.json`)
 
 - [ ] **Title:** Rachianesthésie pour césarienne
 - [ ] **Patient:** Femme, 29 ans, à terme, 68 kg
