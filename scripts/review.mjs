@@ -1,11 +1,11 @@
 // Rewrites the generated part of REVIEW.md: every piece of scenario text that is NOT from the PDF.
 import { readFileSync, writeFileSync } from 'node:fs';
-import { readAll, findStep } from './lib.mjs';
+import { readAll, findStep, edition } from './lib.mjs';
 const algos = Object.fromEntries(readAll('algorithms').map(({ data }) => [data.id, data]));
-const monitor = JSON.parse(readFileSync(new URL('../content/monitor.json', import.meta.url), 'utf8'));
+const monitor = edition().monitor;
 const v = (o) => Object.entries(o || {}).map(([k, x]) => `${k} ${x}`).join(', ') || '(no change)';
 let out = '<!-- GENERATED: run `npm run review` -->\n\n';
-out += '### Monitor alarm thresholds (content/monitor.json)\nValues at or beyond the first number turn amber, the second red.\n\n';
+out += `### Monitor alarm thresholds (${edition().files.monitor})\nValues at or beyond the first number turn amber, the second red.\n\n`;
 for (const [k, s] of Object.entries(monitor)) if (k[0] !== '_') out += `- **${s.label}**: ${s.low ? `low ${s.low.join(' / ')}` : ''}${s.low && s.high ? '; ' : ''}${s.high ? `high ${s.high.join(' / ')}` : ''} ${s.unit}\n`;
 for (const { file, data: s } of readAll('scenarios')) {
   const a = algos[s.algorithm];

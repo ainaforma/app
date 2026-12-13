@@ -1,0 +1,349 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "scenario.schema.json",
+  "title": "Scenario (content/*/scenarios/<id>.json)",
+  "type": "object",
+  "required": [
+    "id",
+    "algorithm",
+    "title",
+    "patient",
+    "monitor",
+    "steps"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "algorithm": {
+      "type": "string"
+    },
+    "order": {
+      "type": "number"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "setting": {
+      "type": "string"
+    },
+    "story": {
+      "type": "string"
+    },
+    "requires": {
+      "$ref": "#/$defs/requires"
+    },
+    "patient": {
+      "type": "object",
+      "required": [
+        "label",
+        "weightKg"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "weightKg": {
+          "type": "number",
+          "minimum": 0.5
+        },
+        "child": {
+          "type": "boolean"
+        }
+      }
+    },
+    "monitor": {
+      "type": "object",
+      "required": [
+        "show",
+        "start"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "show": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "anyOf": [
+              {
+                "enum": [
+                  "hr",
+                  "bp",
+                  "spo2",
+                  "etco2"
+                ]
+              },
+              {
+                "type": "object",
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "enum": [
+                      "hr",
+                      "bp",
+                      "spo2",
+                      "etco2"
+                    ]
+                  },
+                  "requires": {
+                    "$ref": "#/$defs/requires"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "start": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "hr": {
+              "type": "number"
+            },
+            "sys": {
+              "type": "number"
+            },
+            "dia": {
+              "type": "number"
+            },
+            "spo2": {
+              "type": "number"
+            },
+            "etco2": {
+              "type": "number"
+            }
+          }
+        },
+        "alarms": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "hr": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "low": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "high": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              }
+            },
+            "sys": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "low": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "high": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              }
+            },
+            "spo2": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "low": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "high": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              }
+            },
+            "etco2": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "low": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "high": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "wrong": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "change": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "hr": {
+              "type": "number"
+            },
+            "sys": {
+              "type": "number"
+            },
+            "dia": {
+              "type": "number"
+            },
+            "spo2": {
+              "type": "number"
+            },
+            "etco2": {
+              "type": "number"
+            }
+          }
+        },
+        "seconds": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "block",
+          "prompt",
+          "options"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "block": {
+            "type": "string"
+          },
+          "prompt": {
+            "type": "string",
+            "minLength": 1
+          },
+          "result": {
+            "type": "string"
+          },
+          "after": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "hr": {
+                "type": "number"
+              },
+              "sys": {
+                "type": "number"
+              },
+              "dia": {
+                "type": "number"
+              },
+              "spo2": {
+                "type": "number"
+              },
+              "etco2": {
+                "type": "number"
+              }
+            }
+          },
+          "requires": {
+            "$ref": "#/$defs/requires"
+          },
+          "options": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "callout": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                },
+                "correct": {
+                  "type": "boolean"
+                },
+                "feedback": {
+                  "type": "string"
+                },
+                "requires": {
+                  "$ref": "#/$defs/requires"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "requires": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "spo2",
+          "nibp",
+          "ecg",
+          "etco2"
+        ]
+      },
+      "minItems": 1
+    }
+  }
+}

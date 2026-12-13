@@ -6,11 +6,15 @@ import { simulationsList } from './views/simulations.js';
 import { algorithmsList, algorithmPage, printPage, fitSheets } from './views/algorithms.js';
 import { mountSimulation } from './views/sim-player.js';
 import { setupUpdates } from './update.js';
+import { load } from './store.js';
+import { getRole, setRole } from './role.js';
+import { rolePage, aboutPage } from './views/about.js';
+import { site } from './content.js';
 
 const app = document.getElementById('app');
 let cleanup = () => {};
 
-// Routes: #/ · #/simulations · #/sim/<id> · #/algorithmes · #/algo/<id>?kg=18
+// Routes: #/ · #/simulations · #/sim/<id> · #/algorithmes · #/algo/<id>?kg=18 · #/apropos · #/role/<id>
 function route() {
   cleanup(); cleanup = () => {};
   const [path, query] = (location.hash.slice(1) || '/').split('?');
@@ -19,7 +23,14 @@ function route() {
   const back = (href) => `<a class="back" href="${href}">← ${esc(t('nav.back'))}</a>`;
   let html = null;
 
-  if (parts.length === 0) html = home();
+  if (parts[0] === 'role' && parts[1]) {                  // a role button: save it, then go home
+    const fromAbout = !!getRole();
+    setRole(parts[1]);
+    location.replace(fromAbout ? '#/apropos' : '#/');
+    return;
+  }
+  if (parts.length === 0) html = getRole() ? home() : rolePage();   // first launch: ask the role once
+  else if (parts[0] === 'apropos') html = back('#/') + aboutPage();
   else if (parts[0] === 'simulations') html = back('#/') + simulationsList();
   else if (parts[0] === 'algorithmes') html = back('#/') + algorithmsList();
   else if (parts[0] === 'imprimer') html = back('#/algorithmes') + printPage();
@@ -33,14 +44,14 @@ function route() {
 
   app.innerHTML = html;
   if (parts[0] === 'imprimer') fitSheets(app);
-  if (parts.length === 0) {
-    let ready = false; try { ready = localStorage.getItem('hvmm-anes:offline') === '1'; } catch { /* ignore */ }
+  if (parts.length === 0 && getRole()) {
+    const ready = load('offline', false) === true;
     const el = document.getElementById('offline'); if (el && ready) el.hidden = false;
   }
   window.scrollTo(0, 0);
 }
 
-document.title = t('app.name');
+document.title = site.name;
 window.addEventListener('hashchange', route);
 route();
 setupUpdates();

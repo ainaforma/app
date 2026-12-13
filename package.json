@@ -1,11 +1,12 @@
 {
-  "name": "anesthesie-hvmm",
+  "name": "aina",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite --host",
-    "build": "node scripts/check-content.mjs && vite build",
-    "preview": "vite preview --host",
+    "build": "node scripts/build-all.mjs",
+    "build:site": "node scripts/check-content.mjs && vite build",
+    "preview": "vite preview --host --outDir dist --base /",
     "review": "node scripts/review.mjs",
     "check": "node scripts/check-content.mjs",
     "pdf": "node scripts/check-content.mjs && node scripts/pdf.mjs"

@@ -1,5 +1,6 @@
 import { registerSW } from 'virtual:pwa-register';
 import { t } from './i18n.js';
+import { save } from './store.js';
 
 // New version: show a banner; tapping it activates the new service worker and reloads.
 // While the app is open and online, it checks for a new version every 30 minutes.
@@ -14,7 +15,7 @@ export function setupUpdates() {
       document.body.appendChild(b);
     },
     onOfflineReady() {
-      try { localStorage.setItem('hvmm-anes:offline', '1'); } catch { /* ignore */ }
+      save('offline', true);
       const el = document.getElementById('offline'); if (el) el.hidden = false;
     },
     onRegisteredSW(url, reg) {

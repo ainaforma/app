@@ -27,6 +27,7 @@ h1.page{font:700 26px/1.1 var(--cond);text-transform:uppercase;letter-spacing:.0
 .band-t{position:relative;z-index:2;padding-bottom:30px}
 .band-k{margin:0;font:600 13px var(--cond);letter-spacing:.18em;text-transform:uppercase;color:#39ff7a}
 .band h1{margin:2px 0 0;font:700 44px/1 var(--cond);text-transform:uppercase;letter-spacing:.01em}
+.band-tag{margin:6px 0 0;color:#fff;font-size:16px;font-weight:600}
 .band-s{margin:6px 0 0;color:#a9b3bb;font-size:15px}
 .hsec{margin-top:22px}
 .hsec h2{display:flex;justify-content:space-between;align-items:baseline;margin:0;padding:0 0 6px;border-bottom:3px solid var(--ink);font:700 20px var(--cond);text-transform:uppercase;letter-spacing:.04em}
@@ -47,6 +48,8 @@ h1.page{font:700 26px/1.1 var(--cond);text-transform:uppercase;letter-spacing:.0
 .foot .ver{margin:0;font:600 14px var(--cond);letter-spacing:.08em}
 .foot summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--ink);font:700 15px var(--cond);letter-spacing:.06em;text-transform:uppercase}
 .foot ul{margin:0 0 8px;padding-left:20px}
+.change-site{margin:14px 0 0;font:600 15px var(--cond);letter-spacing:.04em}
+.change-site a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink)}
 .offline{color:var(--ok);margin:4px 0}
 .disclaimer{margin:16px 0 0;padding:10px 0 10px 12px;border-left:4px solid var(--red);color:var(--ink);font-size:14px}
 
@@ -185,3 +188,14 @@ h1.page{font:700 26px/1.1 var(--cond);text-transform:uppercase;letter-spacing:.0
   .sheet{box-shadow:none;margin:0;break-after:page;page-break-after:always}
   .sheet:last-child{break-after:auto;page-break-after:auto}
 }
+
+/* ---------- role (first launch) and À propos ---------- */
+.band-small .band-t{padding-bottom:4px}
+.role-ask h2,.about-h{margin:22px 0 12px;font:700 22px var(--cond);text-transform:uppercase;letter-spacing:.03em}
+.roles{display:flex;flex-direction:column;gap:10px}
+.roles .btn{width:100%;text-transform:none;letter-spacing:.01em;font-size:18px;min-height:56px}
+.note{margin:12px 0 0;color:#55606a;font-size:14px}
+.about{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 14px}
+.about dt{font:700 14px var(--cond);text-transform:uppercase;letter-spacing:.05em;padding-top:2px}
+.about dd{margin:0}
+.about small{color:#55606a}

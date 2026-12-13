@@ -1,0 +1,12 @@
+{
+  "sections": [
+    {"id": "simulations", "visible": true},
+    {"id": "algorithmes", "visible": true},
+    {"id": "reveil", "visible": false},
+    {"id": "materiel", "visible": false},
+    {"id": "calculs", "visible": false},
+    {"id": "apprendre", "visible": false},
+    {"id": "quiz", "visible": false},
+    {"id": "protocoles", "visible": false}
+  ]
+}

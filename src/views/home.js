@@ -1,8 +1,9 @@
 import { t } from '../i18n.js';
 import { esc } from '../util.js';
-import { sections, scenarios, algorithms, algorithm } from '../content.js';
+import { site, sections, scenarios, algorithms, algorithm } from '../content.js';
 import { release } from '../release.js';
 import { load } from '../store.js';
+import { orderSections } from '../role.js';
 import { miniChev, labelHtml } from '../components/algo-card.js';
 
 // A flat ECG trace for the top band (static SVG; a CSS sweep moves over it).
@@ -22,18 +23,18 @@ const SECTIONS = {
         <span class="idx-t"><b>${esc(a ? a.title : s.algorithm)}</b><small>${esc(s.title)}</small></span>
         <span class="idx-s ${p ? 'done' : ''}">${p ? `${p.best}/${p.total}` : esc(t('home.simulate'))}</span></a>`;
     }).join('');
-    return { count: t('home.cases', { n: scenarios.length }), rows };
+    return { count: scenarios.length ? t('home.cases', { n: scenarios.length }) : t('home.notYet'), rows };
   },
   algorithmes() {
     const rows = algorithms.map((a) => `<a class="idx" href="#/algo/${esc(a.id)}">
         ${miniChev(a.order, 'ink')}
         <span class="idx-t"><b>${esc(a.title)}</b><small>${a.blocks.map((b) => labelHtml(b.label)).join(' › ')}</small></span></a>`).join('');
-    return { count: t('home.cards', { n: algorithms.length }), rows };
+    return { count: algorithms.length ? t('home.cards', { n: algorithms.length }) : t('home.notYet'), rows };
   }
 };
 
 export function home() {
-  const body = sections.filter((s) => s.visible && SECTIONS[s.id]).map((s) => {
+  const body = orderSections(sections).filter((s) => s.visible && SECTIONS[s.id]).map((s) => {
     const x = SECTIONS[s.id]();
     return `<section class="hsec">
       <h2><a href="#/${s.id}">${esc(t('section.' + s.id))}</a><span>${esc(x.count)}</span></h2>
@@ -44,8 +45,9 @@ export function home() {
     <header class="band">
       <svg class="trace" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true"><path d="${TRACE}"/></svg>
       <div class="band-t">
-        <p class="band-k">HVMM · Mandritsara</p>
-        <h1>Anesthésie</h1>
+        <p class="band-k">${esc(site.bandLabel || '')}</p>
+        <h1>${esc(site.title || 'Aina')}</h1>
+        <p class="band-tag">${esc(t('home.tagline'))}</p>
         <p class="band-s">${esc(t('home.sub'))}</p>
       </div>
     </header>
@@ -55,5 +57,6 @@ export function home() {
       ${notes ? `<details><summary>${esc(t('home.whatsNew'))}</summary><ul>${notes}</ul></details>` : ''}
       <p class="offline" id="offline" hidden>● ${esc(t('home.offlineReady'))}</p>
       <p class="disclaimer">${esc(t('app.disclaimer'))}</p>
+      <p class="change-site"><a href="#/apropos">${esc(t('about.title'))}</a> · <a href="/">${esc(t('home.changeSite'))}</a></p>
     </footer>`;
 }

@@ -1,15 +1,15 @@
-// All clinical content comes from /content. Files are bundled at build time, so they work offline.
-const algoFiles = import.meta.glob('../content/algorithms/*.json', { eager: true, import: 'default' });
-const scenarioFiles = import.meta.glob('../content/scenarios/*.json', { eager: true, import: 'default' });
-import sectionsFile from '../content/sections.json';
-import monitorFile from '../content/monitor.json';
+// All clinical content comes from /content: content/core plus this edition's content/sites/<id>, merged at
+// build time (scripts/edition.mjs). It is bundled into the app, so it works offline.
+import edition from 'virtual:edition';
 
 const byOrder = (a, b) => (a.order ?? 99) - (b.order ?? 99) || a.title.localeCompare(b.title, 'fr');
 
-export const algorithms = Object.values(algoFiles).sort(byOrder);
-export const scenarios = Object.values(scenarioFiles).sort(byOrder);
-export const sections = sectionsFile.sections;
-export const monitorSettings = monitorFile;
+export const site = edition.site;
+export const pdfFile = edition.pdf;   // e.g. "algorithmes-mandritsara.pdf", or null
+export const algorithms = edition.algorithms.slice().sort(byOrder);
+export const scenarios = edition.scenarios.slice().sort(byOrder);
+export const sections = edition.sections;
+export const monitorSettings = edition.monitor;
 
 export function algorithm(id) { return algorithms.find((a) => a.id === id); }
 export function scenario(id) { return scenarios.find((s) => s.id === id); }

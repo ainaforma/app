@@ -1,14 +1,15 @@
 import { t } from '../i18n.js';
 import { esc } from '../util.js';
-import { algorithms, algorithm } from '../content.js';
+import { algorithms, algorithm, site, pdfFile } from '../content.js';
 import { algoCard, miniChev, labelHtml } from '../components/algo-card.js';
 import { release } from '../release.js';
 
 export function algorithmsList() {
   const items = algorithms.map((a) => `<a class="idx" href="#/algo/${esc(a.id)}">${miniChev(a.order, 'ink')}
     <span class="idx-t"><b>${esc(a.title)}</b><small>${a.blocks.map((b) => labelHtml(b.label)).join(' › ')}</small></span></a>`).join('');
-  return `<h1 class="page">${esc(t('algos.title'))}</h1><div class="idx-list">${items}</div>
-    <p><a class="btn" style="margin-top:16px;width:100%" href="${import.meta.env.BASE_URL}algorithmes-hvmm.pdf" download>${esc(t('print.download'))}</a></p>`;
+  // The printable PDF exists only for editions that have one (public/algorithmes-<edition>.pdf).
+  const pdf = pdfFile ? `<p><a class="btn" style="margin-top:16px;width:100%" href="${import.meta.env.BASE_URL}${esc(pdfFile)}" download>${esc(t('print.download'))}</a></p>` : '';
+  return `<h1 class="page">${esc(t('algos.title'))}</h1><div class="idx-list">${items}</div>${pdf}`;
 }
 
 // ?kg=18 (from the end of a paediatric simulation) shows the per-kg doses for that weight.
@@ -23,7 +24,7 @@ export function algorithmPage(id, params) {
 export function printPage() {
   const date = release.date ? release.date.split('-').reverse().slice(1).join('/') : '';
   const pages = algorithms.map((a) => `<div class="sheet">
-      <div class="print-top print-only"><span>${esc(t('print.dept'))} - <i>${esc(t('print.deptSub'))}</i></span><span>${esc(t('print.hospital'))}</span></div>
+      <div class="print-top print-only"><span>${esc(t('print.dept'))} - <i>${esc(t('print.deptSub'))}</i></span><span>${esc(site.hospital || '')}</span></div>
       ${algoCard(a, null)}
       <p class="print-foot print-only">${esc(t('print.foot', { date }))}</p>
     </div>`).join('');

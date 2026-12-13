@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "general",
+  "name": "Aina",
+  "shortName": "Aina",
+  "title": "Aina",
+  "bandLabel": "Version générale",
+  "hospital": "",
+  "place": "",
+  "theme": "#0b5d7a",
+  "languages": ["fr"],
+  "staffing": { "anaesthetistOnSite": false, "referral": "", "transferHours": null },
+  "equipment": { "spo2": true, "nibp": true, "ecg": true, "etco2": false, "ventilators": [] },
+  "drugs": {},
+  "signoff": { "by": "", "date": "", "note": "" }
+}

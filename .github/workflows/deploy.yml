@@ -1,5 +1,6 @@
-# Builds the app and publishes it to GitHub Pages on every push to main.
-# The build runs the content check first: a broken content file stops the deploy.
+# Builds every edition and publishes https://ainaforma.org to GitHub Pages on every push to main.
+# npm run build checks every edition's content first (a broken file stops the deploy), then builds
+# dist/<edition>/ for each folder in content/sites/, the chooser page dist/index.html and dist/CNAME.
 name: Deploy to GitHub Pages
 
 on:
