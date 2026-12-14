@@ -19,6 +19,14 @@ function checkEdition(id) {
   // 1. Schemas, on the files as written (so a misspelt "requires" is caught too).
   for (const m of validate(S.site, e.site)) err(`content/sites/${id}/site.json: ${m}`);
   if (e.site.id !== id) err(`content/sites/${id}/site.json: "id" should be "${id}"`);
+  // The profile may only name drugs, ventilators and machines from content/core/catalogue.json.
+  const cat = e.catalogue;
+  const drugIds = new Set(cat.drugGroups.flatMap((g) => g.drugs.map((d) => d.id)));
+  for (const d of Object.keys(e.site.drugs || {})) if (!drugIds.has(d)) err(`content/sites/${id}/site.json: drug "${d}" is not in ${e.files.catalogue}`);
+  const eq = e.site.equipment || {};
+  for (const [k, list] of [['ventilators', cat.ventilators], ['anaesthesiaMachines', cat.anaesthesiaMachines]]) {
+    for (const v of eq[k] || []) if (!list.some((x) => x.id === v)) err(`content/sites/${id}/site.json: equipment.${k} "${v}" is not in ${e.files.catalogue}`);
+  }
   for (const { file } of e.algorithms) for (const m of validate(S.algorithm, raw(file))) err(`${file}: ${m}`);
   for (const { file } of e.scenarios) for (const m of validate(S.scenario, raw(file))) err(`${file}: ${m}`);
 

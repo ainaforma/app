@@ -37,19 +37,28 @@ No word, drug, dose or order was changed beyond these.
 
 ## 2c. site.json – à confirmer
 
-The Mandritsara edition's profile (`content/sites/mandritsara/site.json`). Nothing here changes what the nurses see yet, except the names and the theme colour. `equipment` is what the current scenarios already assume; no `requires` tags are in the content yet, so it filters nothing today.
+The Mandritsara edition's profile (`content/sites/mandritsara/site.json`), now filled in from the department's own
+documents (list in `docs/sources-hvmm.md`). Nothing in it changes what the nurses see yet, except the names and the
+theme colour. Only what a document states is filled in; everything else is left empty.
 
-- [ ] `name` / `shortName`: "Aina HVMM" (app name on the phone's home screen and in the browser tab)
-- [ ] `title`: "Aina"; `bandLabel`: "HVMM · Mandritsara" (top of the home screen)
-- [ ] `hospital`: "Hôpitaly Vaovao Mahafaly, Mandritsara" (PDF header, À propos, chooser); `place`: "Mandritsara" (chooser button)
-- [ ] `theme`: #0b5d7a (as before)
-- [ ] `languages`: fr
-- [ ] `staffing.anaesthetistOnSite`: false. `referral`: empty. `transferHours`: empty. Not yet used.
-- [ ] `equipment.spo2`: true; `nibp`: true; `ecg`: true; `etco2`: **true** (the Hypoxie, Hypotension, Laryngospasme and Intubation difficile scenarios show EtCO2; Rachianesthésie totale and Hémorragie grave do not). `ventilators`: empty list.
-- [ ] `drugs`: empty. Not yet used.
-- [ ] `signoff`: by and date empty; note "Algorithmes du service, mise à jour oct 2022".
+- [ ] **Anaesthetist on site: no.** No referral hospital or transfer time yet (not in the documents).
+- [x] **Theatres: 2; recovery 4 beds; HDU/ICU 4 beds**, facing each other next to theatre, same building (Joel, 14/12/2026).
+- [ ] **Oxygen:** concentrator, cylinder as back-up (Glostavent test procedure). Piped oxygen and generator not stated.
+- [x] **Equipment:** SpO2, PNI, ECG, EtCO2, suction yes. **No defibrillator** (Joel).
+- [ ] **Anaesthesia machine:** draw-over (Glostavent Helix).
+- [x] **Ventilators:** 2 × Vivo 50 type, used for NIV/CPAP and IPPV (Joel). The ventilator simulator (A2) will be offered in this edition.
+- [ ] **Drugs and presentations** (from the October 2022 cost sheet, the norad/dopamine tables and the fentanyl protocol): diazepam 5 mg/ml 2 ml; kétamine 50 mg/ml 10 ml; propofol 1 % 20 ml; pancuronium 2 mg/ml 2 ml; néostigmine 0,5 mg/ml 1 ml; atropine 1 mg/ml 1 ml; adrénaline 1 mg/1 ml; noradrénaline 8 mg/4 ml; dopamine 200 mg/5 ml; fentanyl 100 µg/2 ml (trial protocol, Dec 2023); naloxone 400 µg; bupivacaïne 0,5 % hyperbare 4 ml and isobare 20 ml; lidocaïne 2 % 20 ml; glucosé 10 %. Listed without a strength (from the trolleys, checklists and paediatric sheet): éphédrine, morphine, lidocaïne adrénalinée, magnésium, calcium (gluconate assumed: the trolley says "Calcium"), ocytocine, misoprostol, acide tranexamique, chlorpromazine, nifédipine, salbutamol, ceftriaxone, ampicilline, oxacilline, gentamicine, métronidazole. **No thiopental, halothane or isoflurane: intravenous anaesthesia only, no volatile agent** (Joel).
+- [ ] **Blood:** available through donors; the transfusion codes of September 2022 copied into the note.
 
-The general edition (`content/sites/general/site.json`), written by Claude for the brief: name "Aina", bandLabel "Version générale", no hospital, `anaesthetistOnSite` false, equipment SpO2, NIBP and ECG true, **EtCO2 false**, signoff empty.
+## 2d. Hospital profile form (`#/profil`, `content/core/catalogue.json`) – à confirmer
+
+Written by Claude for the form. No dose or strength anywhere: each hospital types its own presentations.
+
+- [ ] **Drug list** (names and groups in `content/core/catalogue.json`): right drugs for Madagascar? Missing any (e.g. a local spinal drug, an antibiotic for prophylaxis)? Anything never used? The ids will be the drug calculator's (B1).
+- [ ] **Anaesthesia machines:** "gaz frais continu" and "circuit ouvert (draw-over)" enough as two choices?
+- [ ] **Ventilators:** only "type Vivo 50" for now.
+- [ ] **Required questions:** hospital name, town, short name, address, anaesthetist on site, SpO2, PNI, ECG, EtCO2. Everything else may stay empty.
+- [ ] **Wording of the questions** (`profil.*` in `src/i18n/fr.json`), especially "Un médecin anesthésiste est-il présent sur place ?" and the public-profile warning.
 
 ## 3. Content written for the app (not in the PDF)
 

@@ -26,6 +26,6 @@ export function aboutPage() {
     </dl>
     <h2 class="about-h">${esc(t('role.question'))}</h2>${roleButtons(getRole())}
     <p class="note">${esc(t('role.note'))}</p>
-    <p class="change-site"><a href="/">${esc(t('home.changeSite'))}</a></p>
+    <p class="change-site"><a href="#/profil">${esc(t('profil.link'))}</a><br><a href="/">${esc(t('home.changeSite'))}</a></p>
     <p class="disclaimer">${esc(t('app.disclaimer'))}</p>`;
 }

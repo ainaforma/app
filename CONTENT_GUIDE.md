@@ -56,6 +56,22 @@ only `monitor.json`. Content moves to `core/` only once it is agreed for every h
 ```
 
 Leave a field empty rather than guess. `staffing`, `drugs` and `signoff` are not used by the app yet.
+
+Optional fields, filled in by the profile form: `staffing.nurseAnaesthetists`, `recoveryNurses`, `transferMeans`;
+`facilities` (`theatres`, `recoveryBeds`, `icuBeds`); `oxygen` (`concentrator`, `cylinders`, `piped`, `note`);
+`power` (`generator`, `note`); `equipment.defibrillator`, `suction`, `anaesthesiaMachines`, `ventilators`, `note`;
+`drugs` (`{ "ketamine": { "presentations": ["flacon 50 mg/ml, 10 ml"] } }`); `blood` (`available`, `note`);
+`lead` (`name`, `role`, `date`); `notes`. Drug, ventilator and machine ids must be in `content/core/catalogue.json`
+(`npm run check` says so if not).
+
+### The profile form (`#/profil`)
+
+A hospital lead fills in the profile on their phone, offline: in the general edition from the home screen (and from
+the chooser: "Votre hôpital n'est pas dans la liste ?"), in a hospital's own edition from "À propos", prefilled with
+its current profile. The form produces a `site.json` that passes the schema, to send by WhatsApp, copy or download.
+To add it: create `content/sites/<id>/`, save the file as `site.json`, copy `sections.json` from `general/`, run
+`npm run check`, open a pull request. The lists the form offers (drugs, ventilators, machines) are in
+`content/core/catalogue.json`.
 `equipment` decides what `requires` keeps (below). Every value must be confirmed by the hospital (REVIEW.md, 2c).
 
 ## Content for some hospitals only: `requires`

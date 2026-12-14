@@ -3,7 +3,7 @@
 //
 // - Folders (algorithms, scenarios): files are matched by their "id". A site file with the same id as a
 //   core file replaces it.
-// - Single files (monitor.json, sections.json): the site's copy, if it has one, replaces the core one.
+// - Single files (monitor.json, sections.json, catalogue.json): the site's copy, if it has one, replaces the core one.
 // - "requires": ["etco2", ...] on any object (block, step, option, ...) or on a monitor field
 //   ({ "id": "etco2", "requires": ["etco2"] } in monitor.show) drops it when the site's
 //   equipment lacks one of the items. Nothing in the content uses it yet.
@@ -82,6 +82,7 @@ export function loadEdition(siteId = DEFAULT_SITE) {
   const scenarios = merged('scenarios').map((f) => ({ file: f.file, data: plainMonitor(f.data) }));
   const sections = single(siteId, 'sections.json');
   const monitor = single(siteId, 'monitor.json');
+  const catalogue = single(siteId, 'catalogue.json');
   return {
     id: siteId,
     site,
@@ -89,7 +90,8 @@ export function loadEdition(siteId = DEFAULT_SITE) {
     scenarios,
     sections: sections ? sections.data : { sections: [] },
     monitor: monitor ? monitor.data : {},
-    files: { sections: sections && sections.file, monitor: monitor && monitor.file }
+    catalogue: catalogue ? catalogue.data : { drugGroups: [], ventilators: [], anaesthesiaMachines: [] },
+    files: { sections: sections && sections.file, monitor: monitor && monitor.file, catalogue: catalogue && catalogue.file }
   };
 }
 
@@ -128,6 +130,7 @@ export function editionPlugin(siteId) {
         scenarios: e.scenarios.map((f) => f.data),
         sections: e.sections.sections || [],
         monitor: e.monitor,
+        catalogue: e.catalogue,
         pdf: hasPdf(siteId) ? pdfName(siteId) : null
       });
     }
