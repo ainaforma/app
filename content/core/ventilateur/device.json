@@ -613,7 +613,14 @@
     "recruitTau": 20,
     "svO2": 0.7,
     "etco2Gap": 0.5,
-    "disconnectedPaw": 0.5
+    "disconnectedPaw": 0.5,
+    "secretionRGain": 3,
+    "blockRGain": 15,
+    "secretionShunt": 0.1,
+    "sitUpCGain": 1.15,
+    "sitUpShuntGain": 0.8,
+    "maskResidualK": 0,
+    "_patientNote": "secretionRGain: R × (1 + gain × secretions 0–1); blockRGain: same for a blocked or kinked trach; secretionShunt: added to the shunt at full secretions; sitUpCGain / sitUpShuntGain: compliance and shunt multipliers when sitting up; maskResidualK: mask leak left after repositioning."
   },
   "monitorPage": {
     "_note": "Layout of the Monitor page as on a photo of a running Vivo 50 (DOTmed listing 4897622, VCV(A), disconnection alarm): four columns, values the unit cannot measure shown greyed and empty. Leakage is greyed with the valve circuit, Rise Time in VCV.",

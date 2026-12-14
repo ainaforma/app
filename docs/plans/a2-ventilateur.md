@@ -1,7 +1,9 @@
 # A2 – Ventilateur (type Vivo 50): plan and progress
 
 Full spec: `docs/brief-simulateur-ventilateur.md`. Offered only in editions whose `site.json` lists `"vivo50"`
-(Mandritsara). First on the home screen for the recovery nurse role.
+(Mandritsara). **Audience: the recovery / ICU nurses** (Joel, Dec 2026: at Mandritsara the Vivo 50 is theirs, not the
+nurse anaesthetists'; the brief's "also nurse anaesthetists" no longer applies). First on the home screen for the
+"réveil / réanimation" role, last for the nurse anaesthetist role (roles only reorder, never hide).
 
 **Files**
 - `content/core/ventilateur/device.json`: modes, ranges (spec sheet), defaults per mode, 1–9 step mappings, alarms,
@@ -19,8 +21,13 @@ Full spec: `docs/brief-simulateur-ventilateur.md`. Offered only in editions whos
    all 13 modes listed (9 shown as "non simulé"), circuit change only in standby, Home mode lock and hold − + to
    unlock, live pressure / flow / volume curves, 8-value field, alarm bar and LEDs, 60 s audio pause, beeps, "Aide"
    overlay naming each key. Minimal patient strip (SpO2, comfort, O2 L/min, disconnect) until step 3.
-   **Stopped here for Joel.**
-3. Alarms polish and the full patient panel (drawing, mask reposition, suction, sit up).
+   Reviewed by Joel and merged (PR #3).
+3. ✓ Patient panel: side-view drawing (mask or trach, chest rising with the volume, sitting up, circuit hanging open
+   when disconnected, secretions and mask leak shown), separate patient monitor (SpO2, pulse), own rate and effort,
+   "fatigué / confortable" cue; actions: O2 L/min, reposition the mask, suction the trach, sit up / lie down,
+   disconnect / reconnect. Model: secretions and a blocked tube raise R (and secretions the shunt), sitting up raises
+   C and lowers the shunt; one more unit test. In Mode libre nothing causes secretions or a mask leak yet: the
+   scenario events (step 4) will.
 4. Scenario engine; scenarios 1 (CPAP au réveil) and 4 (trachéotomie PCV(A)).
 5. Scenarios 2, 3, 5, 6; the Fiches.
 6. Phone check offline, review, CHANGELOG.

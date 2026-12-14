@@ -4,7 +4,7 @@ For Claude Code, working in this repository. Read README.md, CONTENT_GUIDE.md an
 
 ## Goal
 
-A new section, **Ventilateur**, that teaches **recovery nurses** (salle de réveil), the main users of this ventilator, and also nurse anaesthetists, to set up and run a ventilator of the Breas Vivo 50 type in recovery in three uses:
+A new section, **Ventilateur**, that teaches **recovery nurses** (salle de réveil), the users of this ventilator (and ICU nurses; not the nurse anaesthetists, Joel Dec 2026), to set up and run a ventilator of the Breas Vivo 50 type in recovery in three uses:
 
 1. **CPAP** (mask)
 2. **VNI**: pressure support with a backup rate (mask, leak circuit)

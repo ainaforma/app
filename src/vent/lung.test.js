@@ -79,3 +79,16 @@ test('Audio pause lasts 60 s', () => {
   assert.equal(audible(a, 159.9), false);
   assert.equal(audible(a, 160), true);
 });
+
+test('Secretions lower the Vt in PCV and suction brings it back; sitting up raises it', () => {
+  const p = { ...base, mode: 'PCV(A)', pinsp: 20, peep: 5 };
+  const vtAfter = (extra) => {
+    const s = createSim(passive, M); s.V = p.peep * passive.C;
+    run(s, { ...p, ...extra }, passive, 30);
+    return s.history[s.history.length - 1].vt;
+  };
+  const clear = vtAfter({}), secr = vtAfter({ secretions: 1 }), up = vtAfter({ sitUp: true }), blocked = vtAfter({ tubeBlock: 1 });
+  assert.ok(secr < clear * 0.75, `secretions: ${secr.toFixed(0)} vs ${clear.toFixed(0)} ml`);
+  assert.ok(blocked < clear * 0.3, `blocked tube: ${blocked.toFixed(0)} ml`);
+  assert.ok(up > clear * 1.05, `sitting up: ${up.toFixed(0)} vs ${clear.toFixed(0)} ml`);
+});
