@@ -3,6 +3,14 @@
 The newest entry appears in the app: version, date, and the "Quoi de neuf" bullets (in French, for the nurses).
 Add a new entry at the top for every release. "Notes" is for us only.
 
+## 0.5.0 – 2026-12-14
+### Quoi de neuf
+- Ventilateur : 6 scénarios (CPAP au réveil, VNI pour hypercapnie, fuite au masque et alarmes, trachéotomie en PCV(A) et en VCV(A), démarrage et arrêt), avec objectifs cochés automatiquement et un bilan à la fin.
+- Ventilateur : 27 fiches courtes, une par réglage, par alarme et par geste.
+### Notes
+- Roadmap A2 steps 4–6. Engine src/vent/scenario.js; content in content/core/ventilateur/scenarios/ and fiches.json, all in REVIEW.md.
+- Model: CO2 production from the weight, patient effort solved from the preset PaCO2; missed efforts counted.
+
 ## 0.4.1 – 2026-12-14
 ### Quoi de neuf
 - Ventilateur : le patient est dessiné sous l'appareil (masque ou canule), avec un moniteur séparé pour la SpO2, et les gestes de l'infirmier : oxygène, repositionner le masque, aspirer la canule, asseoir le patient, rebrancher le circuit.

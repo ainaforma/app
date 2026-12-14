@@ -1,0 +1,183 @@
+{
+  "id": "trach-pcv",
+  "order": 4,
+  "title": "Trachéotomie en PCV(A)",
+  "place": "Réanimation",
+  "summary": "Patient trachéotomisé : monter la ventilation invasive en PCV(A), puis gérer un Vt bas dû aux sécrétions.",
+  "patient": {
+    "preset": "neuro",
+    "label": "M. T., 50 kg, maladie neuromusculaire, trachéotomisé"
+  },
+  "circuit": "leak",
+  "start": {
+    "power": "off",
+    "mode": "PSV"
+  },
+  "story": [
+    "M. T. arrive en réanimation avec sa trachéotomie. Il est ventilé la nuit à domicile.",
+    "{appel} prescrit : PCV(A), P insp 14 cmH2O, PEEP 5, fréquence 14/min, Ti 1,0 s. Alarme Vt bas à 250 ml.",
+    "Le dernier patient était sous masque : l'appareil est encore réglé pour un circuit à fuite. M. T. a un circuit à valve expiratoire."
+  ],
+  "tasks": [
+    {
+      "id": "on",
+      "text": "Allumer le ventilateur",
+      "check": [
+        {
+          "what": "power",
+          "value": "on"
+        }
+      ],
+      "fiche": "demarrage"
+    },
+    {
+      "id": "circuit",
+      "text": "Choisir le circuit à valve expiratoire (Autres, en veille)",
+      "check": [
+        {
+          "what": "circuit",
+          "value": "valve"
+        }
+      ],
+      "fiche": "circuit"
+    },
+    {
+      "id": "mode",
+      "text": "Choisir le mode PCV(A)",
+      "check": [
+        {
+          "what": "mode",
+          "value": "PCV(A)"
+        }
+      ],
+      "fiche": "pcv"
+    },
+    {
+      "id": "settings",
+      "text": "Régler P insp 14, PEEP 5, fréquence 14, Ti 1,0 s",
+      "check": [
+        {
+          "what": "mode",
+          "value": "PCV(A)"
+        },
+        {
+          "what": "setting",
+          "key": "pinsp",
+          "min": 14,
+          "max": 14
+        },
+        {
+          "what": "setting",
+          "key": "peep",
+          "min": 5,
+          "max": 5
+        },
+        {
+          "what": "setting",
+          "key": "rate",
+          "min": 14,
+          "max": 14
+        },
+        {
+          "what": "setting",
+          "key": "ti",
+          "min": 0.95,
+          "max": 1.05
+        }
+      ],
+      "fiche": "pinsp"
+    },
+    {
+      "id": "lowvt",
+      "text": "Régler l'alarme Vt bas à 250 ml",
+      "check": [
+        {
+          "what": "limit",
+          "key": "lowVt",
+          "min": 250,
+          "max": 250
+        }
+      ],
+      "fiche": "alarme-lowVt"
+    },
+    {
+      "id": "start",
+      "text": "Démarrer la ventilation",
+      "after": "circuit",
+      "check": [
+        {
+          "what": "running",
+          "value": true
+        }
+      ],
+      "fiche": "demarrage"
+    },
+    {
+      "id": "vt",
+      "text": "Vt entre 5 et 8 ml/kg pendant 20 s",
+      "after": "start",
+      "check": [
+        {
+          "what": "running",
+          "value": true
+        },
+        {
+          "what": "monitor",
+          "key": "vtPerKg",
+          "min": 5,
+          "max": 8
+        }
+      ],
+      "forS": 20,
+      "fiche": "pcv"
+    },
+    {
+      "id": "suction",
+      "text": "Aspirer la canule",
+      "afterEvent": "secretions",
+      "check": [
+        {
+          "what": "patient",
+          "key": "secretions",
+          "max": 0.05
+        }
+      ],
+      "fiche": "alarme-lowVt"
+    },
+    {
+      "id": "vtback",
+      "text": "Vt revenu au-dessus de 5 ml/kg, plus d'alarme Vt bas, pendant 20 s",
+      "after": "suction",
+      "check": [
+        {
+          "what": "running",
+          "value": true
+        },
+        {
+          "what": "monitor",
+          "key": "vtPerKg",
+          "min": 5
+        },
+        {
+          "what": "alarm",
+          "key": "lowVt",
+          "value": false
+        }
+      ],
+      "forS": 20,
+      "fiche": "alarme-lowVt"
+    }
+  ],
+  "events": [
+    {
+      "id": "secretions",
+      "afterTask": "vt",
+      "delayS": 20,
+      "set": {
+        "secretions": 0.7
+      },
+      "say": "M. T. tousse. Vous entendez des gargouillements dans la canule."
+    }
+  ],
+  "_note": "Values written by Claude, to be checked (npm run review lists them). {appel} is replaced with the site's escalation (site.json staffing)."
+}

@@ -11,12 +11,12 @@ import { getRole, setRole } from './role.js';
 import { rolePage, aboutPage } from './views/about.js';
 import { site } from './content.js';
 import { profilePage, mountProfile } from './views/profile.js';
-import { ventIndex, ventPatients, mountVent } from './views/vent.js';
+import { ventIndex, ventPatients, mountVent, ventFiches, ventFiche } from './views/vent.js';
 
 const app = document.getElementById('app');
 let cleanup = () => {};
 
-// Routes: #/ · #/profil · #/ventilateur[/libre[/<patient>]] · #/simulations · #/sim/<id> · #/algorithmes · #/algo/<id>?kg=18 · #/apropos · #/role/<id>
+// Routes: #/ · #/profil · #/ventilateur[/libre[/<patient>] | /scenario/<id> | /fiches[/<id>]] · #/simulations · #/sim/<id> · #/algorithmes · #/algo/<id>?kg=18 · #/apropos · #/role/<id>
 function route() {
   cleanup(); cleanup = () => {};
   const [path, query] = (location.hash.slice(1) || '/').split('?');
@@ -39,6 +39,14 @@ function route() {
     window.scrollTo(0, 0);
     return;
   }
+  else if (parts[0] === 'ventilateur' && parts[1] === 'scenario' && parts[2]) {
+    app.innerHTML = back('#/ventilateur') + '<div id="vent"></div>';
+    cleanup = mountVent(app.querySelector('#vent'), null, parts[2]);
+    window.scrollTo(0, 0);
+    return;
+  }
+  else if (parts[0] === 'ventilateur' && parts[1] === 'fiches' && parts[2]) html = back('#/ventilateur/fiches') + ventFiche(parts[2]);
+  else if (parts[0] === 'ventilateur' && parts[1] === 'fiches') html = back('#/ventilateur') + ventFiches();
   else if (parts[0] === 'ventilateur' && parts[1] === 'libre') html = back('#/ventilateur') + ventPatients();
   else if (parts[0] === 'ventilateur') html = back('#/') + ventIndex();
   else if (parts[0] === 'profil') {

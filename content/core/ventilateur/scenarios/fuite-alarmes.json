@@ -1,0 +1,114 @@
+{
+  "id": "fuite-alarmes",
+  "order": 3,
+  "title": "Fuite au masque et alarmes",
+  "place": "Salle de réveil",
+  "summary": "Patient sous VNI : le masque fuit, puis le circuit se débranche. Reconnaître, regarder le patient, corriger.",
+  "patient": {
+    "preset": "bpco",
+    "label": "M. A., 55 kg, BPCO, sous VNI depuis 1 heure"
+  },
+  "circuit": "leak",
+  "start": {
+    "power": "on",
+    "running": true,
+    "mode": "PSV",
+    "settings": {
+      "PSV": {
+        "pinsp": 16,
+        "peep": 5,
+        "trigIn": 3,
+        "trigEx": 4,
+        "backupRate": 12
+      }
+    }
+  },
+  "story": [
+    "M. A. est sous VNI (PSV 16/5) depuis une heure, bien adapté. Vous êtes à côté pour la surveillance.",
+    "Règle pour chaque alarme : regarder d'abord le patient, puis le masque et le circuit, puis l'appareil."
+  ],
+  "tasks": [
+    {
+      "id": "mask",
+      "text": "Repositionner le masque",
+      "afterEvent": "fuite",
+      "check": [
+        {
+          "what": "patient",
+          "key": "maskLeakK",
+          "max": 1
+        }
+      ],
+      "fiche": "alarme-highLeak"
+    },
+    {
+      "id": "pause",
+      "text": "Mettre l'alarme en pause audio pendant que vous agissez",
+      "afterEvent": "debranche",
+      "optional": true,
+      "check": [
+        {
+          "what": "paused"
+        }
+      ],
+      "fiche": "pause-audio"
+    },
+    {
+      "id": "reconnect",
+      "text": "Rebrancher le circuit",
+      "afterEvent": "debranche",
+      "check": [
+        {
+          "what": "patient",
+          "key": "disconnected",
+          "value": false
+        }
+      ],
+      "fiche": "alarme-lowP"
+    },
+    {
+      "id": "ok",
+      "text": "Plus d'alarme Pression basse, patient ventilé pendant 20 s",
+      "after": "reconnect",
+      "check": [
+        {
+          "what": "running",
+          "value": true
+        },
+        {
+          "what": "alarm",
+          "key": "lowP",
+          "value": false
+        },
+        {
+          "what": "monitor",
+          "key": "vtPerKg",
+          "min": 4
+        }
+      ],
+      "forS": 20,
+      "fiche": "alarme-lowP"
+    }
+  ],
+  "events": [
+    {
+      "id": "fuite",
+      "at": 20,
+      "from": "running",
+      "set": {
+        "maskLeakK": 30
+      },
+      "say": "M. A. s'agite et tire sur son masque. Vous entendez de l'air siffler."
+    },
+    {
+      "id": "debranche",
+      "afterTask": "mask",
+      "delayS": 25,
+      "set": {
+        "disconnected": true
+      },
+      "say": "Pendant la toilette, le circuit s'est détaché du masque."
+    }
+  ],
+  "_note": "Values written by Claude, to be checked (npm run review lists them). {appel} is replaced with the site's escalation (site.json staffing)."
+}

@@ -348,3 +348,27 @@ h1.page{font:700 26px/1.1 var(--cond);text-transform:uppercase;letter-spacing:.0
 .vpat-svg .secr{fill:#e6dc9a;stroke:#9b8f3c}
 .vpat-svg .leak{stroke:#4d8fb0;stroke-width:2;stroke-linecap:round}
 .vpat-say{min-height:20px;margin:6px 0 0;font-size:14px;color:var(--muted)}
+.vscn{margin:0 0 12px;padding:10px 14px;border-left:4px solid var(--ink);background:#fff}
+.vscn p{margin:6px 0;font-size:15px;line-height:1.45}
+.vscn-k,.fiche-k{margin:0;font:700 12px var(--cond);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.vtasks{margin:12px 14px 0;padding-top:10px;border-top:3px solid var(--ink)}
+.vtasks ol{margin:6px 0;padding-left:22px}
+.vtasks li{margin:5px 0;font-size:15px}
+.vtasks li.done{color:var(--ok)}
+.vtasks li small{color:var(--muted)}
+.vlog{list-style:none;margin:8px 0;padding:0}
+.vlog li{margin:4px 0;padding:6px 10px;background:#fff4d6;border-radius:4px;font-size:14px}
+.vlog li.ok{background:#e3f1e3;color:var(--ok);font-weight:600}
+.vlog small{color:var(--muted);margin-right:6px}
+.vdebrief{padding:4px 14px}
+.vdeb-score{font:700 18px var(--cond)}
+.vdeb-rows{padding-left:22px}
+.vdeb-rows li{margin:6px 0}
+.vdeb-rows li span{display:block}
+.vdeb-rows li b{font:700 14px var(--cond)}
+.vdeb-rows li.done b{color:var(--ok)}
+.vdeb-rows li.miss b{color:var(--bad)}
+.vdeb-rows li.opt b{color:var(--muted)}
+.fiche{padding:0 2px}
+.fiche p,.fiche li{font-size:16px;line-height:1.5}
+.fiche-bad li{color:var(--bad)}

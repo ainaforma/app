@@ -11,8 +11,9 @@
 //   peep, cpap, pinsp, rate, ti, riseMs, trigLmin (null = Off), expPct (cycle when the flow falls to this % of its peak), minTi, maxTi, backupRate, backupTi,
 //   vt, flowPattern ('square'|'decel'), vcvFrac, highP (breath ends there), o2Lmin, maskLeakK (unintended leak: k·P/√10 L/min, so k√P at 10 cmH2O),
 //   secretions (0–1: raise R and the shunt; suction clears them), tubeBlock (0–1: plugged or kinked trach, raises R), sitUp
-// pt (the patient): see content/core/ventilateur/patients.json. Its unsupported breathing sets its normal
-// ventilation (unsupportedVa), so with no ventilator it stays at its starting PaCO2.
+// pt (the patient): see content/core/ventilateur/patients.json. CO2 production follows the weight: an alveolar
+// ventilation of vaPerKg × weight gives a PaCO2 of 40. The patient's effort is found (patientEffort) so that their
+// unsupported breathing holds their preset PaCO2; pt.effort = 0 makes a passive lung (tests).
 
 export const DT = 0.01;
 const PER_MIN = 60;
@@ -21,25 +22,36 @@ const sev = (po2) => { const p = Math.max(po2, 0.1); return 1 / (23400 / (p * p 
 
 // The patient's own unsupported alveolar ventilation (L/min), from one breath of their effort with no ventilator.
 // Unsupported breathing then holds the preset's PaCO2: vaNorm = this × PaCO2 / 40.
-export function unsupportedVa(pt, m) {
+export function unsupportedVa(pt, m, effort = pt.effort) {
   const period = PER_MIN / pt.rate, tiS = Math.min(m.spontTiMax, m.spontTiFrac * period);
   let V = 0, vin = 0;
   for (let c = 0; c < 3; c++) {
     vin = 0;
     for (let t = 0; t < period; t += DT) {
-      const pmus = t < tiS ? pt.effort * Math.sin(Math.PI * t / tiS) : 0;
+      const pmus = t < tiS ? effort * Math.sin(Math.PI * t / tiS) : 0;
       const q = (pmus - V / pt.C) / pt.R;
       V = Math.max(0, V + q * 1000 * DT);
       if (q > 0) vin += q * 1000 * DT;
     }
   }
-  return Math.max(0.2, (vin - pt.deadSpace) / 1000 * pt.rate);
+  return Math.max(0, (vin - pt.deadSpace) / 1000 * pt.rate);
+}
+
+// The effort (peak Pmus, cmH2O) at which breathing alone gives the preset PaCO2.
+export function patientEffort(pt, m) {
+  if (pt.effort === 0) return 0;
+  const want = m.vaPerKg * pt.weightKg * 40 / pt.paco2;
+  let lo = 0, hi = 60;
+  for (let i = 0; i < 30; i++) { const mid = (lo + hi) / 2; if (unsupportedVa(pt, m, mid) < want) lo = mid; else hi = mid; }
+  return (lo + hi) / 2;
 }
 
 export function createSim(pt, m) {
-  const va0 = unsupportedVa(pt, m);
+  const effort = patientEffort(pt, m);
+  const va0 = effort ? unsupportedVa(pt, m, effort) : m.vaPerKg * pt.weightKg * 40 / pt.paco2;
   return {
-    vaNorm: va0 * pt.paco2 / 40,
+    effort,
+    vaNorm: m.vaPerKg * pt.weightKg,
     drive: 1,
     t: 0,
     V: 0,
@@ -48,6 +60,7 @@ export function createSim(pt, m) {
     phase: 'exp', tPhase: 10, lastStart: -100, lastPatient: -100, patientBreath: false,
     peakEst: 0, emaQ: 0, emaSqrt: 0, kEst: 0,
     cur: null, history: [],                 // closed breaths, newest last
+    efforts: [], effortPending: false,      // the patient's last efforts: 1 triggered, 0 missed
     vaSmooth: va0,
     paco2: pt.paco2,
     recruitP: 0,
@@ -77,7 +90,10 @@ function closeBreath(s) {
   if (s.history.length > 30) s.history.shift();
 }
 
+function logEffort(s, ok) { s.efforts.push(ok); if (s.efforts.length > 10) s.efforts.shift(); }
+
 function startInsp(s, p, patient) {
+  if (patient && s.effortPending) { s.effortPending = false; logEffort(s, 1); }
   closeBreath(s);
   s.cur = newBreath(s.t, patient);
   s.phase = 'insp'; s.tPhase = 0; s.lastStart = s.t; s.patientBreath = patient; s.peakEst = 0; s.vAtStart = s.V;
@@ -105,11 +121,17 @@ export function step(s, p, pt, m, dt = DT) {
 
   // 1. The patient's own effort: a half-sine at the start of each of their breaths.
   const period = PER_MIN / pt.rate;
-  s.tp += dt; if (s.tp >= period) s.tp -= period;
+  s.tp += dt;
   const tiS = Math.min(m.spontTiMax, m.spontTiFrac * period);
+  // Each effort is logged: triggered a breath (1) or missed (0). CPAP has no trigger, so no effort is missed there.
+  if (s.effortPending && s.tp >= tiS) { s.effortPending = false; logEffort(s, 0); }
+  if (s.tp >= period) {
+    s.tp -= period;
+    if (s.drive >= 0.2 && p.running && !p.disconnected && p.mode !== 'CPAP') s.effortPending = true;
+  }
   // Drive falls when the ventilator lowers the PaCO2 below the patient's usual level (and rises above it).
   s.drive = Math.min(1.5, Math.max(0, (s.paco2 - 20) / (pt.paco2 - 20)));
-  const effort = s.drive < 0.2 ? 0 : pt.effort * s.drive;
+  const effort = s.drive < 0.2 ? 0 : s.effort * s.drive;
   s.pmus = s.tp < tiS ? effort * Math.sin(Math.PI * s.tp / tiS) : 0;
 
   // The patient's state today: secretions and a blocked tube raise the resistance, sitting up helps the compliance.
@@ -262,6 +284,7 @@ export function monitor(s, pt, m) {
     pulse: 80 + (s.spo2 < 0.9 ? 25 : 0) + (s.paco2 > 60 ? 10 : 0),
     fio2: s.fio2 * 100,
     etco2: breathing ? s.paco2 * (1 - m.etco2Gap * Math.min(1, pt.deadSpace / Math.max(vtLast, 1))) : 0,
-    paco2: s.paco2
+    paco2: s.paco2,
+    missedPct: s.efforts.length >= 5 ? Math.round(100 * s.efforts.filter((e) => !e).length / s.efforts.length) : 0
   };
 }

@@ -10,9 +10,16 @@ import { createAlarms, evaluate, started, audioPause, paused, audible, top, leds
 import {
   OFF, isSimulated, defaultsFor, setupItems, alarmItems, defaultLimits, stepValue, format, context, resolve, ventilationOf
 } from '../vent/settings.js';
+import { createRun, tick, shownTasks, debrief, setupPatient, setupDevice } from '../vent/scenario.js';
+import { withAppel } from '../vent/escalation.js';
+import { site } from '../content.js';
 
 const device = ventilateur && ventilateur.device;
 const banner = () => `<p class="vent-banner">${esc(device.banner)}</p>`;
+const sayAppel = (text) => withAppel(site, text);
+const scenarioList = () => (ventilateur && ventilateur.scenarios) || [];
+const fiches = () => (ventilateur && ventilateur.fiches) || [];
+const ficheLink = (id) => { const f = fiches().find((x) => x.id === id); return f ? `<a href="#/ventilateur/fiches/${esc(f.id)}">${esc(f.title)}</a>` : ''; };
 
 export function ventIndex() {
   if (!device) return `<p>${esc(t('notFound'))}</p>`;
@@ -20,9 +27,10 @@ export function ventIndex() {
     <p class="note">${esc(t('vent.audience'))}</p>
     <div class="idx-list">
       <a class="idx" href="#/ventilateur/libre"><span class="idx-t"><b>${esc(t('vent.free'))}</b><small>${esc(t('vent.free.desc'))}</small></span><span class="idx-s">${esc(t('vent.open'))}</span></a>
-      <div class="idx off"><span class="idx-t"><b>${esc(t('vent.scenarios'))}</b><small>${esc(t('vent.soon'))}</small></span></div>
-      <div class="idx off"><span class="idx-t"><b>${esc(t('vent.fiches'))}</b><small>${esc(t('vent.soon'))}</small></span></div>
+      <a class="idx" href="#/ventilateur/fiches"><span class="idx-t"><b>${esc(t('vent.fiches'))}</b><small>${esc(t('vent.fiches.desc'))}</small></span><span class="idx-s">${esc(t('vent.open'))}</span></a>
     </div>
+    <h2 class="about-h">${esc(t('vent.scenarios'))}</h2>
+    <div class="idx-list">${scenarioList().map((x) => `<a class="idx" href="#/ventilateur/scenario/${esc(x.id)}"><span class="idx-t"><b>${esc(x.order + '. ' + x.title)}</b><small>${esc(x.place + ' · ' + x.summary)}</small></span><span class="idx-s">${esc(t('vent.open'))}</span></a>`).join('')}</div>
     <h2 class="about-h">${esc(t('vent.about'))}</h2>
     ${device.about.map((p) => `<p class="note">${esc(p)}</p>`).join('')}`;
 }
@@ -35,6 +43,27 @@ export function ventPatients() {
       <span class="idx-t"><b>${esc(p.label)}</b><small>${esc(t('vent.patientLine', { kg: p.weightKg, iface: p.interface }))}</small></span></a>`).join('')}</div>`;
 }
 
+// ---------- the Fiches ----------
+
+export function ventFiches() {
+  if (!device) return `<p>${esc(t('notFound'))}</p>`;
+  const group = (kind) => `<h2 class="about-h">${esc(t('vent.fiches.' + kind))}</h2><div class="idx-list">${fiches().filter((f) => f.kind === kind)
+    .map((f) => `<a class="idx" href="#/ventilateur/fiches/${esc(f.id)}"><span class="idx-t"><b>${esc(f.title)}</b></span></a>`).join('')}</div>`;
+  return `<h1 class="page">${esc(t('vent.fiches'))}</h1>${banner()}${['geste', 'alarme', 'reglage'].map(group).join('')}`;
+}
+
+export function ventFiche(id) {
+  const f = fiches().find((x) => x.id === id);
+  if (!f) return `<p>${esc(t('notFound'))}</p>`;
+  const list = (cls, items) => items && items.length ? `<ul class="${cls}">${items.map((x) => `<li>${esc(sayAppel(x))}</li>`).join('')}</ul>` : '';
+  return `<article class="fiche"><p class="fiche-k">${esc(t('vent.fiches.' + f.kind))}</p><h1 class="page">${esc(f.title)}</h1>
+    <p>${esc(sayAppel(f.what))}</p>
+    ${f.start ? `<h2 class="about-h">${esc(t('vent.fiche.start'))}</h2><p>${esc(sayAppel(f.start))}</p>` : ''}
+    ${f.steps ? `<h2 class="about-h">${esc(t(f.kind === 'alarme' ? 'vent.fiche.alarmSteps' : 'vent.fiche.steps'))}</h2>${list('fiche-steps', f.steps)}` : ''}
+    ${f.mistakes ? `<h2 class="about-h">${esc(t('vent.fiche.mistakes'))}</h2>${list('fiche-bad', f.mistakes)}` : ''}
+    ${banner()}</article>`;
+}
+
 // ---------- the device ----------
 
 const KEYS = [
@@ -43,26 +72,29 @@ const KEYS = [
 const chunk = (list, n, i) => list.slice(i * n, i * n + n);
 const hhmm = () => { const d = new Date(); return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
 
-export function mountVent(root, patientId) {
-  const pt = device && ventilateur.patients.find((p) => p.id === patientId);
+// Mode libre: mountVent(root, patientId). A scenario: mountVent(root, null, scenarioId).
+export function mountVent(root, patientId, scenarioId) {
+  const scn = scenarioId ? scenarioList().find((x) => x.id === scenarioId) : null;
+  const pt = device && (scenarioId ? scn && setupPatient(ventilateur.patients, scn) : setupPatient(ventilateur.patients, null, patientId));
   if (!pt) { root.innerHTML = `<p>${esc(t('notFound'))}</p>`; return () => {}; }
   const M = device.model, menu = device.menu, SECS = menu.sections, PER = menu.itemsPerPage;
 
-  const dev = {
-    power: 'off', running: false, stopConfirmUntil: -1,
-    mode: 'PSV', modeShown: 'PSV', circuit: pt.interface === 'trachéotomie' ? 'valve' : 'leak', home: false,
-    settings: {}, limits: defaultLimits(device), sec: 3, page: 0, sel: -1, msg: null, confirm: null, help: false, sound: true,
-    patient: { disconnected: false, o2Lmin: 0, maskLeakK: 0 }
-  };
-  for (const m of ['PSV', 'CPAP', 'PCV(A)', 'VCV(A)']) dev.settings[m] = defaultsFor(device, m);
-  if (dev.circuit === 'valve') dev.mode = dev.modeShown = 'PCV(A)';
+  const dev = Object.assign(setupDevice(device, pt, scn), { sec: 3, page: 0, sel: -1, msg: null, confirm: null, help: false, sound: true });
+  if (dev.power === 'on') { dev.sec = 0; dev.sel = 0; }
 
   const sim = createSim(pt, M);
   const alarms = createAlarms();
+  if (dev.running) started(alarms, 0);
+  const run = scn ? createRun() : null;
   let params = resolve(device, dev);
   let mon = monitor(sim, pt, M);
 
-  root.innerHTML = `<div class="vent">${banner()}
+  const storyHtml = scn ? `<section class="vscn" id="vscn">
+      <p class="vscn-k">${esc(scn.place)} · ${esc(t('vent.scenario'))} ${scn.order}</p>
+      <h1 class="page">${esc(scn.title)}</h1>
+      ${scn.story.map((p) => `<p>${esc(sayAppel(p))}</p>`).join('')}
+    </section>` : '';
+  root.innerHTML = `<div class="vent">${banner()}${storyHtml}
     <div class="vdev">
       <div class="vtop">
         <span class="led red" id="led-red" title="${esc(t('vent.led.red'))}"></span>
@@ -84,6 +116,8 @@ export function mountVent(root, patientId) {
       <p class="vhelp vhelp-switch">${esc(t('vent.help.switch'))} ${esc(t('vent.help.unlock'))}</p>
     </div>
     <div class="vpat" id="vpat"></div>
+    ${scn ? `<section class="vtasks"><h2 class="about-h">${esc(t('vent.tasks'))}</h2><ol id="vtasks"></ol><ul class="vlog" id="vlog"></ul>
+      <div class="btns"><button type="button" class="btn primary" data-tool="end">${esc(t('vent.end'))}</button></div></section>` : ''}
     <div class="btns vtools">
       <button type="button" class="btn" data-tool="help" aria-pressed="false">${esc(t('vent.helpBtn'))}</button>
       <button type="button" class="btn" data-tool="sound" aria-pressed="true">${esc(t('vent.sound'))}</button>
@@ -212,7 +246,7 @@ export function mountVent(root, patientId) {
     ].filter(Boolean).join(' ');
     const st = dev.settings[dev.mode];
     const setPeep = dev.mode === 'CPAP' ? st.cpap : (st.peep === OFF ? 0 : st.peep);
-    const BG = device.bargraphs, vNow = Math.max(0, sim.V - (sim.vAtStart || 0));
+    const BG = device.bargraphs, vNow = dev.running ? Math.max(0, sim.V - (sim.vAtStart || 0)) : 0;   // nothing measured in standby
     bar('vbar-p', sim.paw, BG.pressureMax, { peep: setPeep, lo: dev.limits.lowP, hi: dev.limits.highP });
     bar('vbar-v', vNow, BG.volumeMax, { lo: dev.limits.lowVt, hi: dev.limits.highVt });
     const pn = screen.querySelector('#vbar-p-n'), vn = screen.querySelector('#vbar-v-n');
@@ -295,7 +329,7 @@ export function mountVent(root, patientId) {
     const sp = Math.round(sim.spo2 * 100);
     const spEl = $('vp-spo2'); spEl.textContent = sp + ' %'; spEl.className = sp < 90 ? 'low' : '';
     $('vp-pulse').textContent = Math.round(mon.pulse) + '/min';
-    const eff = sim.drive < 0.2 ? 'none' : pt.effort * sim.drive >= 14 ? 'strong' : pt.effort * sim.drive >= 8 ? 'medium' : 'weak';
+    const eff = sim.drive < 0.2 ? 'none' : sim.effort * sim.drive >= 14 ? 'strong' : sim.effort * sim.drive >= 8 ? 'medium' : 'weak';
     $('vp-effort').textContent = t('vent.effort.' + eff);
     const cue = $('vp-cue'); cue.className = 'cue ' + (tired ? 'bad' : 'ok'); cue.textContent = t(tired ? 'vent.tired' : 'vent.comfortable');
     $('vp-o2').textContent = P.o2Lmin + ' L/min';
@@ -438,6 +472,7 @@ export function mountVent(root, patientId) {
     if (tool) {
       if (tool.dataset.tool === 'help') { dev.help = !dev.help; vdev.classList.toggle('show-help', dev.help); tool.setAttribute('aria-pressed', String(dev.help)); }
       if (tool.dataset.tool === 'sound') { dev.sound = !dev.sound; tool.setAttribute('aria-pressed', String(dev.sound)); }
+      if (tool.dataset.tool === 'end') showDebrief();
       return;
     }
     const pb = ev.target.closest('[data-pat]'); if (!pb) return;
@@ -491,15 +526,57 @@ export function mountVent(root, patientId) {
     $('led-yellow').classList.toggle('on', on && l.yellow);
     $('led-pause').classList.toggle('on', on && paused(alarms, sim.t));
     updateHold(); animatePatient();
-    if (tnow - lastLive > 300) { lastLive = tnow; renderLive(); updatePatient(); curveLabels(); }
+    if (tnow - lastLive > 300) { lastLive = tnow; scenarioTick(); renderLive(); updatePatient(); curveLabels(); }
+    if (ended) return;
     sound();
     raf = requestAnimationFrame(frame);
   }
-  renderScreen(); renderPatient();
+  // ----- the scenario: tasks checked a few times a second, events that happen to the patient, the debrief -----
+  let ended = false;
+  const mmss = (sec) => `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, '0')}`;
+  function renderTasks() {
+    if (!scn) return;
+    $('vtasks').innerHTML = shownTasks(scn, run).map((k) => `<li class="${run.done[k.id] != null ? 'done' : ''}">${esc(sayAppel(k.text))}${k.optional ? ` <small>(${esc(t('vent.optional'))})</small>` : ''}${run.done[k.id] != null ? ` <small>✓ ${mmss(run.done[k.id])}</small>` : ''}</li>`).join('');
+  }
+  function scenarioTick() {
+    if (!scn || ended) return;
+    const m = { ...mon, vtPerKg: mon.vt != null ? mon.vt / pt.weightKg : null };
+    const out = tick(run, scn, { dev, mon: m, active: alarms.active, paused: paused(alarms, sim.t) && count(alarms) > 0 }, sim.t);
+    if (out.events.length) {
+      params = resolve(device, dev);
+      for (const ev of out.events) {
+        patSay = { text: sayAppel(ev.say), until: now() + 12000 };
+        $('vlog').insertAdjacentHTML('afterbegin', `<li><small>${mmss(sim.t)}</small> ${esc(sayAppel(ev.say))}</li>`);
+      }
+    }
+    if (out.events.length || out.tasks.length) renderTasks();
+    if (run.finished && !run.finishedShown) { run.finishedShown = true; $('vlog').insertAdjacentHTML('afterbegin', `<li class="ok">${esc(t('vent.allDone'))}</li>`); }
+  }
+  function showDebrief() {
+    ended = true; cancelAnimationFrame(raf);
+    if (ac) { ac.close(); ac = null; }
+    const d = debrief(run, scn);
+    const missed = d.rows.filter((r) => r.t == null && !r.optional && r.fiche);
+    root.innerHTML = `<div class="vent">${banner()}<section class="vdebrief">
+      <p class="vscn-k">${esc(t('vent.debrief'))}</p><h1 class="page">${esc(scn.title)}</h1>
+      <p class="vdeb-score">${esc(t('vent.debrief.score', { done: d.done, total: d.total, time: mmss(sim.t) }))}</p>
+      <ol class="vdeb-rows">${d.rows.map((r) => `<li class="${r.t == null ? (r.optional ? 'opt' : 'miss') : 'done'}">
+        <span>${esc(sayAppel(r.text))}${r.optional ? ` <small>(${esc(t('vent.optional'))})</small>` : ''}</span>
+        <b>${r.t == null ? esc(t(r.optional ? 'vent.debrief.notDone' : 'vent.debrief.missed')) : mmss(r.t)}${r.inOrder === false ? ` <small>${esc(t('vent.debrief.order'))}</small>` : ''}</b></li>`).join('')}</ol>
+      ${d.events.length ? `<h2 class="about-h">${esc(t('vent.debrief.events'))}</h2><ul class="vlog">${d.events.map((e) => `<li><small>${mmss(e.t)}</small> ${esc(sayAppel(e.say))}</li>`).join('')}</ul>` : ''}
+      <h2 class="about-h">${esc(t('vent.debrief.patient'))}</h2>
+      <p>${esc(t('vent.debrief.values', { spo2: Math.round(sim.spo2 * 100), vt: mon.vt != null ? Math.round(mon.vt) : '—', rate: mon.rate != null ? Math.round(mon.rate) : '—' }))}${scn.showPaco2 ? ' ' + esc(t('vent.debrief.paco2', { paco2: Math.round(sim.paco2) })) : ''}</p>
+      ${missed.length ? `<h2 class="about-h">${esc(t('vent.debrief.read'))}</h2><ul class="vdeb-fiches">${[...new Set(missed.map((r) => r.fiche))].map((id) => `<li>${ficheLink(id)}</li>`).join('')}</ul>` : ''}
+      <div class="btns"><a class="btn primary" href="#/ventilateur/scenario/${esc(scn.id)}?r=${Date.now()}">${esc(t('vent.again'))}</a><a class="btn" href="#/ventilateur">${esc(t('vent.back'))}</a></div>
+    </section></div>`;
+    window.scrollTo(0, 0);
+  }
+
+  renderScreen(); renderPatient(); renderTasks();
   raf = requestAnimationFrame(frame);
 
   return () => {
-    cancelAnimationFrame(raf);
+    ended = true; cancelAnimationFrame(raf);
     window.removeEventListener('pointerup', onUp); window.removeEventListener('pointercancel', onUp);
     if (ac) ac.close();
   };

@@ -459,10 +459,134 @@ Check against the operating manual (doc. 004970/005003) or a real device. Ranges
   - **Not in the manual pages read:** "Apnée": default 15 s, high, can be Off, only in PSV, CPAP
   - **Not in the manual pages read:** "Fuite importante": default 60 L/min, info, after 15 s, can be Off
 - [ ] **Menu (French names, sub-pages by pressing a section button again):** Mode (Mode) · Réglages (Réglages 1, Réglages 2) · Alarmes (Alarmes 1, Alarmes 2, Historique alarmes / événements) · Moniteur (Moniteur, Courbes, Tendances) · Autres (Autres); hold Start/Stop 1.5 s; hold − and + 3 s to leave Home mode; audio pause 60 s; side switch must confirm the stop within 10 s.
-- [ ] **Model constants** (teaching approximations): intentionalLeakK 9.5, leakEstTau 3, minExpTime 0.3, spontTiFrac 0.4, spontTiMax 1, paco2Tau 20, vaTau 15, spo2Tau 8, recruitTau 20, svO2 0.7, etco2Gap 0.5, disconnectedPaw 0.5, secretionRGain 3, blockRGain 15, secretionShunt 0.1, sitUpCGain 1.15, sitUpShuntGain 0.8, maskResidualK 0.
+- [ ] **Model constants** (teaching approximations): intentionalLeakK 9.5, leakEstTau 3, minExpTime 0.3, spontTiFrac 0.4, spontTiMax 1, paco2Tau 20, vaTau 15, spo2Tau 8, recruitTau 20, svO2 0.7, etco2Gap 0.5, disconnectedPaw 0.5, secretionRGain 3, blockRGain 15, secretionShunt 0.1, sitUpCGain 1.15, sitUpShuntGain 0.8, maskResidualK 0, vaPerKg 0.07.
 - [ ] **Patient presets:**
-  - Adulte, poumons normaux: 60 kg, C 60 ml/cmH2O, R 8 cmH2O/L/s, breathes 14/min with effort 12 cmH2O, dead space 120 ml, PaCO2 40 mmHg, shunt 0.05 (0.03 with a mean pressure of 5 cmH2O), masque
-  - Adulte obèse après chirurgie abdominale: 110 kg, C 35 ml/cmH2O, R 12 cmH2O/L/s, breathes 24/min with effort 14 cmH2O, dead space 150 ml, PaCO2 45 mmHg, shunt 0.3 (0.07 with a mean pressure of 10 cmH2O), masque
-  - BPCO, somnolent (hypercapnie): 55 kg, C 55 ml/cmH2O, R 22 cmH2O/L/s, breathes 22/min with effort 16 cmH2O, dead space 150 ml, PaCO2 70 mmHg, shunt 0.12 (0.06 with a mean pressure of 6 cmH2O), masque
-  - Maladie neuromusculaire (muscles faibles): 50 kg, C 40 ml/cmH2O, R 10 cmH2O/L/s, breathes 26/min with effort 6 cmH2O, dead space 100 ml, PaCO2 55 mmHg, shunt 0.1 (0.04 with a mean pressure of 6 cmH2O), trachéotomie
-  - Enfant de 20 kg: 20 kg, C 20 ml/cmH2O, R 25 cmH2O/L/s, breathes 24/min with effort 8 cmH2O, dead space 40 ml, PaCO2 42 mmHg, shunt 0.08 (0.03 with a mean pressure of 6 cmH2O), masque
+  - Adulte, poumons normaux: 60 kg, C 60 ml/cmH2O, R 8 cmH2O/L/s, breathes 14/min (effort set by the model so that breathing alone gives the PaCO2), dead space 120 ml, PaCO2 40 mmHg, shunt 0.05 (0.03 with a mean pressure of 5 cmH2O), masque
+  - Adulte obèse après chirurgie abdominale: 110 kg, C 35 ml/cmH2O, R 12 cmH2O/L/s, breathes 24/min (effort set by the model so that breathing alone gives the PaCO2), dead space 150 ml, PaCO2 45 mmHg, shunt 0.3 (0.07 with a mean pressure of 10 cmH2O), masque
+  - BPCO, somnolent (hypercapnie): 55 kg, C 55 ml/cmH2O, R 22 cmH2O/L/s, breathes 22/min (effort set by the model so that breathing alone gives the PaCO2), dead space 150 ml, PaCO2 70 mmHg, shunt 0.12 (0.06 with a mean pressure of 6 cmH2O), masque
+  - Maladie neuromusculaire (muscles faibles): 50 kg, C 40 ml/cmH2O, R 10 cmH2O/L/s, breathes 26/min (effort set by the model so that breathing alone gives the PaCO2), dead space 100 ml, PaCO2 55 mmHg, shunt 0.1 (0.04 with a mean pressure of 6 cmH2O), trachéotomie
+  - Enfant de 20 kg: 20 kg, C 20 ml/cmH2O, R 25 cmH2O/L/s, breathes 24/min (effort set by the model so that breathing alone gives the PaCO2), dead space 40 ml, PaCO2 42 mmHg, shunt 0.08 (0.03 with a mean pressure of 6 cmH2O), masque
+
+#### Ventilator scenarios (`content/core/ventilateur/scenarios/`)
+
+Each one is played through by a scripted nurse in `src/vent/scenario.test.js`, so the targets are reachable on the model.
+
+**1. CPAP au réveil** (Salle de réveil): Patiente obèse après laparotomie, qui désature. Mettre en route une CPAP au masque.
+
+- [ ] Patient: Mme R., 110 kg, laparotomie, 30 min en salle de réveil (preset obese, changed: shunt 0.38); circuit leak
+- [ ] Start: off, PSV, patient o2Lmin 0
+- [ ] Story: Mme R. respire vite (24/min) et sa SpO2 est à 87 % à l'air. Elle est réveillée et répond aux questions.
+- [ ] Story: Vous avez prévenu le médecin responsable du patient, qui prescrit : CPAP 8 cmH2O au masque, à monter jusqu'à 10 si la SpO2 reste sous 94 %. Oxygène dans le circuit si besoin. Patiente demi-assise.
+- [ ] Story: Le circuit à fuite et le masque sont déjà montés sur l'appareil.
+- [ ] Task: Allumer le ventilateur — power = on
+- [ ] Task: Choisir le mode CPAP — mode = CPAP
+- [ ] Task: Régler la CPAP entre 8 et 10 cmH2O — mode = CPAP and cpap 8–10
+- [ ] Task: Démarrer la ventilation — running = true
+- [ ] Task: Asseoir la patiente — patient sitUp = true
+- [ ] Task: SpO2 ≥ 94 % pendant 20 s sous CPAP — running = true and spo2 ≥ 94 for 20 s
+- [ ] Task: Repositionner le masque qui fuit — maskLeakK ≤ 1, after event fuite
+- [ ] Task: SpO2 ≥ 94 % pendant 20 s, masque en place — running = true and spo2 ≥ 94 and leak ≤ 10 for 20 s, after mask
+- [ ] Event: at 40 s of ventilation: maskLeakK 25 — "Mme R. tourne la tête : le masque a glissé, l'air fuit vers les yeux."
+
+**2. VNI pour hypercapnie** (Salle de réveil): Patient BPCO somnolent après morphine. Démarrer la VNI et corriger les réglages qui laissent passer ses efforts.
+
+- [ ] Patient: M. B., 55 kg, BPCO, somnolent après morphine (preset bpco); circuit leak
+- [ ] Start: on, PSV (PSV: pinsp 18, peep 5, trigIn 8, trigEx 8, backupRate 12)
+- [ ] Story: M. B. est somnolent, respire vite et superficiellement. Les gaz du sang montrent une hypercapnie (PaCO2 70 mmHg). SpO2 89 % à l'air.
+- [ ] Story: Le médecin responsable du patient prescrit : VNI en aide inspiratoire (PSV), P insp 20 cmH2O, PEEP 5, fréquence de secours 16/min.
+- [ ] Story: Un collègue a allumé l'appareil et l'a laissé en veille avec ses propres réglages. Vérifiez-les avant et pendant la ventilation.
+- [ ] Task: Démarrer la ventilation — running = true
+- [ ] Task: P insp à 20 cmH2O et fréquence de secours à 16/min, comme prescrit — mode = PSV and pinsp = 20 and backupRate = 16
+- [ ] Task: PEEP à 5 cmH2O — peep = 5
+- [ ] Task: Trigger expiratoire plus précoce (3 à 5) : le patient BPCO a besoin de temps pour expirer — trigEx 3–5
+- [ ] Task: Trigger inspiratoire sensible (1 à 4) — trigIn 1–4
+- [ ] Task: Chaque effort du patient déclenche un cycle, pendant 30 s — running = true and missedPct ≤ 10 and rate ≥ 18 for 30 s, after trigex
+- [ ] Task: Régler l'alarme Vt bas (entre 200 et 250 ml) — lowVt 200–250
+- [ ] Event: at 30 s of ventilation if missedPct ≥ 30: no change — "Vous voyez le thorax de M. B. se soulever sans que l'appareil n'envoie de cycle. Comparez sa fréquence à la FR totale de l'écran."
+
+**3. Fuite au masque et alarmes** (Salle de réveil): Patient sous VNI : le masque fuit, puis le circuit se débranche. Reconnaître, regarder le patient, corriger.
+
+- [ ] Patient: M. A., 55 kg, BPCO, sous VNI depuis 1 heure (preset bpco); circuit leak
+- [ ] Start: on, running, PSV (PSV: pinsp 16, peep 5, trigIn 3, trigEx 4, backupRate 12)
+- [ ] Story: M. A. est sous VNI (PSV 16/5) depuis une heure, bien adapté. Vous êtes à côté pour la surveillance.
+- [ ] Story: Règle pour chaque alarme : regarder d'abord le patient, puis le masque et le circuit, puis l'appareil.
+- [ ] Task: Repositionner le masque — maskLeakK ≤ 1, after event fuite
+- [ ] Task (optional): Mettre l'alarme en pause audio pendant que vous agissez — paused, after event debranche
+- [ ] Task: Rebrancher le circuit — patient disconnected = false, after event debranche
+- [ ] Task: Plus d'alarme Pression basse, patient ventilé pendant 20 s — running = true and alarm lowP = false and vtPerKg ≥ 4 for 20 s, after reconnect
+- [ ] Event: at 20 s of ventilation: maskLeakK 30 — "M. A. s'agite et tire sur son masque. Vous entendez de l'air siffler."
+- [ ] Event: 25 s after task mask: disconnected true — "Pendant la toilette, le circuit s'est détaché du masque."
+
+**4. Trachéotomie en PCV(A)** (Réanimation): Patient trachéotomisé : monter la ventilation invasive en PCV(A), puis gérer un Vt bas dû aux sécrétions.
+
+- [ ] Patient: M. T., 50 kg, maladie neuromusculaire, trachéotomisé (preset neuro); circuit leak
+- [ ] Start: off, PSV
+- [ ] Story: M. T. arrive en réanimation avec sa trachéotomie. Il est ventilé la nuit à domicile.
+- [ ] Story: Le médecin responsable du patient prescrit : PCV(A), P insp 14 cmH2O, PEEP 5, fréquence 14/min, Ti 1,0 s. Alarme Vt bas à 250 ml.
+- [ ] Story: Le dernier patient était sous masque : l'appareil est encore réglé pour un circuit à fuite. M. T. a un circuit à valve expiratoire.
+- [ ] Task: Allumer le ventilateur — power = on
+- [ ] Task: Choisir le circuit à valve expiratoire (Autres, en veille) — circuit = valve
+- [ ] Task: Choisir le mode PCV(A) — mode = PCV(A)
+- [ ] Task: Régler P insp 14, PEEP 5, fréquence 14, Ti 1,0 s — mode = PCV(A) and pinsp = 14 and peep = 5 and rate = 14 and ti 0.95–1.05
+- [ ] Task: Régler l'alarme Vt bas à 250 ml — lowVt = 250
+- [ ] Task: Démarrer la ventilation — running = true, after circuit
+- [ ] Task: Vt entre 5 et 8 ml/kg pendant 20 s — running = true and vtPerKg 5–8 for 20 s, after start
+- [ ] Task: Aspirer la canule — secretions ≤ 0.05, after event secretions
+- [ ] Task: Vt revenu au-dessus de 5 ml/kg, plus d'alarme Vt bas, pendant 20 s — running = true and vtPerKg ≥ 5 and alarm lowVt = false for 20 s, after suction
+- [ ] Event: 20 s after task vt: secretions 0.7 — "M. T. tousse. Vous entendez des gargouillements dans la canule."
+
+**5. Trachéotomie en VCV(A) : pression haute** (Réanimation): Alarme Pression haute chez un patient trachéotomisé en VCV(A). Démarche : patient, canule, circuit, appareil.
+
+- [ ] Patient: M. T., 50 kg, maladie neuromusculaire, trachéotomisé (preset neuro); circuit valve
+- [ ] Start: on, running, VCV(A) (VCV(A): vt 350, peep 5, rate 14, ti 1)
+- [ ] Story: M. T. est ventilé en VCV(A) : Vt 350 ml, PEEP 5, fréquence 14/min. Alarme Pression haute à 30 cmH2O.
+- [ ] Story: En VCV, l'appareil envoie le volume réglé : si le passage se rétrécit, c'est la pression qui monte. Ne montez pas la limite de pression haute pour faire taire l'alarme.
+- [ ] Task (optional): Mettre l'alarme en pause audio pendant que vous regardez le patient — paused, after event bouchon
+- [ ] Task: Aspirer la canule (bouchon de sécrétions) — tubeBlock ≤ 0.05, after event bouchon
+- [ ] Task: Ppic sous 25 cmH2O et plus d'alarme Pression haute, pendant 20 s — running = true and ppeak ≤ 25 and alarm highP = false for 20 s, after suction
+- [ ] Task: Limite de pression haute laissée à 30 cmH2O ou moins — highP ≤ 30, after ok
+- [ ] Event: at 25 s of ventilation: tubeBlock 0.3 — "M. T. s'agite et devient rouge. Vous entendez un bruit dans la canule."
+
+**6. Démarrage et arrêt** (Salle de réveil): Allumer, régler selon la prescription, démarrer, passer en mode domicile pour le retour en service, arrêter correctement.
+
+- [ ] Patient: Mme V., 55 kg, sous VNI la nuit à domicile (preset bpco); circuit leak
+- [ ] Start: off, PSV
+- [ ] Story: Mme V. utilise ce ventilateur chez elle la nuit. Elle se repose en salle de réveil avant de remonter dans le service.
+- [ ] Story: Réglages de son ordonnance : PSV, P insp 14 cmH2O, PEEP 5, fréquence de secours 12/min.
+- [ ] Story: Sur un vrai appareil, faites aussi le test avant utilisation et choisissez le profil du patient : ils ne sont pas simulés ici.
+- [ ] Task: Allumer (bouton latéral) — power = on
+- [ ] Task: Régler PSV, P insp 14, PEEP 5, fréquence de secours 12 — mode = PSV and pinsp = 14 and peep = 5 and backupRate = 12
+- [ ] Task: Démarrer (maintenir Start/Stop) — running = true
+- [ ] Task: Passer en mode domicile pour le retour dans le service — home = true, after start
+- [ ] Task: Arrêter la ventilation (Start/Stop puis bouton latéral) — running = false, after home
+- [ ] Task: Éteindre l'appareil — power = off, after stop
+
+#### Fiches (`content/core/ventilateur/fiches.json`): all text written by Claude
+
+- [ ] **Regarder le patient d'abord** (geste): Devant toute alarme ou tout changement, le patient passe avant l'appareil. Étapes : Regarder d'abord le patient : conscience, couleur, mouvements du thorax, SpO2 sur le moniteur patient. / Puis l'interface : masque bien posé, canule en place et perméable. / Puis le circuit : branché, pas plié, pas d'eau dedans. / Enfin l'appareil : mode, réglages, limites d'alarme. / Patient demi-assis s'il le tolère : il respire mieux. / Si le patient va mal : ventiler au ballon avec de l'oxygène et appeler le médecin responsable du patient.
+- [ ] **Allumer et démarrer** (geste): Le ventilateur s'allume par le bouton latéral, puis démarre la ventilation quand on maintient Start/Stop. Étapes : Appuyer sur le bouton latéral : l'appareil s'allume en veille. / Sur un vrai appareil : faire le test avant utilisation (non simulé ici). / Vérifier le circuit (Autres), le mode (Mode) et les réglages (Réglages) selon la prescription. / Régler les alarmes (Alarmes). / Brancher le patient, puis maintenir Start/Stop jusqu'à ce que la barre soit pleine. Erreurs : Démarrer avant d'avoir vérifié les réglages laissés par le patient précédent. / Oublier de changer de circuit entre un patient au masque et un patient trachéotomisé.
+- [ ] **Arrêter et éteindre** (geste): L'arrêt demande deux gestes, pour éviter un arrêt par erreur. Étapes : Maintenir Start/Stop jusqu'à ce que la barre soit pleine. / Dans les 10 secondes, appuyer sur le bouton latéral pour confirmer l'arrêt. / L'appareil repasse en veille. Appuyer encore sur le bouton latéral pour l'éteindre. Erreurs : Débrancher le patient avant d'avoir arrêté : l'alarme de pression basse se déclenche.
+- [ ] **Mode domicile** (geste): En mode domicile, les réglages sont verrouillés : le patient ou la famille ne peut pas les changer par erreur. Étapes : Mode → Mode appareil → Domicile, puis confirmer avec « Oui ». / Pour revenir en mode clinique : maintenir − et + ensemble jusqu'à ce que la barre soit pleine. Erreurs : Laisser l'appareil en mode clinique quand le patient retourne dans le service ou chez lui.
+- [ ] **Type de circuit** (geste): Circuit à fuite : masque, VNI et CPAP, avec un orifice de fuite. Circuit à valve expiratoire : trachéotomie, ventilation invasive. Étapes : Autres → Circuit. Le changement n'est possible qu'en veille. / Le circuit choisi doit être celui monté sur l'appareil. Erreurs : Garder le réglage « circuit à fuite » pour un patient trachéotomisé : les volumes affichés et les alarmes sont faux.
+- [ ] **Pause audio des alarmes** (geste): Le bouton de pause coupe le son des alarmes pendant 60 secondes. L'alarme reste affichée. Étapes : Appuyer sur la pause pour travailler au calme. / Regarder le patient, corriger la cause. / Si l'alarme revient, chercher encore la cause. Erreurs : Mettre en pause et partir. / Changer la limite d'alarme pour faire taire une alarme.
+- [ ] **CPAP** (reglage): Une pression positive continue, la même à l'inspiration et à l'expiration. Elle ouvre les alvéoles fermées et améliore l'oxygénation. Le patient respire seul : elle n'aide pas à éliminer le CO2. Départ : Souvent 5 à 10 cmH2O, selon la prescription, à augmenter par paliers de 1 à 2 cmH2O selon la SpO2. Erreurs : Choisir la CPAP pour un patient qui respire trop peu (somnolent, hypercapnique) : il lui faut une aide inspiratoire. / Un masque qui fuit : la pression n'est pas maintenue.
+- [ ] **P insp (aide ou pression inspiratoire)** (reglage): La pression envoyée à chaque inspiration. La différence P insp − PEEP fait le volume courant. Départ : En VNI pour hypercapnie, la P insp est souvent montée vers 20 cmH2O en 10 à 30 minutes, selon la prescription. Erreurs : Trop basse : petits volumes, le CO2 ne baisse pas. / Trop haute : fuites, inconfort, efforts du patient qui ne déclenchent plus de cycle.
+- [ ] **PEEP** (reglage): La pression gardée en fin d'expiration. Elle garde les alvéoles ouvertes et, au masque, aide à évacuer le CO2 du circuit. Départ : Souvent 4 à 5 cmH2O au masque, selon la prescription. Erreurs : La PEEP s'ajoute : avec P insp 20 et PEEP 5, l'aide n'est que de 15 cmH2O.
+- [ ] **Montée (temps de montée)** (reglage): La vitesse à laquelle la pression monte au début de l'inspiration. 1 = la plus rapide, 9 = la plus lente. Départ : Rapide pour un patient essoufflé ou BPCO, plus lente si la montée est inconfortable.
+- [ ] **Trigger inspiratoire** (reglage): La sensibilité avec laquelle l'appareil détecte le début d'un effort du patient. 1 = le plus sensible, 9 = le moins sensible. Départ : Assez sensible (bas) pour que chaque effort déclenche un cycle, sans autodéclenchement. Erreurs : Trop peu sensible : le patient fait des efforts que l'appareil ne suit pas (fréquence affichée plus basse que celle du patient). / Trop sensible : l'appareil se déclenche tout seul, surtout s'il y a une fuite.
+- [ ] **Trigger expiratoire** (reglage): Quand l'appareil arrête l'inspiration : quand le débit a baissé de 10 % (1) à 90 % (9) par rapport à son pic. Un chiffre bas arrête l'inspiration plus tôt. Départ : Pour un patient BPCO : plutôt tôt (chiffre bas) pour lui laisser le temps d'expirer. Erreurs : Trop tard (chiffre haut) chez le BPCO : inspiration longue, l'air reste piégé et les efforts suivants ne déclenchent plus de cycle. / Avec une grosse fuite, le débit ne baisse pas assez : l'inspiration se prolonge.
+- [ ] **Ti min et Ti max (PSV)** (reglage): Les durées minimale et maximale d'une inspiration en aide inspiratoire. Erreurs : Ti max trop long avec une fuite : inspirations interminables.
+- [ ] **Fréquence et Ti de secours (PSV)** (reglage): Si le patient ne déclenche pas de cycle assez souvent, l'appareil envoie des cycles de secours à cette fréquence. Départ : En VNI pour hypercapnie, souvent 16 à 20/min selon la prescription.
+- [ ] **PCV(A) : ventilation en pression contrôlée assistée** (reglage): L'appareil envoie la pression réglée pendant le Ti réglé, à la fréquence réglée ; le patient peut déclencher des cycles en plus. Le volume dépend des poumons : il baisse si les poumons ou la canule se bouchent. Départ : Viser un Vt d'environ 6 à 8 ml/kg de poids idéal, selon la prescription. Erreurs : Ne pas régler d'alarme Vt bas : un bouchon ou des sécrétions passent inaperçus.
+- [ ] **VCV(A) : ventilation en volume contrôlé assisté** (reglage): L'appareil envoie le volume réglé. Si le passage se rétrécit (sécrétions, canule pliée ou bouchée), c'est la pression qui monte. Départ : Vt d'environ 6 à 8 ml/kg de poids idéal, selon la prescription. Erreurs : Monter la limite de pression haute au lieu de chercher la cause.
+- [ ] **Pression haute** (alarme): La pression a atteint la limite pendant 3 cycles de suite. L'appareil arrête chaque inspiration à la limite : le patient reçoit moins de volume. Étapes : Regarder d'abord le patient : conscience, couleur, mouvements du thorax, SpO2 sur le moniteur patient. / Le patient tousse, se bat contre l'appareil ? / Canule bouchée par des sécrétions : aspirer. / Canule ou circuit plié, eau dans le circuit. / Si vous ne trouvez pas la cause ou si le patient va mal : ventiler au ballon avec de l'oxygène et appeler le médecin responsable du patient. Erreurs : Monter la limite pour faire taire l'alarme.
+- [ ] **Pression basse** (alarme): La pression n'a pas atteint la limite depuis 15 secondes. Première cause : un débranchement. Étapes : Regarder d'abord le patient : conscience, couleur, mouvements du thorax, SpO2 sur le moniteur patient. / Circuit débranché du masque, de la canule ou de l'appareil : rebrancher. / Grosse fuite au masque : repositionner. / Ballonnet de canule dégonflé. / Si vous ne trouvez pas la cause ou si le patient va mal : ventiler au ballon avec de l'oxygène et appeler le médecin responsable du patient.
+- [ ] **PEEP haute** (alarme): La PEEP mesurée est au-dessus de la PEEP réglée depuis 15 secondes. Étapes : Regarder d'abord le patient : conscience, couleur, mouvements du thorax, SpO2 sur le moniteur patient. / Le patient n'a pas le temps d'expirer (fréquence élevée, inspiration trop longue) ? / Circuit ou valve expiratoire bouchés ? / Si vous ne trouvez pas la cause ou si le patient va mal : ventiler au ballon avec de l'oxygène et appeler le médecin responsable du patient.
+- [ ] **PEEP basse** (alarme): La PEEP mesurée est en dessous de la PEEP réglée depuis 60 secondes. Étapes : Regarder d'abord le patient : conscience, couleur, mouvements du thorax, SpO2 sur le moniteur patient. / Fuite au masque ou au circuit. / Débranchement partiel. / Si vous ne trouvez pas la cause ou si le patient va mal : ventiler au ballon avec de l'oxygène et appeler le médecin responsable du patient.
+- [ ] **Vt haut** (alarme): Le volume courant est au-dessus de la limite depuis 15 secondes. Étapes : Regarder d'abord le patient : conscience, couleur, mouvements du thorax, SpO2 sur le moniteur patient. / Le patient respire plus fort (douleur, agitation) ? / Fuite (en circuit à fuite, le volume mesuré peut être faux). / Si vous ne trouvez pas la cause ou si le patient va mal : ventiler au ballon avec de l'oxygène et appeler le médecin responsable du patient.
+- [ ] **Vt bas** (alarme): Le volume courant est en dessous de la limite depuis 15 secondes. Priorité haute. Étapes : Regarder d'abord le patient : conscience, couleur, mouvements du thorax, SpO2 sur le moniteur patient. / Sécrétions dans la canule : aspirer. / Fuite au masque ou débranchement. / Le patient se fatigue (en PSV, il fait moins d'efforts). / Si vous ne trouvez pas la cause ou si le patient va mal : ventiler au ballon avec de l'oxygène et appeler le médecin responsable du patient.
+- [ ] **Volume minute haut** (alarme): La ventilation minute est au-dessus de la limite. Étapes : Regarder d'abord le patient : conscience, couleur, mouvements du thorax, SpO2 sur le moniteur patient. / Le patient respire plus vite (douleur, fièvre, angoisse) ? / Autodéclenchement par une fuite. / Si vous ne trouvez pas la cause ou si le patient va mal : ventiler au ballon avec de l'oxygène et appeler le médecin responsable du patient.
+- [ ] **Volume minute bas** (alarme): La ventilation minute est en dessous de la limite. Étapes : Regarder d'abord le patient : conscience, couleur, mouvements du thorax, SpO2 sur le moniteur patient. / Le patient respire moins (somnolence, morphiniques) ? / Fuite, débranchement, sécrétions. / Si vous ne trouvez pas la cause ou si le patient va mal : ventiler au ballon avec de l'oxygène et appeler le médecin responsable du patient.
+- [ ] **Fréquence haute** (alarme): La fréquence est au-dessus de la limite. Étapes : Regarder d'abord le patient : conscience, couleur, mouvements du thorax, SpO2 sur le moniteur patient. / Le patient est-il en détresse ? / Autodéclenchement (trigger trop sensible, fuite). / Si vous ne trouvez pas la cause ou si le patient va mal : ventiler au ballon avec de l'oxygène et appeler le médecin responsable du patient.
+- [ ] **Apnée** (alarme): Aucun cycle déclenché par le patient pendant le délai réglé. Étapes : Regarder d'abord le patient : conscience, couleur, mouvements du thorax, SpO2 sur le moniteur patient. / Le patient est-il réveillable ? Respire-t-il ? / Trigger trop peu sensible. / Si vous ne trouvez pas la cause ou si le patient va mal : ventiler au ballon avec de l'oxygène et appeler le médecin responsable du patient.
+- [ ] **Fuite importante** (alarme): La fuite non intentionnelle est au-dessus de la limite. Étapes : Regarder d'abord le patient : conscience, couleur, mouvements du thorax, SpO2 sur le moniteur patient. / Masque mal posé ou mal serré : repositionner. / Bouche ouverte sous masque nasal. / Circuit percé ou mal branché. / Si vous ne trouvez pas la cause ou si le patient va mal : ventiler au ballon avec de l'oxygène et appeler le médecin responsable du patient. Erreurs : Serrer très fort le masque : blessure du nez, inconfort.

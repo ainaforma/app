@@ -1,0 +1,156 @@
+{
+  "id": "cpap-reveil",
+  "order": 1,
+  "title": "CPAP au réveil",
+  "place": "Salle de réveil",
+  "summary": "Patiente obèse après laparotomie, qui désature. Mettre en route une CPAP au masque.",
+  "patient": {
+    "preset": "obese",
+    "label": "Mme R., 110 kg, laparotomie, 30 min en salle de réveil",
+    "set": {
+      "shunt": 0.38
+    }
+  },
+  "circuit": "leak",
+  "start": {
+    "power": "off",
+    "mode": "PSV",
+    "patient": {
+      "o2Lmin": 0
+    }
+  },
+  "story": [
+    "Mme R. respire vite (24/min) et sa SpO2 est à 87 % à l'air. Elle est réveillée et répond aux questions.",
+    "Vous avez prévenu {appel}, qui prescrit : CPAP 8 cmH2O au masque, à monter jusqu'à 10 si la SpO2 reste sous 94 %. Oxygène dans le circuit si besoin. Patiente demi-assise.",
+    "Le circuit à fuite et le masque sont déjà montés sur l'appareil."
+  ],
+  "tasks": [
+    {
+      "id": "on",
+      "text": "Allumer le ventilateur",
+      "check": [
+        {
+          "what": "power",
+          "value": "on"
+        }
+      ],
+      "fiche": "demarrage"
+    },
+    {
+      "id": "mode",
+      "text": "Choisir le mode CPAP",
+      "check": [
+        {
+          "what": "mode",
+          "value": "CPAP"
+        }
+      ],
+      "fiche": "cpap"
+    },
+    {
+      "id": "cpap",
+      "text": "Régler la CPAP entre 8 et 10 cmH2O",
+      "check": [
+        {
+          "what": "mode",
+          "value": "CPAP"
+        },
+        {
+          "what": "setting",
+          "key": "cpap",
+          "min": 8,
+          "max": 10
+        }
+      ],
+      "fiche": "cpap"
+    },
+    {
+      "id": "start",
+      "text": "Démarrer la ventilation",
+      "check": [
+        {
+          "what": "running",
+          "value": true
+        }
+      ],
+      "fiche": "demarrage"
+    },
+    {
+      "id": "sit",
+      "text": "Asseoir la patiente",
+      "check": [
+        {
+          "what": "patient",
+          "key": "sitUp",
+          "value": true
+        }
+      ],
+      "fiche": "patient-abord"
+    },
+    {
+      "id": "spo2",
+      "text": "SpO2 ≥ 94 % pendant 20 s sous CPAP",
+      "check": [
+        {
+          "what": "running",
+          "value": true
+        },
+        {
+          "what": "monitor",
+          "key": "spo2",
+          "min": 94
+        }
+      ],
+      "forS": 20,
+      "fiche": "cpap"
+    },
+    {
+      "id": "mask",
+      "text": "Repositionner le masque qui fuit",
+      "afterEvent": "fuite",
+      "check": [
+        {
+          "what": "patient",
+          "key": "maskLeakK",
+          "max": 1
+        }
+      ],
+      "fiche": "alarme-highLeak"
+    },
+    {
+      "id": "spo2b",
+      "text": "SpO2 ≥ 94 % pendant 20 s, masque en place",
+      "after": "mask",
+      "check": [
+        {
+          "what": "running",
+          "value": true
+        },
+        {
+          "what": "monitor",
+          "key": "spo2",
+          "min": 94
+        },
+        {
+          "what": "monitor",
+          "key": "leak",
+          "max": 10
+        }
+      ],
+      "forS": 20,
+      "fiche": "cpap"
+    }
+  ],
+  "events": [
+    {
+      "id": "fuite",
+      "at": 40,
+      "from": "running",
+      "set": {
+        "maskLeakK": 25
+      },
+      "say": "Mme R. tourne la tête : le masque a glissé, l'air fuit vers les yeux."
+    }
+  ],
+  "_note": "Values written by Claude, to be checked (npm run review lists them). {appel} is replaced with the site's escalation (site.json staffing)."
+}
