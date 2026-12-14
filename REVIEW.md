@@ -42,12 +42,12 @@ documents (list in `docs/sources-hvmm.md`). Nothing in it changes what the nurse
 theme colour. Only what a document states is filled in; everything else is left empty.
 
 - [ ] **Anaesthetist on site: no.** No referral hospital or transfer time yet (not in the documents).
-- [ ] **Theatres: 2** (Bloc Op 1 and 2 in the daily checklist; the minor theatre is not counted). Recovery and HDU beds: not in the documents.
+- [x] **Theatres: 2; recovery 4 beds; HDU/ICU 4 beds**, facing each other next to theatre, same building (Joel, 14/12/2026).
 - [ ] **Oxygen:** concentrator, cylinder as back-up (Glostavent test procedure). Piped oxygen and generator not stated.
-- [ ] **Equipment:** SpO2, PNI, ECG, EtCO2, suction yes. Defibrillator: not in any document, left empty.
+- [x] **Equipment:** SpO2, PNI, ECG, EtCO2, suction yes. **No defibrillator** (Joel).
 - [ ] **Anaesthesia machine:** draw-over (Glostavent Helix).
-- [ ] **Ventilators:** the inventory lists 2 in HDU without a model, so none is named yet. If they are Vivo 50 type, add `"vivo50"`: the ventilator simulator (A2) is offered only then.
-- [ ] **Drugs and presentations** (from the October 2022 cost sheet, the norad/dopamine tables and the fentanyl protocol): diazepam 5 mg/ml 2 ml; kétamine 50 mg/ml 10 ml; propofol 1 % 20 ml; pancuronium 2 mg/ml 2 ml; néostigmine 0,5 mg/ml 1 ml; atropine 1 mg/ml 1 ml; adrénaline 1 mg/1 ml; noradrénaline 8 mg/4 ml; dopamine 200 mg/5 ml; fentanyl 100 µg/2 ml (trial protocol, Dec 2023); naloxone 400 µg; bupivacaïne 0,5 % hyperbare 4 ml and isobare 20 ml; lidocaïne 2 % 20 ml; glucosé 10 %. Listed without a strength (from the trolleys, checklists and paediatric sheet): éphédrine, morphine, lidocaïne adrénalinée, magnésium, calcium (gluconate assumed: the trolley says "Calcium"), ocytocine, misoprostol, acide tranexamique, chlorpromazine, nifédipine, salbutamol, ceftriaxone, ampicilline, oxacilline, gentamicine, métronidazole. Still stocked? Thiopental, halothane or isoflurane (vaporiser agent)?
+- [x] **Ventilators:** 2 × Vivo 50 type, used for NIV/CPAP and IPPV (Joel). The ventilator simulator (A2) will be offered in this edition.
+- [ ] **Drugs and presentations** (from the October 2022 cost sheet, the norad/dopamine tables and the fentanyl protocol): diazepam 5 mg/ml 2 ml; kétamine 50 mg/ml 10 ml; propofol 1 % 20 ml; pancuronium 2 mg/ml 2 ml; néostigmine 0,5 mg/ml 1 ml; atropine 1 mg/ml 1 ml; adrénaline 1 mg/1 ml; noradrénaline 8 mg/4 ml; dopamine 200 mg/5 ml; fentanyl 100 µg/2 ml (trial protocol, Dec 2023); naloxone 400 µg; bupivacaïne 0,5 % hyperbare 4 ml and isobare 20 ml; lidocaïne 2 % 20 ml; glucosé 10 %. Listed without a strength (from the trolleys, checklists and paediatric sheet): éphédrine, morphine, lidocaïne adrénalinée, magnésium, calcium (gluconate assumed: the trolley says "Calcium"), ocytocine, misoprostol, acide tranexamique, chlorpromazine, nifédipine, salbutamol, ceftriaxone, ampicilline, oxacilline, gentamicine, métronidazole. **No thiopental, halothane or isoflurane: intravenous anaesthesia only, no volatile agent** (Joel).
 - [ ] **Blood:** available through donors; the transfusion codes of September 2022 copied into the note.
 
 ## 2d. Hospital profile form (`#/profil`, `content/core/catalogue.json`) – à confirmer
