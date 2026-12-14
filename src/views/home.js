@@ -1,6 +1,6 @@
 import { t } from '../i18n.js';
 import { esc } from '../util.js';
-import { site, sections, scenarios, algorithms, algorithm } from '../content.js';
+import { site, sections, scenarios, algorithms, algorithm, ventilateur } from '../content.js';
 import { release } from '../release.js';
 import { load } from '../store.js';
 import { orderSections } from '../role.js';
@@ -25,6 +25,11 @@ const SECTIONS = {
     }).join('');
     return { count: scenarios.length ? t('home.cases', { n: scenarios.length }) : t('home.notYet'), rows };
   },
+  ventilateur() {
+    if (!ventilateur) return null;                      // only where site.json lists a Vivo 50 type ventilator
+    const rows = `<a class="idx" href="#/ventilateur/libre"><span class="idx-t"><b>${esc(t('vent.free'))}</b><small>${esc(t('vent.free.desc'))}</small></span><span class="idx-s">${esc(t('vent.open'))}</span></a>`;
+    return { count: t('vent.typeLabel'), rows };
+  },
   algorithmes() {
     const rows = algorithms.map((a) => `<a class="idx" href="#/algo/${esc(a.id)}">
         ${miniChev(a.order, 'ink')}
@@ -36,6 +41,7 @@ const SECTIONS = {
 export function home() {
   const body = orderSections(sections).filter((s) => s.visible && SECTIONS[s.id]).map((s) => {
     const x = SECTIONS[s.id]();
+    if (!x) return '';
     return `<section class="hsec">
       <h2><a href="#/${s.id}">${esc(t('section.' + s.id))}</a><span>${esc(x.count)}</span></h2>
       <div class="idx-list">${x.rows}</div></section>`;

@@ -6,9 +6,9 @@ export const ROLES = ['anesthesiste', 'reveil', 'autre'];
 
 // Section order per role. Sections not listed keep their sections.json order, after these.
 const ORDER = {
-  anesthesiste: ['simulations', 'algorithmes', 'calculs', 'protocoles', 'materiel', 'reveil', 'apprendre', 'quiz'],
-  reveil: ['reveil', 'algorithmes', 'simulations', 'materiel', 'calculs', 'protocoles', 'apprendre', 'quiz'],
-  autre: ['apprendre', 'algorithmes', 'simulations', 'quiz', 'reveil', 'materiel', 'calculs', 'protocoles']
+  anesthesiste: ['simulations', 'algorithmes', 'ventilateur', 'calculs', 'protocoles', 'materiel', 'reveil', 'apprendre', 'quiz'],
+  reveil: ['ventilateur', 'reveil', 'algorithmes', 'simulations', 'materiel', 'calculs', 'protocoles', 'apprendre', 'quiz'],
+  autre: ['apprendre', 'algorithmes', 'simulations', 'ventilateur', 'quiz', 'reveil', 'materiel', 'calculs', 'protocoles']
 };
 
 export const getRole = () => { const r = load('role', null); return ROLES.includes(r) ? r : null; };

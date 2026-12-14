@@ -78,7 +78,36 @@ function checkEdition(id) {
       }
     });
   }
-  return { errors, summary: `[${id}] ${e.algorithms.length} algorithms, ${e.scenarios.length} scenarios` };
+  // 3. Ventilator simulator (only in editions with a Vivo 50 type ventilator): every default inside the device's
+  // ranges, every mode with settings simulated, every patient complete.
+  if (e.ventilateur) {
+    const { device: d, patients } = e.ventilateur;
+    const f = e.files.ventDevice;
+    const sims = new Set(d.modes.filter((m) => m.simulated).map((m) => m.id));
+    const inRange = (def, v, ctx) => def.options ? def.options.some((o) => o.id === v)
+      : v === 'off' ? (def.off === true || (def.offCircuits || []).length > 0 || (def.offModes || []).includes(ctx))
+      : typeof v === 'number' && v >= def.min && v <= def.max;
+    for (const [mode, st] of Object.entries(d.modeSettings)) {
+      if (mode === 'verify' || mode[0] === '_') continue;
+      if (!sims.has(mode)) err(`${f}: modeSettings "${mode}" is not a simulated mode`);
+      for (const [k, v] of Object.entries(st)) {
+        const def = d.settings[k];
+        if (!def) err(`${f}: ${mode}.${k} is not in settings`);
+        else if (!inRange(def, v, mode)) err(`${f}: ${mode}.${k} = ${v} is outside ${def.min}–${def.max}`);
+      }
+    }
+    for (const m of sims) if (!d.modeSettings[m]) err(`${f}: simulated mode "${m}" has no modeSettings`);
+    for (const [k, list] of Object.entries(d.mappings)) if (Array.isArray(list) && list.length !== 9) err(`${f}: mappings.${k} needs 9 values (steps 1–9)`);
+    for (const [k, a] of Object.entries(d.alarms)) {
+      if (k === 'verify' || k[0] === '_') continue;
+      if (!(a.default >= a.min && a.default <= a.max)) err(`${f}: alarm ${k} default ${a.default} outside ${a.min}–${a.max}`);
+      if (!['high', 'medium', 'info'].includes(a.priority)) err(`${f}: alarm ${k} priority must be high, medium or info`);
+    }
+    for (const k of d.field) if (!d.monitor[k]) err(`${f}: field "${k}" is not in monitor`);
+    const need = ['id', 'label', 'weightKg', 'C', 'R', 'rate', 'effort', 'deadSpace', 'paco2', 'shunt', 'shuntMin', 'peepOpt', 'interface'];
+    for (const p of patients) for (const k of need) if (p[k] == null) err(`${e.files.ventPatients}: patient ${p.id || '?'} needs "${k}"`);
+  }
+  return { errors, summary: `[${id}] ${e.algorithms.length} algorithms, ${e.scenarios.length} scenarios${e.ventilateur ? ', ventilator' : ''}` };
 }
 
 const ids = process.env.SITE ? [process.env.SITE] : siteIds();

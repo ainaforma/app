@@ -1,0 +1,61 @@
+// npm test (also run by npm run check). The four checks the brief asks for, on the teaching model.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { createSim, step, monitor, DT } from './lung.js';
+import { createAlarms, evaluate, started, audioPause, paused, audible } from './alarms.js';
+
+const device = JSON.parse(readFileSync(new URL('../../content/core/ventilateur/device.json', import.meta.url), 'utf8'));
+const M = device.model;
+const limits = Object.fromEntries(Object.entries(device.alarms).filter(([k]) => k[0] !== '_' && k !== 'verify').map(([k, v]) => [k, v.default]));
+const passive = { C: 50, R: 10, rate: 12, effort: 0, deadSpace: 150, paco2: 40, shunt: 0.05, shuntMin: 0.03, peepOpt: 5, weightKg: 70 };
+const base = { running: true, disconnected: false, circuit: 'valve', peep: 5, pinsp: 20, rate: 10, ti: 1, riseMs: 0, trigLmin: null,
+  expPct: 25, minTi: 0.3, maxTi: 3, backupRate: 10, backupTi: 1, vt: 500, flowPattern: 'square', o2Lmin: 0, maskLeakK: 0 };
+const run = (s, p, pt, seconds, each) => { for (let i = 0; i < Math.round(seconds / DT); i++) { step(s, p, pt, M); if (each) each(); } };
+
+test('PCV: Vt approaches ΔP·C·(1 − e^(−Ti/τ)), τ = R·C', () => {
+  const p = { ...base, mode: 'PCV(A)', pinsp: 20, peep: 5 };          // ΔP = 15
+  const s = createSim(passive, M);
+  s.V = p.peep * passive.C;                                            // start at rest on PEEP
+  run(s, p, passive, 30);
+  const tau = passive.R * passive.C / 1000;                            // 0.5 s
+  const expected = 15 * passive.C * (1 - Math.exp(-p.ti / tau));      // 750 × 0.865 ≈ 648 ml
+  const vt = s.history[s.history.length - 1].vt;
+  assert.ok(Math.abs(vt - expected) / expected < 0.03, `Vt ${vt.toFixed(0)} ml, expected ${expected.toFixed(0)} ml`);
+});
+
+test('VCV: Ppeak − PEEP ≈ Vt/C + R·Q at end-inspiration (square flow)', () => {
+  const p = { ...base, mode: 'VCV(A)', vt: 500, ti: 1, peep: 5 };
+  const s = createSim(passive, M);
+  s.V = p.peep * passive.C;
+  run(s, p, passive, 30);
+  const last = s.history[s.history.length - 1];
+  const expected = 500 / passive.C + passive.R * (0.5);                // 10 + 5 = 15 cmH2O above PEEP
+  assert.ok(Math.abs(last.ppeak - last.peep - expected) < 0.5, `Ppeak−PEEP ${(last.ppeak - last.peep).toFixed(2)}, expected ${expected}`);
+  assert.ok(Math.abs(last.vt - 500) < 10, `Vt ${last.vt.toFixed(0)}`);
+});
+
+test('Disconnection raises the low pressure / disconnection alarm within one breath', () => {
+  const p = { ...base, mode: 'PCV(A)', rate: 12 };
+  const s = createSim(passive, M), a = createAlarms();
+  started(a, 0);
+  const tick = () => evaluate(a, device.alarms, limits, s, p, monitor(s, passive, M));
+  run(s, p, passive, 20, tick);
+  assert.equal(a.active.lowP, undefined, 'no alarm while connected');
+  p.disconnected = true;
+  const t0 = s.t;
+  let firedAt = null;
+  run(s, p, passive, 60 / p.rate + p.ti + 0.1, () => { tick(); if (a.active.lowP && firedAt == null) firedAt = s.t; });
+  assert.ok(firedAt != null, 'alarm raised');
+  assert.ok(firedAt - t0 <= 60 / p.rate + p.ti + 0.05, `raised after ${(firedAt - t0).toFixed(2)} s`);
+});
+
+test('Audio pause lasts 60 s', () => {
+  const a = createAlarms();
+  a.active.lowP = { id: 'lowP', priority: 'high' };
+  assert.equal(audible(a, 100), true);
+  audioPause(a, 100, device.menu.audioPauseS);
+  assert.equal(paused(a, 159.9), true);
+  assert.equal(audible(a, 159.9), false);
+  assert.equal(audible(a, 160), true);
+});

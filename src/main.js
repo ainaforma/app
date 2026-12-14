@@ -11,11 +11,12 @@ import { getRole, setRole } from './role.js';
 import { rolePage, aboutPage } from './views/about.js';
 import { site } from './content.js';
 import { profilePage, mountProfile } from './views/profile.js';
+import { ventIndex, ventPatients, mountVent } from './views/vent.js';
 
 const app = document.getElementById('app');
 let cleanup = () => {};
 
-// Routes: #/ · #/profil · #/simulations · #/sim/<id> · #/algorithmes · #/algo/<id>?kg=18 · #/apropos · #/role/<id>
+// Routes: #/ · #/profil · #/ventilateur[/libre[/<patient>]] · #/simulations · #/sim/<id> · #/algorithmes · #/algo/<id>?kg=18 · #/apropos · #/role/<id>
 function route() {
   cleanup(); cleanup = () => {};
   const [path, query] = (location.hash.slice(1) || '/').split('?');
@@ -32,6 +33,14 @@ function route() {
   }
   if (parts.length === 0) html = getRole() ? home() : rolePage();   // first launch: ask the role once
   else if (parts[0] === 'apropos') html = back('#/') + aboutPage();
+  else if (parts[0] === 'ventilateur' && parts[1] === 'libre' && parts[2]) {
+    app.innerHTML = back('#/ventilateur/libre') + '<div id="vent"></div>';
+    cleanup = mountVent(app.querySelector('#vent'), parts[2]);
+    window.scrollTo(0, 0);
+    return;
+  }
+  else if (parts[0] === 'ventilateur' && parts[1] === 'libre') html = back('#/ventilateur') + ventPatients();
+  else if (parts[0] === 'ventilateur') html = back('#/') + ventIndex();
   else if (parts[0] === 'profil') {
     app.innerHTML = back(site.id === 'general' ? '#/' : '#/apropos') + profilePage();
     cleanup = mountProfile(app);

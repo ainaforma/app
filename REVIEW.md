@@ -434,3 +434,32 @@ Values at or beyond the first number turn amber, the second red.
 - [ ] Wrong option (invented): "Arrêter la ventilation dès que la SpO2 est normale"
 - [ ] Result after the right choice: Ventilation poursuivie jusqu'à ce que la rachianesthésie s'estompe.
 - [ ] Monitor after the right choice: (no change)
+
+### Ventilateur (type Vivo 50) – values written by Claude (`content/core/ventilateur/`)
+
+Check against the operating manual (doc. 004970/005003) or a real device. Ranges and the mode list are from the spec sheet and are not listed.
+
+- [ ] **Default settings per mode** (also the order of the Réglages page):
+  - CPAP: CPAP 8 cmH2O
+  - PSV: P insp 14 cmH2O, PEEP 5 cmH2O, Montée 3, Trigger insp 3, Trigger exp 3, Ti min 0.5 s, Ti max 1.5 s, Fréq. secours 12 /min, Ti secours 1.2 s
+  - PCV(A): P insp 18 cmH2O, PEEP 5 cmH2O, Fréquence 14 /min, Ti 1 s, Montée 2, Trigger insp 3
+  - VCV(A): Vt 450 ml, PEEP 5 cmH2O, Fréquence 14 /min, Ti 1 s, Montée off %, Débit square, Trigger insp 3
+- [ ] **Steps 1–9:** rise time 100, 200, 300, 400, 500, 600, 700, 800, 900 ms; inspiratory trigger 1, 2, 3, 4, 5, 6, 8, 10, 12 L/min; expiratory trigger 10, 15, 20, 25, 30, 40, 50, 60, 70 % of peak flow. Is step 1 the most sensitive / fastest?
+- [ ] **Alarms** (text, default limit, priority):
+  - "Pression haute": 30 cmH2O, high
+  - "Pression basse / déconnexion": 3 cmH2O, high
+  - "Vt bas": 200 ml, medium, can be Off
+  - "Volume minute bas": 3 L/min, medium, can be Off
+  - "Volume minute haut": 15 L/min, medium, can be Off
+  - "Fréquence haute": 35 /min, medium, can be Off
+  - "Apnée": 15 s, high, only in PSV, CPAP
+  - "SpO2 basse": 90 %, medium, can be Off
+  - "Fuite importante": 60 L/min, info, can be Off
+- [ ] **Menu pages:** Moniteur · Mode · Réglages · Alarmes · Historique; hold Start/Stop 1.5 s; hold − and + 3 s to leave Home mode; audio pause 60 s; side switch must confirm the stop within 10 s.
+- [ ] **Model constants** (teaching approximations): intentionalLeakK 9.5, leakEstTau 3, minExpTime 0.3, spontTiFrac 0.4, spontTiMax 1, paco2Tau 20, vaTau 15, spo2Tau 8, recruitTau 20, svO2 0.7, etco2Gap 0.5, disconnectedPaw 0.5.
+- [ ] **Patient presets:**
+  - Adulte, poumons normaux: 60 kg, C 60 ml/cmH2O, R 8 cmH2O/L/s, breathes 14/min with effort 12 cmH2O, dead space 120 ml, PaCO2 40 mmHg, shunt 0.05 (0.03 with a mean pressure of 5 cmH2O), masque
+  - Adulte obèse après chirurgie abdominale: 110 kg, C 35 ml/cmH2O, R 12 cmH2O/L/s, breathes 24/min with effort 14 cmH2O, dead space 150 ml, PaCO2 45 mmHg, shunt 0.3 (0.07 with a mean pressure of 10 cmH2O), masque
+  - BPCO, somnolent (hypercapnie): 55 kg, C 55 ml/cmH2O, R 22 cmH2O/L/s, breathes 22/min with effort 16 cmH2O, dead space 150 ml, PaCO2 70 mmHg, shunt 0.12 (0.06 with a mean pressure of 6 cmH2O), masque
+  - Maladie neuromusculaire (muscles faibles): 50 kg, C 40 ml/cmH2O, R 10 cmH2O/L/s, breathes 26/min with effort 6 cmH2O, dead space 100 ml, PaCO2 55 mmHg, shunt 0.1 (0.04 with a mean pressure of 6 cmH2O), trachéotomie
+  - Enfant de 20 kg: 20 kg, C 20 ml/cmH2O, R 25 cmH2O/L/s, breathes 24/min with effort 8 cmH2O, dead space 40 ml, PaCO2 42 mmHg, shunt 0.08 (0.03 with a mean pressure of 6 cmH2O), masque
