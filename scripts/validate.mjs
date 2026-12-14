@@ -1,5 +1,5 @@
 // A small JSON Schema validator, enough for content/schema/*.json (no dependency):
-// type, const, enum, required, properties, additionalProperties: false, items, minItems, maxItems,
+// type, const, enum, required, properties, additionalProperties (false or a schema), items, minItems, maxItems,
 // minLength, minimum, pattern, anyOf, and $ref to "#/$defs/<name>".
 export function validate(schema, value, root = schema, path = '') {
   const errs = [];
@@ -36,6 +36,7 @@ export function validate(schema, value, root = schema, path = '') {
     for (const [k, v] of Object.entries(value)) {
       if (props[k]) errs.push(...validate(props[k], v, root, path ? `${path}.${k}` : k));
       else if (schema.additionalProperties === false) errs.push(`${at}: unknown field "${k}"`);
+      else if (schema.additionalProperties && typeof schema.additionalProperties === 'object') errs.push(...validate(schema.additionalProperties, v, root, path ? `${path}.${k}` : k));
     }
   }
   return errs;

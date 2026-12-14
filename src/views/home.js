@@ -57,6 +57,7 @@ export function home() {
       ${notes ? `<details><summary>${esc(t('home.whatsNew'))}</summary><ul>${notes}</ul></details>` : ''}
       <p class="offline" id="offline" hidden>● ${esc(t('home.offlineReady'))}</p>
       <p class="disclaimer">${esc(t('app.disclaimer'))}</p>
+      ${site.id === 'general' ? `<p class="change-site"><a href="#/profil">${esc(t('profil.homeLink'))}</a></p>` : ''}
       <p class="change-site"><a href="#/apropos">${esc(t('about.title'))}</a> · <a href="/">${esc(t('home.changeSite'))}</a></p>
     </footer>`;
 }

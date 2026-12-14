@@ -10,11 +10,12 @@ import { load } from './store.js';
 import { getRole, setRole } from './role.js';
 import { rolePage, aboutPage } from './views/about.js';
 import { site } from './content.js';
+import { profilePage, mountProfile } from './views/profile.js';
 
 const app = document.getElementById('app');
 let cleanup = () => {};
 
-// Routes: #/ · #/simulations · #/sim/<id> · #/algorithmes · #/algo/<id>?kg=18 · #/apropos · #/role/<id>
+// Routes: #/ · #/profil · #/simulations · #/sim/<id> · #/algorithmes · #/algo/<id>?kg=18 · #/apropos · #/role/<id>
 function route() {
   cleanup(); cleanup = () => {};
   const [path, query] = (location.hash.slice(1) || '/').split('?');
@@ -31,6 +32,12 @@ function route() {
   }
   if (parts.length === 0) html = getRole() ? home() : rolePage();   // first launch: ask the role once
   else if (parts[0] === 'apropos') html = back('#/') + aboutPage();
+  else if (parts[0] === 'profil') {
+    app.innerHTML = back(site.id === 'general' ? '#/' : '#/apropos') + profilePage();
+    cleanup = mountProfile(app);
+    window.scrollTo(0, 0);
+    return;
+  }
   else if (parts[0] === 'simulations') html = back('#/') + simulationsList();
   else if (parts[0] === 'algorithmes') html = back('#/') + algorithmsList();
   else if (parts[0] === 'imprimer') html = back('#/algorithmes') + printPage();

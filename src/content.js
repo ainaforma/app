@@ -10,6 +10,7 @@ export const algorithms = edition.algorithms.slice().sort(byOrder);
 export const scenarios = edition.scenarios.slice().sort(byOrder);
 export const sections = edition.sections;
 export const monitorSettings = edition.monitor;
+export const catalogue = edition.catalogue;
 
 export function algorithm(id) { return algorithms.find((a) => a.id === id); }
 export function scenario(id) { return scenarios.find((s) => s.id === id); }

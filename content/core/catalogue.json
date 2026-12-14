@@ -1,0 +1,99 @@
+{
+  "_note": "Lists offered by the hospital profile form (#/profil). Names only: no dose or strength here. Each hospital types its own presentations. Ids are stable and will be used by the drug calculator (B1). To check: REVIEW.md, 2d.",
+  "drugGroups": [
+    {
+      "id": "hypnotiques",
+      "label": "Hypnotiques et sédatifs",
+      "drugs": [
+        { "id": "ketamine", "name": "Kétamine" },
+        { "id": "propofol", "name": "Propofol" },
+        { "id": "thiopental", "name": "Thiopental" },
+        { "id": "diazepam", "name": "Diazépam" },
+        { "id": "midazolam", "name": "Midazolam" }
+      ]
+    },
+    {
+      "id": "halogenes",
+      "label": "Gaz anesthésiques",
+      "drugs": [
+        { "id": "halothane", "name": "Halothane" },
+        { "id": "isoflurane", "name": "Isoflurane" },
+        { "id": "sevoflurane", "name": "Sévoflurane" }
+      ]
+    },
+    {
+      "id": "curares",
+      "label": "Curares et antagonistes",
+      "drugs": [
+        { "id": "suxamethonium", "name": "Suxaméthonium" },
+        { "id": "vecuronium", "name": "Vécuronium" },
+        { "id": "atracurium", "name": "Atracurium" },
+        { "id": "rocuronium", "name": "Rocuronium" },
+        { "id": "pancuronium", "name": "Pancuronium" },
+        { "id": "neostigmine", "name": "Néostigmine" }
+      ]
+    },
+    {
+      "id": "analgesiques",
+      "label": "Analgésiques et antagonistes",
+      "drugs": [
+        { "id": "morphine", "name": "Morphine" },
+        { "id": "fentanyl", "name": "Fentanyl" },
+        { "id": "pethidine", "name": "Péthidine" },
+        { "id": "tramadol", "name": "Tramadol" },
+        { "id": "paracetamol", "name": "Paracétamol (IV)" },
+        { "id": "ketoprofene", "name": "Kétoprofène" },
+        { "id": "naloxone", "name": "Naloxone" }
+      ]
+    },
+    {
+      "id": "locaux",
+      "label": "Anesthésiques locaux",
+      "drugs": [
+        { "id": "bupivacaine-hyperbare", "name": "Bupivacaïne hyperbare (rachianesthésie)" },
+        { "id": "bupivacaine", "name": "Bupivacaïne isobare" },
+        { "id": "lidocaine", "name": "Lidocaïne" }
+      ]
+    },
+    {
+      "id": "urgence",
+      "label": "Urgence et hémodynamique",
+      "drugs": [
+        { "id": "adrenaline", "name": "Adrénaline" },
+        { "id": "ephedrine", "name": "Éphédrine" },
+        { "id": "atropine", "name": "Atropine" },
+        { "id": "calcium-gluconate", "name": "Gluconate de calcium" },
+        { "id": "calcium-chlorure", "name": "Chlorure de calcium" },
+        { "id": "glucose-30", "name": "Glucosé hypertonique" },
+        { "id": "magnesium", "name": "Sulfate de magnésium" },
+        { "id": "hydrocortisone", "name": "Hydrocortisone" }
+      ]
+    },
+    {
+      "id": "obstetrique",
+      "label": "Obstétrique et hémorragie",
+      "drugs": [
+        { "id": "ocytocine", "name": "Ocytocine" },
+        { "id": "misoprostol", "name": "Misoprostol" },
+        { "id": "acide-tranexamique", "name": "Acide tranexamique" }
+      ]
+    },
+    {
+      "id": "autres",
+      "label": "Autres",
+      "drugs": [
+        { "id": "ondansetron", "name": "Ondansétron" },
+        { "id": "metoclopramide", "name": "Métoclopramide" },
+        { "id": "dexamethasone", "name": "Dexaméthasone" },
+        { "id": "salbutamol", "name": "Salbutamol" }
+      ]
+    }
+  ],
+  "ventilators": [
+    { "id": "vivo50", "name": "Ventilateur type Vivo 50 (VNI, CPAP, trachéotomie)" }
+  ],
+  "anaesthesiaMachines": [
+    { "id": "continuous-flow", "name": "Appareil d'anesthésie à gaz frais continu (avec bouteilles ou oxygène mural)" },
+    { "id": "draw-over", "name": "Appareil à circuit ouvert (draw-over), avec vaporisateur" }
+  ]
+}

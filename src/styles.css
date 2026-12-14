@@ -199,3 +199,37 @@ h1.page{font:700 26px/1.1 var(--cond);text-transform:uppercase;letter-spacing:.0
 .about dt{font:700 14px var(--cond);text-transform:uppercase;letter-spacing:.05em;padding-top:2px}
 .about dd{margin:0}
 .about small{color:#55606a}
+
+/* ---------- hospital profile form (#/profil) ---------- */
+.pf-intro{margin:0 0 8px}
+.pf-warn{margin:0 0 6px;padding:8px 0 8px 12px;border-left:4px solid var(--amber);font-size:15px}
+.pf-sec{border:0;margin:22px 0 0;padding:0;min-width:0}
+.pf-sec legend{display:block;width:100%;padding:0 0 6px;border-bottom:3px solid var(--ink);font:700 20px var(--cond);text-transform:uppercase;letter-spacing:.04em}
+.pf-f{display:flex;flex-direction:column;gap:4px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.pf-l{font-weight:600;font-size:16px}
+.pf-l i{color:var(--red);font-style:normal}
+.pf-h{display:block;margin:4px 0 0;color:#55606a;font-size:14px}
+.pf input:not([type]),.pf textarea,.pf .pf-in input,.pf-json textarea{width:100%;min-height:48px;padding:10px 12px;font:17px var(--text);color:var(--ink);background:var(--sheet);border:1.5px solid var(--rule2);border-radius:3px}
+.pf textarea,.pf-json textarea{min-height:0;resize:vertical}
+.pf input:focus,.pf textarea:focus{outline:2px solid var(--blue);outline-offset:0;border-color:var(--blue)}
+.pf .pf-num{max-width:9em}
+.pf .pf-bad{border-color:var(--bad);background:#f8e9e7}
+.pf-in{display:flex;align-items:center;gap:4px}
+.pf-pre{flex:none;color:var(--muted);font-size:16px}
+.pf-ynw{display:flex;gap:8px}
+.pf-yn{flex:0 1 120px;min-height:48px;font:700 16px var(--cond);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:transparent;border:2px solid var(--ink);border-radius:3px;cursor:pointer}
+.pf-yn[aria-pressed="true"]{background:var(--ink);color:#fff}
+.pf-check{display:flex;align-items:center;gap:10px;min-height:48px;font-size:16px;cursor:pointer}
+.pf-check input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--ink)}
+.pf-g{margin:16px 0 0;font:700 15px var(--cond);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pf-drug{border-bottom:1px solid var(--rule);padding:0 0 6px}
+.pf-drug .pf-pres{margin:0 0 6px 34px;width:calc(100% - 34px)}
+.pf-out{margin-top:28px}
+.pf-out h2{margin:0 0 10px;padding-bottom:6px;border-bottom:3px solid var(--ink);font:700 20px var(--cond);text-transform:uppercase;letter-spacing:.04em}
+.pf-ok{margin:0;font:700 18px var(--cond);color:var(--ok)}
+.pf-todo{padding:8px 0 4px 12px;border-left:4px solid var(--red)}
+.pf-todo ul{margin:4px 0 0;padding-left:20px}
+.pf-todo code{font-size:13px}
+.pf-json summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font:700 15px var(--cond);letter-spacing:.06em;text-transform:uppercase}
+.pf-json textarea{font:13px/1.4 ui-monospace,Menlo,monospace}
+.pf-reset{margin-top:18px;border-color:var(--rule2);color:var(--muted)}

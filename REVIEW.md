@@ -51,6 +51,16 @@ The Mandritsara edition's profile (`content/sites/mandritsara/site.json`). Nothi
 
 The general edition (`content/sites/general/site.json`), written by Claude for the brief: name "Aina", bandLabel "Version générale", no hospital, `anaesthetistOnSite` false, equipment SpO2, NIBP and ECG true, **EtCO2 false**, signoff empty.
 
+## 2d. Hospital profile form (`#/profil`, `content/core/catalogue.json`) – à confirmer
+
+Written by Claude for the form. No dose or strength anywhere: each hospital types its own presentations.
+
+- [ ] **Drug list** (names and groups in `content/core/catalogue.json`): right drugs for Madagascar? Missing any (e.g. a local spinal drug, an antibiotic for prophylaxis)? Anything never used? The ids will be the drug calculator's (B1).
+- [ ] **Anaesthesia machines:** "gaz frais continu" and "circuit ouvert (draw-over)" enough as two choices?
+- [ ] **Ventilators:** only "type Vivo 50" for now.
+- [ ] **Required questions:** hospital name, town, short name, address, anaesthetist on site, SpO2, PNI, ECG, EtCO2. Everything else may stay empty.
+- [ ] **Wording of the questions** (`profil.*` in `src/i18n/fr.json`), especially "Un médecin anesthésiste est-il présent sur place ?" and the public-profile warning.
+
 ## 3. Content written for the app (not in the PDF)
 
 Correct answers always quote the algorithm itself, so they are not listed. Everything below was written by Claude and needs checking.

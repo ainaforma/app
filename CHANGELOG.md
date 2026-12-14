@@ -3,6 +3,16 @@
 The newest entry appears in the app: version, date, and the "Quoi de neuf" bullets (in French, for the nurses).
 Add a new entry at the top for every release. "Notes" is for us only.
 
+## 0.3.0 – 2026-12-14
+### Quoi de neuf
+- Profil de l'hôpital : le responsable du service décrit son hôpital (personnel, oxygène, matériel, médicaments) et l'envoie par WhatsApp, pour une édition adaptée. Dans « À propos ».
+### Notes
+- Roadmap module F1. Route #/profil in every edition; linked from the general edition's home, the chooser and À propos.
+- site.schema.json: optional facilities, oxygen, power, blood, lead, notes; more staffing and equipment fields; drugs as id → { presentations }.
+- content/core/catalogue.json: drug names, ventilators and anaesthesia machines offered by the form (names only, REVIEW.md 2d). npm run check rejects ids not in it.
+- validate.mjs: additionalProperties may be a schema.
+- docs/roadmap.md and docs/brief-simulateur-ventilateur.md added.
+
 ## 0.2.0 – 2026-12-13
 ### Quoi de neuf
 - Nouvelle adresse : ainaforma.org/mandritsara. Même contenu.

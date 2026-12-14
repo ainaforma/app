@@ -73,6 +73,23 @@
             "number",
             "null"
           ]
+        },
+        "nurseAnaesthetists": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "recoveryNurses": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "transferMeans": {
+          "type": "string"
         }
       }
     },
@@ -101,13 +118,137 @@
         "ventilators": {
           "type": "array",
           "items": {
-            "type": "string"
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
           }
+        },
+        "defibrillator": {
+          "type": "boolean"
+        },
+        "suction": {
+          "type": "boolean"
+        },
+        "anaesthesiaMachines": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "continuous-flow",
+              "draw-over"
+            ]
+          }
+        },
+        "note": {
+          "type": "string"
         }
       }
     },
     "drugs": {
-      "type": "object"
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/drug"
+      }
+    },
+    "facilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "theatres": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "recoveryBeds": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "icuBeds": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        }
+      }
+    },
+    "oxygen": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "concentrator": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "cylinders": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "piped": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "power": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "generator": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "blood": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "available": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "lead": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        }
+      }
+    },
+    "notes": {
+      "type": "string"
     },
     "signoff": {
       "type": "object",
@@ -118,6 +259,24 @@
         },
         "date": {
           "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "drug": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "presentations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
         },
         "note": {
           "type": "string"
