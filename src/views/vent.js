@@ -17,6 +17,7 @@ const banner = () => `<p class="vent-banner">${esc(device.banner)}</p>`;
 export function ventIndex() {
   if (!device) return `<p>${esc(t('notFound'))}</p>`;
   return `<h1 class="page">${esc(device.name)}</h1>${banner()}
+    <p class="note">${esc(t('vent.audience'))}</p>
     <div class="idx-list">
       <a class="idx" href="#/ventilateur/libre"><span class="idx-t"><b>${esc(t('vent.free'))}</b><small>${esc(t('vent.free.desc'))}</small></span><span class="idx-s">${esc(t('vent.open'))}</span></a>
       <div class="idx off"><span class="idx-t"><b>${esc(t('vent.scenarios'))}</b><small>${esc(t('vent.soon'))}</small></span></div>

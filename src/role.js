@@ -6,7 +6,8 @@ export const ROLES = ['anesthesiste', 'reveil', 'autre'];
 
 // Section order per role. Sections not listed keep their sections.json order, after these.
 const ORDER = {
-  anesthesiste: ['simulations', 'algorithmes', 'ventilateur', 'calculs', 'protocoles', 'materiel', 'reveil', 'apprendre', 'quiz'],
+  // The ventilator (Vivo 50 type) is used by the recovery / ICU nurses, not the nurse anaesthetists: last for them.
+  anesthesiste: ['simulations', 'algorithmes', 'calculs', 'protocoles', 'materiel', 'reveil', 'apprendre', 'quiz', 'ventilateur'],
   reveil: ['ventilateur', 'reveil', 'algorithmes', 'simulations', 'materiel', 'calculs', 'protocoles', 'apprendre', 'quiz'],
   autre: ['apprendre', 'algorithmes', 'simulations', 'ventilateur', 'quiz', 'reveil', 'materiel', 'calculs', 'protocoles']
 };

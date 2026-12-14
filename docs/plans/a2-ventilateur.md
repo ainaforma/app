@@ -1,7 +1,9 @@
 # A2 – Ventilateur (type Vivo 50): plan and progress
 
 Full spec: `docs/brief-simulateur-ventilateur.md`. Offered only in editions whose `site.json` lists `"vivo50"`
-(Mandritsara). First on the home screen for the recovery nurse role.
+(Mandritsara). **Audience: the recovery / ICU nurses** (Joel, Dec 2026: at Mandritsara the Vivo 50 is theirs, not the
+nurse anaesthetists'; the brief's "also nurse anaesthetists" no longer applies). First on the home screen for the
+"réveil / réanimation" role, last for the nurse anaesthetist role (roles only reorder, never hide).
 
 **Files**
 - `content/core/ventilateur/device.json`: modes, ranges (spec sheet), defaults per mode, 1–9 step mappings, alarms,
