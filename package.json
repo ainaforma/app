@@ -8,8 +8,9 @@
     "build:site": "node scripts/check-content.mjs && vite build",
     "preview": "vite preview --host --outDir dist --base /",
     "review": "node scripts/review.mjs",
-    "check": "node scripts/check-content.mjs",
-    "pdf": "node scripts/check-content.mjs && node scripts/pdf.mjs"
+    "check": "node scripts/check-content.mjs && node --test \"src/vent/*.test.js\"",
+    "pdf": "node scripts/check-content.mjs && node scripts/pdf.mjs",
+    "test": "node --test \"src/vent/*.test.js\""
   },
   "devDependencies": {
     "vite": "^8.4.2",

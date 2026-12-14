@@ -27,6 +27,24 @@ for (const { file, data: s } of readAll('scenarios')) {
     out += `- [ ] Monitor after the right choice: ${v(st.after)}\n`;
   });
 }
+// The ventilator simulator: every device.json object marked "verify", and the patient presets.
+const vent = edition().ventilateur;
+if (vent) {
+  const d = vent.device;
+  out += `\n### Ventilateur (type Vivo 50) – values written by Claude (\`content/core/ventilateur/\`)\n\n`;
+  out += `Check against the operating manual (doc. 004970/005003) or a real device. Ranges and the mode list are from the spec sheet and are not listed.\n\n`;
+  const ms = d.modeSettings;
+  out += `- [ ] **Default settings per mode** (also the order of the Réglages page):\n`;
+  for (const [m, st] of Object.entries(ms)) if (m !== 'verify' && m[0] !== '_') out += `  - ${m}: ${Object.entries(st).map(([k, v]) => `${d.settings[k].label} ${v}${d.settings[k].unit ? ' ' + d.settings[k].unit : ''}`).join(', ')}\n`;
+  out += `- [x] **Direction of the 1–9 steps** (manual p.66–70): trigger 1 most sensitive, rise 1 fastest, expiratory trigger = step × 10 % fall from peak flow.\n`;
+  out += `- [ ] **Values per step (not in the manual):** rise time ${d.mappings.riseMs.join(', ')} ms; inspiratory trigger ${d.mappings.trigInLmin.join(', ')} L/min.\n`;
+  out += `- [ ] **Alarms** (text, default limit, priority):\n`;
+  for (const [k, a] of Object.entries(d.alarms)) if (k !== 'verify' && k[0] !== '_') out += `  - ${a.verify ? '**Not in the manual pages read:** ' : ''}"${a.text}": default ${a.onOff ? (a.default ? 'On' : 'Off') : `${a.default} ${a.unit}`}, ${a.priority}${a.delayS ? `, after ${a.delayS} s` : ''}${a.breaths ? `, after ${a.breaths} breaths` : ''}${a.off ? ', can be Off' : ''}${a.modes ? `, only in ${a.modes.join(', ')}` : ''}${a.source ? ` (manual ${a.source.split(':')[0]})` : ''}\n`;
+  out += `- [ ] **Menu (French names, sub-pages by pressing a section button again):** ${d.menu.sections.map((x) => `${x.label} (${x.pages.map((p) => p.title).join(', ')})`).join(' · ')}; hold Start/Stop ${d.menu.holdStartStopMs / 1000} s; hold − and + ${d.menu.holdUnlockMs / 1000} s to leave Home mode; audio pause ${d.menu.audioPauseS} s; side switch must confirm the stop within ${d.menu.stopConfirmS} s.\n`;
+  out += `- [ ] **Model constants** (teaching approximations): ${Object.entries(d.model).filter(([k]) => k !== 'verify' && k[0] !== '_').map(([k, v]) => `${k} ${v}`).join(', ')}.\n`;
+  out += `- [ ] **Patient presets:**\n`;
+  for (const p of vent.patients) out += `  - ${p.label}: ${p.weightKg} kg, C ${p.C} ml/cmH2O, R ${p.R} cmH2O/L/s, breathes ${p.rate}/min with effort ${p.effort} cmH2O, dead space ${p.deadSpace} ml, PaCO2 ${p.paco2} mmHg, shunt ${p.shunt} (${p.shuntMin} with a mean pressure of ${p.peepOpt} cmH2O), ${p.interface}\n`;
+}
 const p = new URL('../REVIEW.md', import.meta.url);
 const md = readFileSync(p, 'utf8');
 const mark = '<!-- GENERATED: run `npm run review` -->';

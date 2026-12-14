@@ -83,6 +83,9 @@ export function loadEdition(siteId = DEFAULT_SITE) {
   const sections = single(siteId, 'sections.json');
   const monitor = single(siteId, 'monitor.json');
   const catalogue = single(siteId, 'catalogue.json');
+  const vent = { device: single(siteId, 'ventilateur/device.json'), patients: single(siteId, 'ventilateur/patients.json') };
+  // The ventilator simulator is offered only in editions whose profile lists a Vivo 50 type ventilator.
+  const hasVent = (site.equipment && site.equipment.ventilators || []).includes('vivo50') && vent.device && vent.patients;
   return {
     id: siteId,
     site,
@@ -90,8 +93,10 @@ export function loadEdition(siteId = DEFAULT_SITE) {
     scenarios,
     sections: sections ? sections.data : { sections: [] },
     monitor: monitor ? monitor.data : {},
+    ventilateur: hasVent ? { device: vent.device.data, patients: vent.patients.data.patients } : null,
     catalogue: catalogue ? catalogue.data : { drugGroups: [], ventilators: [], anaesthesiaMachines: [] },
-    files: { sections: sections && sections.file, monitor: monitor && monitor.file, catalogue: catalogue && catalogue.file }
+    files: { sections: sections && sections.file, monitor: monitor && monitor.file, catalogue: catalogue && catalogue.file,
+      ventDevice: vent.device && vent.device.file, ventPatients: vent.patients && vent.patients.file }
   };
 }
 
@@ -131,6 +136,7 @@ export function editionPlugin(siteId) {
         sections: e.sections.sections || [],
         monitor: e.monitor,
         catalogue: e.catalogue,
+        ventilateur: e.ventilateur,
         pdf: hasPdf(siteId) ? pdfName(siteId) : null
       });
     }

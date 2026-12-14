@@ -3,6 +3,15 @@
 The newest entry appears in the app: version, date, and the "Quoi de neuf" bullets (in French, for the nurses).
 Add a new entry at the top for every release. "Notes" is for us only.
 
+## 0.4.0 – 2026-12-14
+### Quoi de neuf
+- Ventilateur (type Vivo 50), mode libre : allumer, régler (CPAP, VNI, PCV(A), VCV(A)), démarrer et arrêter comme sur l'appareil, avec courbes et alarmes, sur un patient virtuel.
+### Notes
+- Roadmap A2, steps 1–2 of docs/brief-simulateur-ventilateur.md (plan: docs/plans/a2-ventilateur.md). Only in editions whose site.json lists vivo50.
+- device.json and patients.json in content/core/ventilateur/, values to check in REVIEW.md (npm run review lists them).
+- src/vent/: lung model, alarms, settings; unit tests run by npm run check.
+- Screen, controls, step directions and alarm conditions follow the operating manual; no SpO2/FiO2 on the ventilator (separate patient monitor).
+
 ## 0.3.0 – 2026-12-14
 ### Quoi de neuf
 - Profil de l'hôpital : le responsable du service décrit son hôpital (personnel, oxygène, matériel, médicaments) et l'envoie par WhatsApp, pour une édition adaptée. Dans « À propos ».
