@@ -100,7 +100,7 @@ function checkEdition(id) {
     for (const [k, list] of Object.entries(d.mappings)) if (Array.isArray(list) && list.length !== 9) err(`${f}: mappings.${k} needs 9 values (steps 1–9)`);
     for (const [k, a] of Object.entries(d.alarms)) {
       if (k === 'verify' || k[0] === '_') continue;
-      if (!(a.default >= a.min && a.default <= a.max)) err(`${f}: alarm ${k} default ${a.default} outside ${a.min}–${a.max}`);
+      if (!a.onOff && !(a.default >= a.min && a.default <= a.max)) err(`${f}: alarm ${k} default ${a.default} outside ${a.min}–${a.max}`);
       if (!['high', 'medium', 'info'].includes(a.priority)) err(`${f}: alarm ${k} priority must be high, medium or info`);
     }
     for (const k of d.field) if (!d.monitor[k]) err(`${f}: field "${k}" is not in monitor`);

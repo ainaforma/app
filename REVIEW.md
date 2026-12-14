@@ -441,21 +441,24 @@ Check against the operating manual (doc. 004970/005003) or a real device. Ranges
 
 - [ ] **Default settings per mode** (also the order of the Réglages page):
   - CPAP: CPAP 8 cmH2O
-  - PSV: P insp 14 cmH2O, PEEP 5 cmH2O, Montée 3, Trigger insp 3, Trigger exp 3, Ti min 0.5 s, Ti max 1.5 s, Fréq. secours 12 /min, Ti secours 1.2 s
+  - PSV: P insp 14 cmH2O, PEEP 5 cmH2O, Montée 3, Trigger insp 3, Trigger exp 5, Ti min 0.5 s, Ti max 1.5 s, Fréq. secours 12 /min, Ti secours 1.2 s
   - PCV(A): P insp 18 cmH2O, PEEP 5 cmH2O, Fréquence 14 /min, Ti 1 s, Montée 2, Trigger insp 3
   - VCV(A): Vt 450 ml, PEEP 5 cmH2O, Fréquence 14 /min, Ti 1 s, Montée off %, Débit square, Trigger insp 3
-- [ ] **Steps 1–9:** rise time 100, 200, 300, 400, 500, 600, 700, 800, 900 ms; inspiratory trigger 1, 2, 3, 4, 5, 6, 8, 10, 12 L/min; expiratory trigger 10, 15, 20, 25, 30, 40, 50, 60, 70 % of peak flow. Is step 1 the most sensitive / fastest?
+- [x] **Direction of the 1–9 steps** (manual p.66–70): trigger 1 most sensitive, rise 1 fastest, expiratory trigger = step × 10 % fall from peak flow.
+- [ ] **Values per step (not in the manual):** rise time 100, 200, 300, 400, 500, 600, 700, 800, 900 ms; inspiratory trigger 1, 2, 3, 4, 5, 6, 8, 10, 12 L/min.
 - [ ] **Alarms** (text, default limit, priority):
-  - "Pression haute": 30 cmH2O, high
-  - "Pression basse / déconnexion": 3 cmH2O, high
-  - "Vt bas": 200 ml, medium, can be Off
-  - "Volume minute bas": 3 L/min, medium, can be Off
-  - "Volume minute haut": 15 L/min, medium, can be Off
-  - "Fréquence haute": 35 /min, medium, can be Off
-  - "Apnée": 15 s, high, only in PSV, CPAP
-  - "SpO2 basse": 90 %, medium, can be Off
-  - "Fuite importante": 60 L/min, info, can be Off
-- [ ] **Menu pages:** Moniteur · Mode · Réglages · Alarmes · Historique; hold Start/Stop 1.5 s; hold − and + 3 s to leave Home mode; audio pause 60 s; side switch must confirm the stop within 10 s.
+  - "Pression haute": default 30 cmH2O, high, after 3 breaths (manual p.112)
+  - "Pression basse": default 3 cmH2O, high, after 15 s (manual p.114)
+  - "PEEP haute": default On, medium, after 15 s (manual p.116)
+  - "PEEP basse": default On, medium, after 60 s (manual p.117)
+  - "Vt haut": default 1000 ml, medium, after 15 s, can be Off (manual p.118–119)
+  - "Vt bas": default 200 ml, high, after 15 s, can be Off (manual p.120–121)
+  - "Volume minute haut": default 15 L/min, medium, after 15 s, can be Off (manual p.122–123)
+  - **Not in the manual pages read:** "Volume minute bas": default 3 L/min, medium, after 15 s, can be Off
+  - **Not in the manual pages read:** "Fréquence haute": default 35 /min, medium, after 15 s, can be Off
+  - **Not in the manual pages read:** "Apnée": default 15 s, high, can be Off, only in PSV, CPAP
+  - **Not in the manual pages read:** "Fuite importante": default 60 L/min, info, after 15 s, can be Off
+- [ ] **Menu (French names, sub-pages by pressing a section button again):** Mode (Mode) · Réglages (Réglages 1, Réglages 2) · Alarmes (Alarmes 1, Alarmes 2, Historique alarmes / événements) · Moniteur (Moniteur, Courbes, Tendances) · Autres (Autres); hold Start/Stop 1.5 s; hold − and + 3 s to leave Home mode; audio pause 60 s; side switch must confirm the stop within 10 s.
 - [ ] **Model constants** (teaching approximations): intentionalLeakK 9.5, leakEstTau 3, minExpTime 0.3, spontTiFrac 0.4, spontTiMax 1, paco2Tau 20, vaTau 15, spo2Tau 8, recruitTau 20, svO2 0.7, etco2Gap 0.5, disconnectedPaw 0.5.
 - [ ] **Patient presets:**
   - Adulte, poumons normaux: 60 kg, C 60 ml/cmH2O, R 8 cmH2O/L/s, breathes 14/min with effort 12 cmH2O, dead space 120 ml, PaCO2 40 mmHg, shunt 0.05 (0.03 with a mean pressure of 5 cmH2O), masque

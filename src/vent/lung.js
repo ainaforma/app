@@ -8,8 +8,8 @@
 //
 // p (the ventilator, already resolved from the settings by settings.js):
 //   running, disconnected, mode ('CPAP'|'PSV'|'PCV(A)'|'VCV(A)'), circuit ('leak'|'valve'),
-//   peep, cpap, pinsp, rate, ti, riseMs, trigLmin (null = Off), expPct, minTi, maxTi, backupRate, backupTi,
-//   vt, flowPattern ('square'|'decel'), o2Lmin, maskLeakK (unintended leak: k·P/√10 L/min, so k√P at 10 cmH2O)
+//   peep, cpap, pinsp, rate, ti, riseMs, trigLmin (null = Off), expPct (cycle when the flow falls to this % of its peak), minTi, maxTi, backupRate, backupTi,
+//   vt, flowPattern ('square'|'decel'), vcvFrac, highP (breath ends there), o2Lmin, maskLeakK (unintended leak: k·P/√10 L/min, so k√P at 10 cmH2O)
 // pt (the patient): see content/core/ventilateur/patients.json. Its unsupported breathing sets its normal
 // ventilation (unsupportedVa), so with no ventilator it stays at its starting PaCO2.
 
@@ -89,10 +89,13 @@ function endInsp(s) {
   s.tPhase = 0;
 }
 
-// Set flow in VCV (L/s) at time tt of a Ti-long inspiration.
+// Set flow in VCV (L/s) at time tt of a Ti-long inspiration. The volume is delivered over vcvFrac of Ti (the VCV
+// "rise time", min 0.3 s; Off = all of Ti), then no flow until Ti ends (manual p.66).
 function vcvFlow(p, tt) {
-  const mean = p.vt / 1000 / p.ti;
-  if (p.flowPattern === 'decel') return Math.max(0, 2 * mean * (1 - tt / p.ti));
+  const tDel = Math.min(p.ti, Math.max(0.3, (p.vcvFrac || 1) * p.ti));
+  if (tt >= tDel) return 0;
+  const mean = p.vt / 1000 / tDel;
+  if (p.flowPattern === 'decel') return Math.max(0, 2 * mean * (1 - tt / tDel));
   return mean;
 }
 
@@ -131,6 +134,8 @@ export function step(s, p, pt, m, dt = DT) {
       } else {
         end = s.tPhase >= (p.mode === 'PSV' ? p.backupTi : p.ti);
       }
+      // The breath ends at once if the pressure reaches the high pressure alarm limit (manual p.112).
+      if (p.highP != null && s.paw >= p.highP) end = true;
       if (end) endInsp(s);
     }
   }

@@ -12,6 +12,8 @@ export const defaultsFor = (device, mode) => {
 };
 export const setupItems = (device, mode) => Object.keys(defaultsFor(device, mode));
 export const alarmItems = (device) => Object.keys(device.alarms).filter((k) => k[0] !== '_' && k !== 'verify');
+// The ventilation (Pression / Volume / CPAP) a breath mode belongs to.
+export const ventilationOf = (device, mode) => device.menu.ventilation.find((v) => v.modes.includes(mode));
 export const defaultLimits = (device) => Object.fromEntries(alarmItems(device).map((k) => [k, device.alarms[k].default]));
 
 function offAllowed(def, ctx) {
@@ -21,6 +23,7 @@ const round = (x, step) => Math.round(x / step) * step;
 
 // One press of + (dir 1) or − (dir −1). Below the minimum comes "Off" when the device allows it.
 export function stepValue(def, value, dir, ctx = {}) {
+  if (def.onOff) return dir > 0;
   if (def.options) {
     const ids = def.options.map((o) => o.id);
     const i = Math.max(0, ids.indexOf(value));
@@ -36,6 +39,7 @@ export function stepValue(def, value, dir, ctx = {}) {
 }
 
 export function format(def, value) {
+  if (def.onOff) return value ? 'On' : 'Off';
   if (value === OFF || value == null) return value === OFF ? 'Off' : '—';
   if (def.options) return (def.options.find((o) => o.id === value) || {}).label || value;
   const dec = def.step < 1 ? (def.step < 0.1 ? 2 : 1) : 0;
@@ -68,13 +72,15 @@ export function resolve(device, dev) {
     ti: num(st.ti, 1),
     riseMs: dev.mode === 'VCV(A)' || st.rise == null ? 0 : pick(map.riseMs, st.rise),
     trigLmin: st.trigIn === OFF || st.trigIn == null ? null : pick(map.trigInLmin, st.trigIn),
-    expPct: st.trigEx == null ? 25 : pick(map.trigExPct, st.trigEx),
+    expPct: st.trigEx == null ? 75 : 100 - pick(map.trigExDropPct, st.trigEx),
     minTi: num(st.minTi, 0),
     maxTi: num(st.maxTi, MAX_TI_OFF),
     backupRate: num(st.backupRate, 12),
     backupTi: num(st.backupTi, 1.2),
     vt: num(st.vt, 450),
     flowPattern: st.flowPattern || 'square',
+    vcvFrac: st.riseVcv == null || st.riseVcv === OFF ? 1 : st.riseVcv / 100,
+    highP: dev.limits.highP,
     o2Lmin: dev.patient.o2Lmin || 0,
     maskLeakK: dev.patient.maskLeakK || 0
   };

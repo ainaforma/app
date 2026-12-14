@@ -10,6 +10,7 @@ Add a new entry at the top for every release. "Notes" is for us only.
 - Roadmap A2, steps 1–2 of docs/brief-simulateur-ventilateur.md (plan: docs/plans/a2-ventilateur.md). Only in editions whose site.json lists vivo50.
 - device.json and patients.json in content/core/ventilateur/, values to check in REVIEW.md (npm run review lists them).
 - src/vent/: lung model, alarms, settings; unit tests run by npm run check.
+- Screen, controls, step directions and alarm conditions follow the operating manual; no SpO2/FiO2 on the ventilator (separate patient monitor).
 
 ## 0.3.0 – 2026-12-14
 ### Quoi de neuf
