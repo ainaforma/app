@@ -230,5 +230,19 @@
   "vent.curvesHint": "Appuyer sur Moniteur pour les courbes",
   "vent.standbyTitle": "VENTILATEUR EN VEILLE",
   "vent.bar.p": "Pression (cmH2O)",
-  "vent.bar.v": "Volume (ml)"
+  "vent.bar.v": "Volume (ml)",
+  "vent.drawing": "Dessin du patient et de son interface",
+  "vent.effort": "Effort",
+  "vent.effort.none": "aucun (apnée)",
+  "vent.effort.weak": "faible",
+  "vent.effort.medium": "modéré",
+  "vent.effort.strong": "fort",
+  "vent.suction": "Aspirer la canule",
+  "vent.reposition": "Repositionner le masque",
+  "vent.sitUp": "Asseoir le patient",
+  "vent.lieDown": "Allonger le patient",
+  "vent.maskFixed": "Masque repositionné : la fuite diminue.",
+  "vent.maskOk": "Le masque était bien en place.",
+  "vent.suctionDone": "Aspiration faite : sécrétions retirées.",
+  "vent.suctionNothing": "Aspiration faite : peu de sécrétions."
 }

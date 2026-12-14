@@ -3,6 +3,9 @@
 The newest entry appears in the app: version, date, and the "Quoi de neuf" bullets (in French, for the nurses).
 Add a new entry at the top for every release. "Notes" is for us only.
 
+## 0.4.1
+- Ventilateur: patient panel with a drawing and the nurse's actions (O2, reposition the mask, suction, sit up, reconnect); secretions, blocked tube and sitting up in the model.
+
 ## 0.4.0 – 2026-12-14
 ### Quoi de neuf
 - Ventilateur (type Vivo 50), mode libre : allumer, régler (CPAP, VNI, PCV(A), VCV(A)), démarrer et arrêter comme sur l'appareil, avec courbes et alarmes, sur un patient virtuel.

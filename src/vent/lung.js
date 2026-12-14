@@ -9,7 +9,8 @@
 // p (the ventilator, already resolved from the settings by settings.js):
 //   running, disconnected, mode ('CPAP'|'PSV'|'PCV(A)'|'VCV(A)'), circuit ('leak'|'valve'),
 //   peep, cpap, pinsp, rate, ti, riseMs, trigLmin (null = Off), expPct (cycle when the flow falls to this % of its peak), minTi, maxTi, backupRate, backupTi,
-//   vt, flowPattern ('square'|'decel'), vcvFrac, highP (breath ends there), o2Lmin, maskLeakK (unintended leak: k·P/√10 L/min, so k√P at 10 cmH2O)
+//   vt, flowPattern ('square'|'decel'), vcvFrac, highP (breath ends there), o2Lmin, maskLeakK (unintended leak: k·P/√10 L/min, so k√P at 10 cmH2O),
+//   secretions (0–1: raise R and the shunt; suction clears them), tubeBlock (0–1: plugged or kinked trach, raises R), sitUp
 // pt (the patient): see content/core/ventilateur/patients.json. Its unsupported breathing sets its normal
 // ventilation (unsupportedVa), so with no ventilator it stays at its starting PaCO2.
 
@@ -111,7 +112,11 @@ export function step(s, p, pt, m, dt = DT) {
   const effort = s.drive < 0.2 ? 0 : pt.effort * s.drive;
   s.pmus = s.tp < tiS ? effort * Math.sin(Math.PI * s.tp / tiS) : 0;
 
-  const vC = s.V / pt.C;
+  // The patient's state today: secretions and a blocked tube raise the resistance, sitting up helps the compliance.
+  const R = pt.R * (1 + m.secretionRGain * (p.secretions || 0)) * (1 + m.blockRGain * (p.tubeBlock || 0));
+  const C = pt.C * (p.sitUp ? m.sitUpCGain : 1);
+  s.R = R; s.C = C;
+  const vC = s.V / C;
   const connected = p.running && !p.disconnected;
   const isCpap = p.mode === 'CPAP';
 
@@ -144,10 +149,10 @@ export function step(s, p, pt, m, dt = DT) {
   let pawPat, q;
   if (!connected) {
     pawPat = 0;                                         // open to the room (disconnected or ventilator stopped)
-    q = (pawPat - vC + s.pmus) / pt.R;
+    q = (pawPat - vC + s.pmus) / R;
   } else if (p.mode === 'VCV(A)' && s.phase === 'insp') {
     q = vcvFlow(p, s.tPhase);
-    pawPat = vC + pt.R * q - s.pmus;
+    pawPat = vC + R * q - s.pmus;
   } else {
     let target;
     if (isCpap) target = p.cpap;
@@ -156,7 +161,7 @@ export function step(s, p, pt, m, dt = DT) {
       target = p.peep + (p.pinsp - p.peep) * ramp;
     } else target = p.peep;
     pawPat = target;
-    q = (pawPat - vC + s.pmus) / pt.R;
+    q = (pawPat - vC + s.pmus) / R;
   }
   s.V = Math.max(0, s.V + q * 1000 * dt);
   s.qPat = q; s.pawPat = pawPat;
@@ -214,7 +219,8 @@ export function step(s, p, pt, m, dt = DT) {
   s.paco2 += (paco2Target - s.paco2) * dt / m.paco2Tau;
 
   s.recruitP += (pawPat - s.recruitP) * dt / m.recruitTau;
-  const shunt = pt.shuntMin + (pt.shunt - pt.shuntMin) * Math.max(0, 1 - s.recruitP / pt.peepOpt);
+  const shunt = Math.min(0.6, (pt.shuntMin + (pt.shunt - pt.shuntMin) * Math.max(0, 1 - s.recruitP / pt.peepOpt)
+    + m.secretionShunt * (p.secretions || 0)) * (p.sitUp ? m.sitUpShuntGain : 1));
   s.emaFlow += (Math.max(s.qVent, 0) * PER_MIN - s.emaFlow) * dt / 3;
   const o2 = p.o2Lmin || 0;
   s.fio2 = connected

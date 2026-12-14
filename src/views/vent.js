@@ -257,25 +257,67 @@ export function mountVent(root, patientId) {
   }
 
   // ----- the patient, and the separate patient monitor (SpO2 is not on the ventilator) -----
+  // A simple side-view drawing: the chest rises with the volume, the circuit hangs open when disconnected.
+  const isTrach = pt.interface === 'trachéotomie';
+  function drawing() {
+    return `<svg class="vpat-svg" viewBox="0 0 240 120" role="img" aria-label="${esc(t('vent.drawing'))}">
+      <rect x="20" y="96" width="210" height="8" rx="3" class="bed"/>
+      <g id="vp-body">
+        <path id="vp-chest" class="skin" d=""/>
+        <circle cx="196" cy="74" r="17" class="skin"/>
+        ${isTrach
+          ? `<rect x="168" y="80" width="12" height="9" rx="2" class="iface"/><g id="vp-secr"><circle cx="171" cy="78" r="2.4" class="secr"/><circle cx="176" cy="76" r="1.8" class="secr"/></g>`
+          : `<path d="M203 62 q14 4 10 22 q-10 4 -18 -6 z" class="iface" id="vp-mask"/><g id="vp-leak"><path d="M214 60 l8 -6 M216 66 l9 -2" class="leak"/></g>`}
+      </g>
+      <path id="vp-tube" class="tube" d=""/>
+    </svg>`;
+  }
   function renderPatient() {
     patEl.innerHTML = `<div class="vpat-h"><b>${esc(pt.label)}</b><span id="vp-iface"></span></div>
       <div class="vpat-mon"><span class="k">${esc(t('vent.patMonitor'))}</span><span>SpO2 <b id="vp-spo2"></b></span><span>${esc(t('vent.pulse'))} <b id="vp-pulse"></b></span></div>
-      <div class="vpat-v"><span>${esc(t('vent.ownRate'))} <b>${pt.rate}/min</b></span><span class="cue" id="vp-cue"></span></div>
+      <div class="vpat-draw">${drawing()}</div>
+      <div class="vpat-v"><span>${esc(t('vent.ownRate'))} <b>${pt.rate}/min</b></span><span>${esc(t('vent.effort'))} <b id="vp-effort"></b></span><span class="cue" id="vp-cue"></span></div>
       <div class="vpat-c">
         <span class="vo2">O2 <button type="button" class="btn" data-pat="o2-" aria-label="${esc(t('vent.o2less'))}">−</button><b id="vp-o2"></b><button type="button" class="btn" data-pat="o2+" aria-label="${esc(t('vent.o2more'))}">+</button></span>
+        ${isTrach ? `<button type="button" class="btn" data-pat="suction">${esc(t('vent.suction'))}</button>`
+          : `<button type="button" class="btn" data-pat="mask">${esc(t('vent.reposition'))}</button>`}
+        <button type="button" class="btn" data-pat="sit" id="vp-sit"></button>
         <button type="button" class="btn" data-pat="disc" id="vp-disc"></button>
-      </div>`;
+      </div>
+      <p class="vpat-say" id="vp-say" aria-live="polite"></p>`;
     updatePatient();
   }
   function updatePatient() {
+    const P = dev.patient;
     const tired = sim.drive > 1.15 || sim.spo2 < 0.9;
-    $('vp-iface').textContent = pt.interface + (dev.patient.disconnected ? ' · ' + t('vent.disconnected') : '');
+    $('vp-iface').textContent = pt.interface + (P.disconnected ? ' · ' + t('vent.disconnected') : '');
     const sp = Math.round(sim.spo2 * 100);
     const spEl = $('vp-spo2'); spEl.textContent = sp + ' %'; spEl.className = sp < 90 ? 'low' : '';
     $('vp-pulse').textContent = Math.round(mon.pulse) + '/min';
+    const eff = sim.drive < 0.2 ? 'none' : pt.effort * sim.drive >= 14 ? 'strong' : pt.effort * sim.drive >= 8 ? 'medium' : 'weak';
+    $('vp-effort').textContent = t('vent.effort.' + eff);
     const cue = $('vp-cue'); cue.className = 'cue ' + (tired ? 'bad' : 'ok'); cue.textContent = t(tired ? 'vent.tired' : 'vent.comfortable');
-    $('vp-o2').textContent = dev.patient.o2Lmin + ' L/min';
-    $('vp-disc').textContent = t(dev.patient.disconnected ? 'vent.reconnect' : 'vent.disconnect');
+    $('vp-o2').textContent = P.o2Lmin + ' L/min';
+    $('vp-disc').textContent = t(P.disconnected ? 'vent.reconnect' : 'vent.disconnect');
+    $('vp-sit').textContent = t(P.sitUp ? 'vent.lieDown' : 'vent.sitUp');
+    const secr = root.querySelector('#vp-secr'); if (secr) secr.style.display = (P.secretions || 0) > 0.2 || (P.tubeBlock || 0) > 0.2 ? '' : 'none';
+    const leak = root.querySelector('#vp-leak'); if (leak) leak.style.display = (P.maskLeakK || 0) > 1 ? '' : 'none';
+    const say = $('vp-say'); if (patSay && patSay.until < now()) patSay = null; say.textContent = patSay ? patSay.text : '';
+  }
+  let patSay = null;
+  const patMsg = (key) => { patSay = { text: t(key), until: now() + 4000 }; };
+  // Every frame: the chest follows the lung volume, and sitting up tilts the body.
+  function animatePatient() {
+    const chest = root.querySelector('#vp-chest'); if (!chest) return;
+    const rise = Math.max(0, Math.min(1, sim.V / (sim.C * 20))) * 12;
+    chest.setAttribute('d', `M40 96 L40 ${74 - rise * 0.4} Q100 ${62 - rise} 170 ${70 - rise * 0.6} L178 92 L178 96 Z`);
+    const up = dev.patient.sitUp, a = -22 * Math.PI / 180;
+    root.querySelector('#vp-body').setAttribute('transform', up ? 'rotate(-22 40 96)' : '');
+    // Where the interface is, turned with the body when sitting up.
+    const [ix, iy] = isTrach ? [174, 82] : [214, 66];
+    const end = up ? [40 + (ix - 40) * Math.cos(a) - (iy - 96) * Math.sin(a), 96 + (ix - 40) * Math.sin(a) + (iy - 96) * Math.cos(a)] : [ix, iy];
+    const tube = root.querySelector('#vp-tube');
+    tube.setAttribute('d', dev.patient.disconnected ? `M232 6 Q236 40 226 58` : `M236 4 Q${end[0] + 24} ${end[1] - 6} ${end[0]} ${end[1]}`);
   }
 
   // ----- keys -----
@@ -402,6 +444,9 @@ export function mountVent(root, patientId) {
     if (a === 'o2+') dev.patient.o2Lmin = Math.min(15, dev.patient.o2Lmin + 1);
     if (a === 'o2-') dev.patient.o2Lmin = Math.max(0, dev.patient.o2Lmin - 1);
     if (a === 'disc') dev.patient.disconnected = !dev.patient.disconnected;
+    if (a === 'sit') dev.patient.sitUp = !dev.patient.sitUp;
+    if (a === 'mask') { patMsg((dev.patient.maskLeakK || 0) > M.maskResidualK + 0.5 ? 'vent.maskFixed' : 'vent.maskOk'); dev.patient.maskLeakK = M.maskResidualK; }
+    if (a === 'suction') { patMsg((dev.patient.secretions || 0) > 0.2 || (dev.patient.tubeBlock || 0) > 0.2 ? 'vent.suctionDone' : 'vent.suctionNothing'); dev.patient.secretions = 0; dev.patient.tubeBlock = 0; }
     params = resolve(device, dev);
     updatePatient();
   };
@@ -444,7 +489,7 @@ export function mountVent(root, patientId) {
     $('led-red').classList.toggle('on', on && l.red);
     $('led-yellow').classList.toggle('on', on && l.yellow);
     $('led-pause').classList.toggle('on', on && paused(alarms, sim.t));
-    updateHold();
+    updateHold(); animatePatient();
     if (tnow - lastLive > 300) { lastLive = tnow; renderLive(); updatePatient(); curveLabels(); }
     sound();
     raf = requestAnimationFrame(frame);

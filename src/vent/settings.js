@@ -82,6 +82,9 @@ export function resolve(device, dev) {
     vcvFrac: st.riseVcv == null || st.riseVcv === OFF ? 1 : st.riseVcv / 100,
     highP: dev.limits.highP,
     o2Lmin: dev.patient.o2Lmin || 0,
-    maskLeakK: dev.patient.maskLeakK || 0
+    maskLeakK: dev.patient.maskLeakK || 0,
+    secretions: dev.patient.secretions || 0,
+    tubeBlock: dev.patient.tubeBlock || 0,
+    sitUp: !!dev.patient.sitUp
   };
 }
