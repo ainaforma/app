@@ -12,6 +12,7 @@ Add a new entry at the top for every release. "Notes" is for us only.
 - content/core/catalogue.json: drug names, ventilators and anaesthesia machines offered by the form (names only, REVIEW.md 2d). npm run check rejects ids not in it.
 - validate.mjs: additionalProperties may be a schema.
 - docs/roadmap.md and docs/brief-simulateur-ventilateur.md added.
+- Mandritsara site.json filled in from the department's documents (sources kept private in sources/hvmm-docs/, mapped to modules in docs/sources-hvmm.md). Catalogue: noradrénaline, dopamine, lidocaïne adrénalinée, chlorpromazine, nifédipine, antibiotics.
 
 ## 0.2.0 – 2026-12-13
 ### Quoi de neuf

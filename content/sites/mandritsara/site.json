@@ -8,9 +8,139 @@
   "hospital": "Hôpitaly Vaovao Mahafaly, Mandritsara",
   "place": "Mandritsara",
   "theme": "#0b5d7a",
-  "languages": ["fr"],
-  "staffing": { "anaesthetistOnSite": false, "referral": "", "transferHours": null },
-  "equipment": { "spo2": true, "nibp": true, "ecg": true, "etco2": true, "ventilators": [] },
-  "drugs": {},
-  "signoff": { "by": "", "date": "", "note": "Algorithmes du service, mise à jour oct 2022" }
+  "languages": [
+    "fr"
+  ],
+  "staffing": {
+    "anaesthetistOnSite": false,
+    "referral": "",
+    "transferHours": null
+  },
+  "facilities": {
+    "theatres": 2
+  },
+  "oxygen": {
+    "concentrator": true,
+    "cylinders": true,
+    "note": "Concentrateur sur l'appareil d'anesthésie, bouteille en secours (procédure de test du matin)."
+  },
+  "power": {
+    "note": "Onduleur (UPS) sur l'appareil d'anesthésie."
+  },
+  "equipment": {
+    "spo2": true,
+    "nibp": true,
+    "ecg": true,
+    "etco2": true,
+    "suction": true,
+    "anaesthesiaMachines": [
+      "draw-over"
+    ],
+    "ventilators": [],
+    "note": "Moniteurs Philips et Mindray ; capnographie en salle 1 (Mindray) et 2 (NewTech). 2 ventilateurs en soins intensifs (HDU). Vidéolaryngoscopes Airtraq, fibroscope d'intubation, pousse-seringues, aiguilles intra-osseuses, T de Ayre. Chariots : urgence, urgence néonatale, urgence maternelle, intubation difficile adulte et pédiatrique."
+  },
+  "drugs": {
+    "diazepam": {
+      "presentations": [
+        "5 mg/ml, ampoule 2 ml"
+      ]
+    },
+    "ketamine": {
+      "presentations": [
+        "50 mg/ml, ampoule 10 ml"
+      ]
+    },
+    "propofol": {
+      "presentations": [
+        "1 %, ampoule 20 ml"
+      ]
+    },
+    "pancuronium": {
+      "presentations": [
+        "2 mg/ml, ampoule 2 ml"
+      ]
+    },
+    "neostigmine": {
+      "presentations": [
+        "0,5 mg/ml, ampoule 1 ml"
+      ]
+    },
+    "atropine": {
+      "presentations": [
+        "1 mg/ml, ampoule 1 ml"
+      ]
+    },
+    "ephedrine": {},
+    "adrenaline": {
+      "presentations": [
+        "1 mg / 1 ml, ampoule"
+      ]
+    },
+    "noradrenaline": {
+      "presentations": [
+        "8 mg / 4 ml, ampoule"
+      ]
+    },
+    "dopamine": {
+      "presentations": [
+        "200 mg / 5 ml, ampoule"
+      ]
+    },
+    "morphine": {},
+    "fentanyl": {
+      "presentations": [
+        "100 microgrammes / 2 ml"
+      ],
+      "note": "Protocole d'essai depuis déc. 2023 : adultes, anesthésie générale avec intubation seulement."
+    },
+    "naloxone": {
+      "presentations": [
+        "400 microgrammes, flacon"
+      ]
+    },
+    "bupivacaine-hyperbare": {
+      "presentations": [
+        "0,5 %, ampoule 4 ml"
+      ]
+    },
+    "bupivacaine": {
+      "presentations": [
+        "0,5 %, ampoule 20 ml"
+      ]
+    },
+    "lidocaine": {
+      "presentations": [
+        "2 %, flacon 20 ml"
+      ]
+    },
+    "lidocaine-adrenaline": {},
+    "glucose-hypertonique": {
+      "presentations": [
+        "10 %"
+      ]
+    },
+    "magnesium": {},
+    "calcium-gluconate": {},
+    "ocytocine": {},
+    "misoprostol": {},
+    "acide-tranexamique": {},
+    "chlorpromazine": {},
+    "nifedipine": {},
+    "ceftriaxone": {},
+    "ampicilline": {},
+    "oxacilline": {},
+    "gentamicine": {},
+    "metronidazole": {},
+    "salbutamol": {}
+  },
+  "blood": {
+    "available": true,
+    "note": "Donneurs recherchés au besoin. Codes de demande : rouge < 30 min, jaune < 90 min, vert ~ 24 h. Codes du labo : 0 pas de donneur compatible, 1 tests en cours, 2 donneur compatible à l'hôpital, 3 prélèvement en cours."
+  },
+  "notes": "Établi à partir des documents du service (Inventaire matériel déc. 2022, chariots d'urgence août 2024, coûts des anesthésies oct. 2022, protocole fentanyl déc. 2023, tableaux noradrénaline/dopamine, fiche pédiatrique août 2023, codes transfusion sept. 2022). À confirmer par le service.",
+  "signoff": {
+    "by": "",
+    "date": "",
+    "note": "Algorithmes du service, mise à jour oct 2022"
+  }
 }

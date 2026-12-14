@@ -24,4 +24,4 @@ offline (it is part of the installed app).
 - The drug list (REVIEW.md 2d).
 - Should a hospital's edition show anything from the profile yet (e.g. "Hôpital de référence" in À propos)?
   Nothing in the app reads the new fields until A2, B1 and the escalation wording (roadmap rule 6).
-- Fill in Mandritsara's real profile: open ainaforma.org/mandritsara/#/profil after this is merged.
+- Mandritsara's profile is filled in from the department's documents (`docs/sources-hvmm.md`, REVIEW.md 2c), not through the form. Open questions there: ventilator model, defibrillator, referral hospital and transfer time, recovery and HDU beds.
