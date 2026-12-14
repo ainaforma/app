@@ -43,6 +43,14 @@ Full spec: `docs/brief-simulateur-ventilateur.md`. Offered only in editions whos
   brief said "within one breath": the manual wins); high/low PEEP; low Vt (high priority), high Vt, high MV after 15 s.
 - HVMM's units have no SpO2, FiO2 or CO2 accessory: SpO2 is on a separate patient monitor in the simulator.
 
+**From a photo of a running unit** (DOTmed used-equipment listing 4897622, image found by web image search; not
+copied into the repo): title line = breath mode on the left, "page(of) | time" on the right; pressure bargraph
+0–60 cmH2O with ticks every 10, volume 0–3000 ml every 1000, current value to the right, red limit marks; alarm in a
+red box ending in "»"; Monitor page in four columns (Ppeak, PEEP, Pmean, Leakage / MV, Vt, FiO2, % in TgV / Total
+rate, Spont rate, % Spont, SpO2, Pulse rate / I:E, Insp time, Rise time, EtCO2, InspCO2) with unmeasured values greyed
+and empty (Leakage greyed on a valve circuit), "Press Monitor for Curves"; ▲ − + ▼ as a cross beside the screen,
+five round buttons under it, Start/Stop below. Standby screen reads "VENTILATOR STANDBY".
+
 **Still open**
 - Not found in the manual pages read: low MV, high rate, apnoea, high leak alarms; L/min per trigger step; ms per rise
   step; default settings; audio pause duration (60 s from the NHS leaflet); French wording on the firmware.

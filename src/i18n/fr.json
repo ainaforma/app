@@ -226,5 +226,9 @@
   "vent.no": "Non",
   "vent.confirmHome": "Passer en mode domicile ? Oui / Non",
   "vent.patMonitor": "Moniteur patient (séparé)",
-  "vent.pulse": "FC"
+  "vent.pulse": "FC",
+  "vent.curvesHint": "Appuyer sur Moniteur pour les courbes",
+  "vent.standbyTitle": "VENTILATEUR EN VEILLE",
+  "vent.bar.p": "Pression (cmH2O)",
+  "vent.bar.v": "Volume (ml)"
 }

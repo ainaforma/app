@@ -614,5 +614,70 @@
     "svO2": 0.7,
     "etco2Gap": 0.5,
     "disconnectedPaw": 0.5
+  },
+  "monitorPage": {
+    "_note": "Layout of the Monitor page as on a photo of a running Vivo 50 (DOTmed listing 4897622, VCV(A), disconnection alarm): four columns, values the unit cannot measure shown greyed and empty. Leakage is greyed with the valve circuit, Rise Time in VCV.",
+    "source": "photo https://cdn.dotmed.com/images/listingpics2/4/8/9/7/4897622_8.jpg; manual p.54–58",
+    "columns": [
+      [
+        "ppeak",
+        "peep",
+        "pmean",
+        "leak"
+      ],
+      [
+        "mv",
+        "vt",
+        "fio2",
+        "tgv"
+      ],
+      [
+        "rate",
+        "spontRate",
+        "spontPct",
+        "spo2",
+        "pulse"
+      ],
+      [
+        "ie",
+        "ti",
+        "rise",
+        "etco2",
+        "inspco2"
+      ]
+    ],
+    "unavailable": {
+      "fio2": {
+        "label": "FiO2",
+        "unit": "%"
+      },
+      "tgv": {
+        "label": "% en TgV",
+        "unit": "%"
+      },
+      "spo2": {
+        "label": "SpO2",
+        "unit": "%"
+      },
+      "pulse": {
+        "label": "Pouls",
+        "unit": "/min"
+      },
+      "etco2": {
+        "label": "EtCO2",
+        "unit": "mmHg"
+      },
+      "inspco2": {
+        "label": "CO2 insp",
+        "unit": "mmHg"
+      }
+    }
+  },
+  "bargraphs": {
+    "source": "photo, as above",
+    "pressureMax": 60,
+    "pressureTick": 10,
+    "volumeMax": 3000,
+    "volumeTick": 1000
   }
 }

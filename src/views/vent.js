@@ -74,9 +74,11 @@ export function mountVent(root, patientId) {
       <div class="vnavkeys">${SECS.map((x, i) => `<button type="button" class="vkey nav" data-key="nav${i}" aria-label="${esc(t('vent.key.nav'))} ${i + 1}"></button>`).join('')}</div>
       <p class="vhelp">${esc(t('vent.help.nav'))}</p>
       <div class="vkeys">
-        ${KEYS.map((k) => `<button type="button" class="vkey" data-key="${k.id}" aria-label="${esc(t('vent.key.' + k.id))}">${k.label}<small class="vhelp">${esc(t('vent.help.' + k.id))}</small></button>`).join('')}
-        <button type="button" class="vkey wide start" data-key="start">Start/Stop<small class="vhelp">${esc(t('vent.help.start'))}</small></button>
-        <button type="button" class="vkey wide" data-key="pause">🔕 ${esc(t('vent.key.pause'))}<small class="vhelp">${esc(t('vent.help.pause'))}</small></button>
+        <div class="vcross">${KEYS.map((k) => `<button type="button" class="vkey k-${k.id}" data-key="${k.id}" aria-label="${esc(t('vent.key.' + k.id))}">${k.label}<small class="vhelp">${esc(t('vent.help.' + k.id))}</small></button>`).join('')}</div>
+        <div class="vside">
+          <button type="button" class="vkey wide start" data-key="start">Start/Stop<small class="vhelp">${esc(t('vent.help.start'))}</small></button>
+          <button type="button" class="vkey wide" data-key="pause">🔕 ${esc(t('vent.key.pause'))}<small class="vhelp">${esc(t('vent.help.pause'))}</small></button>
+        </div>
       </div>
       <p class="vhelp vhelp-switch">${esc(t('vent.help.switch'))} ${esc(t('vent.help.unlock'))}</p>
     </div>
@@ -110,6 +112,14 @@ export function mountVent(root, patientId) {
     return Math.round(v);
   };
   const valCell = (k) => `<span><i>${esc(k === 'vt' || k === 'mv' ? volLabel(k) : device.monitor[k].label)}</i><b>${esc(String(fmtMon(k, mon[k])))}</b></span>`;
+  const MP = device.monitorPage;
+  const greyed = (k) => MP.unavailable[k] || (k === 'leak' && dev.circuit === 'valve') || (k === 'rise' && dev.mode === 'VCV(A)');
+  const monCell = (k) => {
+    const def = MP.unavailable[k] || device.monitor[k];
+    const label = k === 'vt' || k === 'mv' ? volLabel(k) : def.label;
+    return `<span class="${greyed(k) ? 'na' : ''}"><i>${esc(label)}${def.unit ? `<small> (${esc(def.unit)})</small>` : ''}</i><b>${greyed(k) ? '' : esc(String(fmtMon(k, mon[k])))}</b></span>`;
+  };
+  const monPage = () => `<div class="vallvals">${MP.columns.map((col) => `<div>${col.map(monCell).join('')}</div>`).join('')}</div><p class="vhint">${esc(t('vent.curvesHint'))}</p>`;
 
   function line(id, i) {
     const pid = curPage().id;
@@ -150,7 +160,7 @@ export function mountVent(root, patientId) {
     if (dev.power === 'boot') { screen.innerHTML = `<p class="vboot">${esc(t('vent.boot'))}</p>`; renderNav(); return; }
     const pg = curPage(), pages = pagesOf(dev.sec), pid = pg.id;
     let body;
-    if (pid === 'monitor') body = `<div class="vallvals">${['ppeak', 'peep', 'pmean', 'vt', 'mv', 'rate', 'spontRate', 'spontPct', 'ie', 'ti', 'rise', 'leak'].map(valCell).join('')}</div>`;
+    if (pid === 'monitor') body = monPage();
     else if (pid === 'curves') body = `<div class="vmon"><canvas id="vcurves"></canvas></div>`;
     else if (pid === 'trends') body = `<p class="vempty">${esc(t('vent.notSimulated'))}</p>`;
     else if (pid === 'history') {
@@ -158,13 +168,15 @@ export function mountVent(root, patientId) {
       body = `<ul class="vlist vhist">${log.length ? log.map((e) => `<li class="h-${e.priority}"><span>${esc(clock(e.t))}</span><b>${esc(e.text)}</b></li>`).join('') : `<li><span>${esc(t('vent.noHistory'))}</span></li>`}</ul>`;
     } else body = `<ul class="vlist">${items().map(line).join('')}</ul>`;
     const showField = pid !== 'monitor';
-    screen.innerHTML = `<div class="vtitle"><b>${esc(ventilationOf(device, dev.mode).label)} · ${esc(dev.mode)} · ${esc(t(dev.home ? 'vent.home' : 'vent.clinical'))}</b><span class="vicons" id="vicons"></span></div>
+    const BG = device.bargraphs;
+    const scale = (max, tick) => Array.from({ length: max / tick + 1 }, (_, i) => `<i style="left:${(i * tick / max) * 100}%">${i * tick}</i>`).join('');
+    screen.innerHTML = `<div class="vtitle"><b>${esc(dev.mode)}${dev.home ? ' 🔒' : ''}</b><span class="vicons" id="vicons"></span><span>${pages.indexOf(pg) + 1}(${pages.length}) | <span id="vclock">${hhmm()}</span></span></div>
       <div class="vbars">
-        <div class="vbar" id="vbar-p"><em>P</em><i class="fill"></i><i class="mark peep"></i><i class="mark lo"></i><i class="mark hi"></i></div>
-        <div class="vbar" id="vbar-v"><em>V</em><i class="fill"></i><i class="mark lo"></i><i class="mark hi"></i></div>
+        <div class="vbarrow"><div class="vbarbox"><em>${esc(t('vent.bar.p'))}</em><div class="vscale">${scale(BG.pressureMax, BG.pressureTick)}</div><div class="vbar" id="vbar-p"><i class="fill"></i><i class="mark peep"></i><i class="mark lo"></i><i class="mark hi"></i></div></div><b id="vbar-p-n"></b></div>
+        <div class="vbarrow"><div class="vbarbox"><em>${esc(t('vent.bar.v'))}</em><div class="vscale">${scale(BG.volumeMax, BG.volumeTick)}</div><div class="vbar" id="vbar-v"><i class="fill"></i><i class="mark lo"></i><i class="mark hi"></i></div></div><b id="vbar-v-n"></b></div>
       </div>
+      <div class="vctx"><b>${esc(dev.running ? pg.title : t('vent.standbyTitle'))}</b>${dev.running ? '' : `<span>${esc(pg.title)}</span>`}</div>
       <div class="valarm" id="valarm"></div><div class="vmsgline" id="vmsgline" hidden></div>
-      <div class="vctx"><b>${esc(pg.title)}</b><span>${pages.length > 1 ? `${pages.indexOf(pg) + 1}/${pages.length}` : ''}</span><span id="vclock">${hhmm()}</span></div>
       <div class="vbody">${body}</div>
       ${showField ? `<div class="vfield">${device.field.map(valCell).join('')}</div>` : ''}
       <div class="vnavfield"></div>
@@ -191,18 +203,21 @@ export function mountVent(root, patientId) {
     const msg = dev.confirm ? dev.confirm.text : (dev.msg && dev.msg.until > now() ? dev.msg.text : null);
     if (barEl) {
       barEl.className = 'valarm' + (a ? ' p-' + a.priority : '');
-      barEl.textContent = a ? a.text + (n > 1 ? '  >>' : '') + (paused(alarms, sim.t) ? `  🔕 ${Math.ceil(alarms.pausedUntil - sim.t)} s` : '') : '';
+      barEl.textContent = a ? a.text + (n > 1 ? ' »' : '') + (paused(alarms, sim.t) ? `  🔕 ${Math.ceil(alarms.pausedUntil - sim.t)} s` : '') : '';
       const ml = screen.querySelector('#vmsgline'); ml.hidden = !msg; ml.textContent = msg || '';
     }
     const ic = screen.querySelector('#vicons');
-    if (ic) ic.textContent = [dev.running && sim.phase === 'insp' && sim.patientBreath ? '●' : '', dev.home ? '🔒' : '',
-      t(dev.running ? 'vent.running' : 'vent.standby')].filter(Boolean).join(' ');
+    if (ic) ic.textContent = [dev.running && sim.phase === 'insp' && sim.patientBreath ? '●' : '',
+    ].filter(Boolean).join(' ');
     const st = dev.settings[dev.mode];
     const setPeep = dev.mode === 'CPAP' ? st.cpap : (st.peep === OFF ? 0 : st.peep);
-    bar('vbar-p', sim.paw, Math.max(30, (dev.limits.highP || 30) + 10), { peep: setPeep, lo: dev.limits.lowP, hi: dev.limits.highP });
-    bar('vbar-v', Math.max(0, sim.V - (sim.vAtStart || 0)), Math.max(1000, (dev.limits.highVt || 0) + 200), { lo: dev.limits.lowVt, hi: dev.limits.highVt });
+    const BG = device.bargraphs, vNow = Math.max(0, sim.V - (sim.vAtStart || 0));
+    bar('vbar-p', sim.paw, BG.pressureMax, { peep: setPeep, lo: dev.limits.lowP, hi: dev.limits.highP });
+    bar('vbar-v', vNow, BG.volumeMax, { lo: dev.limits.lowVt, hi: dev.limits.highVt });
+    const pn = screen.querySelector('#vbar-p-n'), vn = screen.querySelector('#vbar-v-n');
+    if (pn) { pn.textContent = Math.round(sim.paw); vn.textContent = Math.round(vNow); }
     const vals = screen.querySelector('.vallvals'), f = screen.querySelector('.vfield');
-    if (vals) vals.innerHTML = ['ppeak', 'peep', 'pmean', 'vt', 'mv', 'rate', 'spontRate', 'spontPct', 'ie', 'ti', 'rise', 'leak'].map(valCell).join('');
+    if (vals) vals.outerHTML = monPage().replace(/<p class="vhint">.*$/, '');
     if (f) f.innerHTML = device.field.map(valCell).join('');
     const c = screen.querySelector('#vclock'); if (c) c.textContent = hhmm();
   }
