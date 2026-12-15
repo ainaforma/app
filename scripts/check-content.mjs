@@ -6,7 +6,6 @@ import { readFileSync } from 'node:fs';
 import { siteIds, loadEdition } from './edition.mjs';
 import { findStep } from './lib.mjs';
 import { validate } from './validate.mjs';
-import { CHECKS, MONITOR_KEYS } from '../src/vent/scenario.js';
 
 const schema = (n) => JSON.parse(readFileSync(new URL(`../content/schema/${n}.schema.json`, import.meta.url), 'utf8'));
 const S = { site: schema('site'), algorithm: schema('algorithm'), scenario: schema('scenario') };
@@ -108,61 +107,13 @@ function checkEdition(id) {
     const need = ['id', 'label', 'weightKg', 'C', 'R', 'rate', 'deadSpace', 'paco2', 'shunt', 'shuntMin', 'peepOpt', 'interface'];
     for (const p of patients) for (const k of need) if (p[k] == null) err(`${e.files.ventPatients}: patient ${p.id || '?'} needs "${k}"`);
 
-    // Scenarios: known patient, settings in range, simulated modes, known condition kinds, keys and Fiches.
-    const ficheIds = new Set(e.ventilateur.fiches.map((x) => x.id));
-    const patientKeys = ['o2Lmin', 'maskLeakK', 'secretions', 'tubeBlock', 'sitUp', 'disconnected'];
-    const condition = (sf, where, c) => {
-      const bad = (m) => err(`${sf}: ${where}: ${m}`);
-      if (!CHECKS.includes(c.what)) return bad(`unknown condition "${c.what}"`);
-      if (c.what === 'mode' && !sims.has(c.value)) bad(`mode "${c.value}" is not simulated`);
-      if (c.what === 'circuit' && !d.circuits.some((x) => x.id === c.value)) bad(`circuit "${c.value}" unknown`);
-      if (c.what === 'setting') {
-        const def = d.settings[c.key];
-        if (!def) return bad(`setting "${c.key}" unknown`);
-        for (const v of [c.min, c.max]) if (v != null && (v < def.min || v > def.max)) bad(`${c.key} ${v} outside ${def.min}–${def.max}`);
-      }
-      if (c.what === 'limit' && !d.alarms[c.key]) bad(`alarm "${c.key}" unknown`);
-      if (c.what === 'alarm' && !d.alarms[c.key]) bad(`alarm "${c.key}" unknown`);
-      if (c.what === 'monitor' && !MONITOR_KEYS.includes(c.key)) bad(`monitored value "${c.key}" unknown`);
-      if (c.what === 'patient' && !patientKeys.includes(c.key)) bad(`patient key "${c.key}" unknown`);
-    };
-    const seen = new Set();
-    for (const scn of e.ventilateur.scenarios) {
-      const sf = e.files.ventScenarios[scn.id] || scn.id;
-      if (seen.has(scn.id)) err(`${sf}: duplicate scenario id`); seen.add(scn.id);
-      for (const k of ['id', 'title', 'summary', 'patient', 'circuit', 'start', 'story', 'tasks']) if (scn[k] == null) err(`${sf}: needs "${k}"`);
-      if (!scn.patient || !patients.some((p) => p.id === scn.patient.preset)) err(`${sf}: patient preset "${scn.patient && scn.patient.preset}" unknown`);
-      const st = scn.start || {};
-      if (st.mode && !sims.has(st.mode)) err(`${sf}: start mode "${st.mode}" is not simulated`);
-      for (const [mode, vals] of Object.entries(st.settings || {})) {
-        if (!sims.has(mode)) err(`${sf}: start settings for "${mode}", not simulated`);
-        for (const [k, v] of Object.entries(vals)) {
-          const def = d.settings[k];
-          if (!def) err(`${sf}: start ${mode}.${k} unknown`); else if (!inRange(def, v, mode)) err(`${sf}: start ${mode}.${k} = ${v} outside ${def.min}–${def.max}`);
-        }
-      }
-      for (const k of Object.keys(st.patient || {})) if (!patientKeys.includes(k)) err(`${sf}: start patient key "${k}" unknown`);
-      const taskIds = new Set((scn.tasks || []).map((k) => k.id)), evIds = new Set((scn.events || []).map((ev) => ev.id));
-      for (const k of scn.tasks || []) {
-        if (!k.id || !k.text || !Array.isArray(k.check) || !k.check.length) err(`${sf}: task ${k.id || '?'} needs id, text and check`);
-        for (const c of k.check || []) condition(sf, `task ${k.id}`, c);
-        if (k.after && !taskIds.has(k.after)) err(`${sf}: task ${k.id} after "${k.after}": no such task`);
-        if (k.afterEvent && !evIds.has(k.afterEvent)) err(`${sf}: task ${k.id} afterEvent "${k.afterEvent}": no such event`);
-        if (k.fiche && !ficheIds.has(k.fiche)) err(`${sf}: task ${k.id} fiche "${k.fiche}" not in ${e.files.ventFiches}`);
-      }
-      for (const ev of scn.events || []) {
-        if (ev.at == null && !ev.afterTask) err(`${sf}: event ${ev.id} needs "at" or "afterTask"`);
-        if (ev.afterTask && !taskIds.has(ev.afterTask)) err(`${sf}: event ${ev.id} afterTask "${ev.afterTask}": no such task`);
-        for (const k of Object.keys(ev.set || {})) if (!patientKeys.includes(k)) err(`${sf}: event ${ev.id} sets unknown "${k}"`);
-        for (const c of ev.if || []) condition(sf, `event ${ev.id}`, c);
-      }
-    }
+    // Fiches: complete, and every setting or alarm they name exists.
     for (const x of e.ventilateur.fiches) {
       if (!x.id || !x.title || !x.what || !['reglage', 'alarme', 'geste'].includes(x.kind)) err(`${e.files.ventFiches}: fiche ${x.id || '?'} needs id, title, what and kind reglage/alarme/geste`);
       for (const k of x.keys || []) if (!d.settings[k] && !d.alarms[k]) err(`${e.files.ventFiches}: fiche ${x.id} key "${k}" is neither a setting nor an alarm`);
     }
   }
-  return { errors, summary: `[${id}] ${e.algorithms.length} algorithms, ${e.scenarios.length} scenarios${e.ventilateur ? `, ventilator (${e.ventilateur.scenarios.length} scenarios, ${e.ventilateur.fiches.length} fiches)` : ''}` };
+  return { errors, summary: `[${id}] ${e.algorithms.length} algorithms, ${e.scenarios.length} scenarios${e.ventilateur ? `, ventilator (${e.ventilateur.fiches.length} fiches)` : ''}` };
 }
 
 const ids = process.env.SITE ? [process.env.SITE] : siteIds();

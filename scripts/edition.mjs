@@ -84,7 +84,7 @@ export function loadEdition(siteId = DEFAULT_SITE) {
   const monitor = single(siteId, 'monitor.json');
   const catalogue = single(siteId, 'catalogue.json');
   const vent = { device: single(siteId, 'ventilateur/device.json'), patients: single(siteId, 'ventilateur/patients.json'),
-    fiches: single(siteId, 'ventilateur/fiches.json'), scenarios: merged('ventilateur/scenarios') };
+    fiches: single(siteId, 'ventilateur/fiches.json') };
   // The ventilator simulator is offered only in editions whose profile lists a Vivo 50 type ventilator.
   const hasVent = (site.equipment && site.equipment.ventilators || []).includes('vivo50') && vent.device && vent.patients;
   return {
@@ -95,12 +95,11 @@ export function loadEdition(siteId = DEFAULT_SITE) {
     sections: sections ? sections.data : { sections: [] },
     monitor: monitor ? monitor.data : {},
     ventilateur: hasVent ? { device: vent.device.data, patients: vent.patients.data.patients,
-      scenarios: vent.scenarios.map((f) => f.data).sort((a, b) => (a.order || 99) - (b.order || 99)),
       fiches: vent.fiches ? vent.fiches.data.fiches : [] } : null,
     catalogue: catalogue ? catalogue.data : { drugGroups: [], ventilators: [], anaesthesiaMachines: [] },
     files: { sections: sections && sections.file, monitor: monitor && monitor.file, catalogue: catalogue && catalogue.file,
       ventDevice: vent.device && vent.device.file, ventPatients: vent.patients && vent.patients.file,
-      ventFiches: vent.fiches && vent.fiches.file, ventScenarios: Object.fromEntries(vent.scenarios.map((f) => [f.data.id, f.file])) }
+      ventFiches: vent.fiches && vent.fiches.file }
   };
 }
 

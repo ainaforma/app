@@ -45,21 +45,7 @@ if (vent) {
   out += `- [ ] **Model constants** (teaching approximations): ${Object.entries(d.model).filter(([k]) => k !== 'verify' && k[0] !== '_').map(([k, v]) => `${k} ${v}`).join(', ')}.\n`;
   out += `- [ ] **Patient presets:**\n`;
   for (const p of vent.patients) out += `  - ${p.label}: ${p.weightKg} kg, C ${p.C} ml/cmH2O, R ${p.R} cmH2O/L/s, breathes ${p.rate}/min (effort set by the model so that breathing alone gives the PaCO2), dead space ${p.deadSpace} ml, PaCO2 ${p.paco2} mmHg, shunt ${p.shunt} (${p.shuntMin} with a mean pressure of ${p.peepOpt} cmH2O), ${p.interface}\n`;
-  // Scenarios: story, starting state, every task's condition and every event, in words.
-  const cond = (c) => c.what === 'setting' || c.what === 'monitor' || c.what === 'limit' || (c.what === 'patient' && typeof c.value !== 'boolean')
-    ? `${c.key} ${c.min != null && c.max != null ? (c.min === c.max ? `= ${c.min}` : `${c.min}–${c.max}`) : c.min != null ? `≥ ${c.min}` : c.max != null ? `≤ ${c.max}` : 'set'}`
-    : `${c.what}${c.key ? ' ' + c.key : ''}${c.value !== undefined ? ' = ' + c.value : ''}`;
   const escal = (txt) => withAppel(edition().site, txt);
-  out += `\n#### Ventilator scenarios (\`content/core/ventilateur/scenarios/\`)\n\nEach one is played through by a scripted nurse in \`src/vent/scenario.test.js\`, so the targets are reachable on the model.\n`;
-  for (const scn of vent.scenarios) {
-    const st = scn.start || {};
-    out += `\n**${scn.order}. ${scn.title}** (${scn.place}): ${scn.summary}\n\n`;
-    out += `- [ ] Patient: ${scn.patient.label} (preset ${scn.patient.preset}${scn.patient.set ? ', changed: ' + Object.entries(scn.patient.set).map(([k, v]) => `${k} ${v}`).join(', ') : ''}); circuit ${scn.circuit}\n`;
-    out += `- [ ] Start: ${st.power || 'off'}${st.running ? ', running' : ''}, ${st.mode || 'PSV'}${Object.entries(st.settings || {}).map(([m, v]) => ` (${m}: ${Object.entries(v).map(([k, x]) => `${k} ${x}`).join(', ')})`).join('')}${st.patient ? ', patient ' + Object.entries(st.patient).map(([k, v]) => `${k} ${v}`).join(', ') : ''}\n`;
-    for (const t of scn.story) out += `- [ ] Story: ${escal(t)}\n`;
-    for (const k of scn.tasks) out += `- [ ] Task${k.optional ? ' (optional)' : ''}: ${k.text} — ${k.check.map(cond).join(' and ')}${k.forS ? ` for ${k.forS} s` : ''}${k.after ? `, after ${k.after}` : ''}${k.afterEvent ? `, after event ${k.afterEvent}` : ''}\n`;
-    for (const ev of scn.events || []) out += `- [ ] Event: ${ev.at != null ? `at ${ev.at} s${ev.from === 'running' ? ' of ventilation' : ''}` : `${ev.delayS || 0} s after task ${ev.afterTask}`}${ev.if ? ` if ${ev.if.map(cond).join(' and ')}` : ''}: ${Object.entries(ev.set || {}).map(([k, v]) => `${k} ${v}`).join(', ') || 'no change'} — "${ev.say}"\n`;
-  }
   out += `\n#### Fiches (\`content/core/ventilateur/fiches.json\`): all text written by Claude\n\n`;
   for (const x of vent.fiches) out += `- [ ] **${x.title}** (${x.kind}): ${escal(x.what)}${x.start ? ' Départ : ' + escal(x.start) : ''}${x.steps ? ' Étapes : ' + x.steps.map(escal).join(' / ') : ''}${x.mistakes ? ' Erreurs : ' + x.mistakes.join(' / ') : ''}\n`;
 }

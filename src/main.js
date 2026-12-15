@@ -16,7 +16,7 @@ import { ventIndex, ventPatients, mountVent, ventFiches, ventFiche } from './vie
 const app = document.getElementById('app');
 let cleanup = () => {};
 
-// Routes: #/ · #/profil · #/ventilateur[/libre[/<patient>] | /scenario/<id> | /fiches[/<id>]] · #/simulations · #/sim/<id> · #/algorithmes · #/algo/<id>?kg=18 · #/apropos · #/role/<id>
+// Routes: #/ · #/profil · #/ventilateur[/libre[/<patient>] | /fiches[/<id>]] · #/simulations · #/sim/<id> · #/algorithmes · #/algo/<id>?kg=18 · #/apropos · #/role/<id>
 function route() {
   cleanup(); cleanup = () => {};
   const [path, query] = (location.hash.slice(1) || '/').split('?');
@@ -36,12 +36,6 @@ function route() {
   else if (parts[0] === 'ventilateur' && parts[1] === 'libre' && parts[2]) {
     app.innerHTML = back('#/ventilateur/libre') + '<div id="vent"></div>';
     cleanup = mountVent(app.querySelector('#vent'), parts[2]);
-    window.scrollTo(0, 0);
-    return;
-  }
-  else if (parts[0] === 'ventilateur' && parts[1] === 'scenario' && parts[2]) {
-    app.innerHTML = back('#/ventilateur') + '<div id="vent"></div>';
-    cleanup = mountVent(app.querySelector('#vent'), null, parts[2]);
     window.scrollTo(0, 0);
     return;
   }

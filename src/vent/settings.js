@@ -88,3 +88,17 @@ export function resolve(device, dev) {
     sitUp: !!dev.patient.sitUp
   };
 }
+
+// The device at the start of Mode libre: switched off, defaults, the circuit that suits the patient's interface.
+export function setupDevice(device, pt) {
+  const trach = pt.interface === 'trachéotomie';
+  const dev = {
+    power: 'off', running: false, stopConfirmUntil: -1,
+    mode: trach ? 'PCV(A)' : 'PSV', circuit: trach ? 'valve' : 'leak', home: false,
+    settings: {}, limits: defaultLimits(device),
+    patient: { disconnected: false, o2Lmin: 0, maskLeakK: 0, secretions: 0, tubeBlock: 0, sitUp: false }
+  };
+  for (const m of ['PSV', 'CPAP', 'PCV(A)', 'VCV(A)']) dev.settings[m] = defaultsFor(device, m);
+  dev.modeShown = dev.mode;
+  return dev;
+}

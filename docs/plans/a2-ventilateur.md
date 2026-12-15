@@ -28,22 +28,17 @@ nurse anaesthetists'; the brief's "also nurse anaesthetists" no longer applies).
    disconnect / reconnect. Model: secretions and a blocked tube raise R (and secretions the shunt), sitting up raises
    C and lowers the shunt; one more unit test. In Mode libre nothing causes secretions or a mask leak yet: the
    scenario events (step 4) will.
-4. ✓ Scenario engine (`src/vent/scenario.js`, pure): tasks checked automatically (conditions on power, mode, circuit,
-   settings, alarm limits, patient, monitored values, audio pause, alarms; "forS", "after", "afterEvent", optional
-   tasks), events (at a time, after a task, or when conditions hold) that change the patient, and a debrief (time to
-   each goal, order, events, final values, Fiches to read for each missed goal). Story at the top with "{appel}"
-   replaced from site.json staffing (`src/vent/escalation.js`).
-5. ✓ Six scenarios in `content/core/ventilateur/scenarios/` (CPAP au réveil, VNI pour hypercapnie, fuite et alarmes,
-   trachéotomie PCV(A) and VCV(A) in réanimation, démarrage et arrêt) and 27 Fiches (`fiches.json`: gestes, alarmes,
-   réglages). `scenario.test.js` plays each scenario with a scripted nurse, so every target is reachable on the model.
-   check-content checks scenarios and Fiches; review lists every number and text.
-6. ✓ Phone width (390 px) and offline cache checked on the built site; 51 KB gzipped in all.
+4. ✗ Scenarios dropped (Joel, 15 Dec 2026): the Vivo 50 section is a simulator to learn the device by playing with it,
+   not a set of scenarios. The scenario engine, six scenarios and debrief were built (PR #5) and removed again.
+5. ✓ Fiches (`fiches.json`): 27 short French cards, one per action, alarm and setting, linked from the index and the
+   device page. check-content checks them; review lists their text.
+6. ✓ Phone width (390 px) and offline cache checked on the built site.
 
-**Model change for the scenarios:** CO2 production now follows the weight (alveolar ventilation `vaPerKg` × weight
+**Model change (kept):** CO2 production now follows the weight (alveolar ventilation `vaPerKg` × weight
 gives a PaCO2 of 40) and each patient's effort is solved so that breathing alone gives their preset PaCO2. Before,
 weak breathers produced almost no CO2 and any support drove their PaCO2 below 10. The model also counts missed
-efforts (shown as "efforts not followed" in scenario 2): too much pressure with late cycling (expiratory trigger 8)
-lowers the drive and traps air, the classic COPD asynchrony.
+efforts (monitor().missedPct): too much pressure with late cycling (expiratory trigger 8) lowers the drive and traps
+air, the classic COPD asynchrony, visible on the curves and as a total rate below the patient's own.
 
 **Model notes** (all teaching approximations, REVIEW.md)
 - A patient breathing alone keeps their preset PaCO2; their drive falls when the ventilator lowers the PaCO2.

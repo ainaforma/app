@@ -103,6 +103,8 @@ Unit tests (Vitest or plain node assert, no heavy dependency):
 
 ## Scenarios (`content/ventilateur/scenarios/*.json`)
 
+**Dropped (Joel, 15 Dec 2026):** the section is a simulator to play with and learn the device (Mode libre), not scenarios. Kept below for the record.
+
 Same philosophy as the existing simulations: the story and patient values are content, the engine is generic. Each scenario has:
 - patient (label, weight, C, R, effort, dead space, baseline SpO2/PaCO2)
 - interface and circuit
