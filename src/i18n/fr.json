@@ -251,5 +251,12 @@
   "vent.fiche.start": "Valeurs de départ",
   "vent.fiche.steps": "Étapes",
   "vent.fiche.alarmSteps": "Que faire",
-  "vent.fiche.mistakes": "Erreurs fréquentes"
+  "vent.fiche.mistakes": "Erreurs fréquentes",
+  "vent.provoke": "Provoquer un problème",
+  "vent.provoke.leak": "Fuite au masque",
+  "vent.provoke.secretions": "Sécrétions",
+  "vent.provoke.block": "Canule bouchée",
+  "vent.provoked.leak": "Le masque a glissé : l'air fuit.",
+  "vent.provoked.secretions": "Le patient encombre sa canule de sécrétions.",
+  "vent.provoked.block": "Un bouchon de sécrétions bouche en partie la canule."
 }

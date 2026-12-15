@@ -621,7 +621,11 @@
     "sitUpShuntGain": 0.8,
     "maskResidualK": 0,
     "_patientNote": "secretionRGain: R × (1 + gain × secretions 0–1); blockRGain: same for a blocked or kinked trach; secretionShunt: added to the shunt at full secretions; sitUpCGain / sitUpShuntGain: compliance and shunt multipliers when sitting up; maskResidualK: mask leak left after repositioning.",
-    "vaPerKg": 0.07
+    "vaPerKg": 0.07,
+    "problemLeakK": 40,
+    "problemSecretions": 0.7,
+    "problemBlock": 0.3,
+    "_problemNote": "Mode libre 'provoquer' buttons: mask leak k (≈ 75 L/min averaged over a PSV 14/5 breath, above the 60 L/min high leak limit), secretions 0–1, blocked trach 0–1 (with Vt 350 ml in VCV it reaches the 30 cmH2O high pressure limit)."
   },
   "monitorPage": {
     "_note": "Layout of the Monitor page as on a photo of a running Vivo 50 (DOTmed listing 4897622, VCV(A), disconnection alarm): four columns, values the unit cannot measure shown greyed and empty. Leakage is greyed with the valve circuit, Rise Time in VCV.",

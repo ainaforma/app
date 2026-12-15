@@ -39,7 +39,8 @@
       "draw-over"
     ],
     "ventilators": [
-      "vivo50"
+      "vivo50",
+      "vivo65"
     ],
     "note": "Moniteurs Philips et Mindray ; capnographie en salle 1 (Mindray) et 2 (NewTech). 2 ventilateurs type Vivo 50 (VNI/CPAP et ventilation invasive). Pas de défibrillateur. Anesthésie intraveineuse seulement : aucun agent halogéné, le vaporisateur n'est pas utilisé. Vidéolaryngoscopes Airtraq, fibroscope d'intubation, pousse-seringues, aiguilles intra-osseuses, T de Ayre. Chariots : urgence, urgence néonatale, urgence maternelle, intubation difficile adulte et pédiatrique.",
     "defibrillator": false
@@ -142,7 +143,7 @@
     "available": true,
     "note": "Donneurs recherchés au besoin. Codes de demande : rouge < 30 min, jaune < 90 min, vert ~ 24 h. Codes du labo : 0 pas de donneur compatible, 1 tests en cours, 2 donneur compatible à l'hôpital, 3 prélèvement en cours."
   },
-  "notes": "Établi à partir des documents du service (Inventaire matériel déc. 2022, chariots d'urgence août 2024, coûts des anesthésies oct. 2022, protocole fentanyl déc. 2023, tableaux noradrénaline/dopamine, fiche pédiatrique août 2023, codes transfusion sept. 2022). Salle de réveil (4 lits) et soins intensifs (4 lits) face à face, à côté du bloc, dans le même bâtiment (environ 10 secondes). Complété par Joel en déc. 2026.",
+  "notes": "Établi à partir des documents du service (Inventaire matériel déc. 2022, chariots d'urgence août 2024, coûts des anesthésies oct. 2022, protocole fentanyl déc. 2023, tableaux noradrénaline/dopamine, fiche pédiatrique août 2023, codes transfusion sept. 2022). Salle de réveil (4 lits) et soins intensifs (4 lits) face à face, à côté du bloc, dans le même bâtiment (environ 10 secondes). Complété par Joel en déc. 2026. Un Vivo 65 s'ajoute au Vivo 50 (Joel, déc. 2026).",
   "signoff": {
     "by": "",
     "date": "",

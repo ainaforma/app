@@ -6,9 +6,12 @@ Add a new entry at the top for every release. "Notes" is for us only.
 ## 0.5.0 – 2026-12-15
 ### Quoi de neuf
 - Ventilateur : 27 fiches courtes, une par réglage, par alarme et par geste, pour apprendre à se servir de l'appareil.
+- Ventilateur : boutons pour provoquer un problème (fuite au masque, sécrétions, canule bouchée) et s'entraîner à reconnaître l'alarme et à corriger.
 ### Notes
 - Roadmap A2: Fiches in content/core/ventilateur/fiches.json, in REVIEW.md. Scenarios dropped: the section is a free simulator (Mode libre).
 - Model: CO2 production from the weight, patient effort solved from the preset PaCO2; missed efforts counted. Volume bar empty in standby.
+- Problem sizes in device.json model (problemLeakK, problemSecretions, problemBlock), in REVIEW.md.
+- Mandritsara site.json: Vivo 65 added to the ventilators (catalogue entry vivo65); no simulator for it yet.
 
 ## 0.4.1 – 2026-12-14
 ### Quoi de neuf

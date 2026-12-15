@@ -306,6 +306,11 @@ export function mountVent(root, patientId) {
         <button type="button" class="btn" data-pat="sit" id="vp-sit"></button>
         <button type="button" class="btn" data-pat="disc" id="vp-disc"></button>
       </div>
+      <div class="vpat-c vpat-prob"><span class="k">${esc(t('vent.provoke'))}</span>
+        ${isTrach ? `<button type="button" class="btn" data-pat="p-secr">${esc(t('vent.provoke.secretions'))}</button>
+          <button type="button" class="btn" data-pat="p-block">${esc(t('vent.provoke.block'))}</button>`
+          : `<button type="button" class="btn" data-pat="p-leak">${esc(t('vent.provoke.leak'))}</button>`}
+      </div>
       <p class="vpat-say" id="vp-say" aria-live="polite"></p>`;
     updatePatient();
   }
@@ -467,6 +472,10 @@ export function mountVent(root, patientId) {
     if (a === 'o2-') dev.patient.o2Lmin = Math.max(0, dev.patient.o2Lmin - 1);
     if (a === 'disc') dev.patient.disconnected = !dev.patient.disconnected;
     if (a === 'sit') dev.patient.sitUp = !dev.patient.sitUp;
+    // Problems the learner causes on purpose, to see the alarms and practise the fix (reposition, suction).
+    if (a === 'p-leak') { dev.patient.maskLeakK = M.problemLeakK; patMsg('vent.provoked.leak'); }
+    if (a === 'p-secr') { dev.patient.secretions = M.problemSecretions; patMsg('vent.provoked.secretions'); }
+    if (a === 'p-block') { dev.patient.tubeBlock = M.problemBlock; patMsg('vent.provoked.block'); }
     if (a === 'mask') { patMsg((dev.patient.maskLeakK || 0) > M.maskResidualK + 0.5 ? 'vent.maskFixed' : 'vent.maskOk'); dev.patient.maskLeakK = M.maskResidualK; }
     if (a === 'suction') { patMsg((dev.patient.secretions || 0) > 0.2 || (dev.patient.tubeBlock || 0) > 0.2 ? 'vent.suctionDone' : 'vent.suctionNothing'); dev.patient.secretions = 0; dev.patient.tubeBlock = 0; }
     params = resolve(device, dev);
