@@ -56,6 +56,14 @@ if (vent) {
   }
   for (const x of vent.fiches) out += `- [ ] **${x.title}** (${x.kind}): ${escal(x.what)}${x.start ? ' Départ : ' + escal(x.start) : ''}${x.steps ? ' Étapes : ' + x.steps.map(escal).join(' / ') : ''}${x.mistakes ? ' Erreurs : ' + x.mistakes.join(' / ') : ''}\n`;
 }
+// B3 checklists: transcribed, with listed spelling fixes.
+const cls = edition().checklists;
+if (cls) {
+  out += `\n### Check-lists (B3): \`${edition().files.checklists}\`, transcribed from the HVMM sheets\n\n`;
+  out += `- [ ] **Spelling and layout fixes:** ${cls.fixes.join(' / ')}\n`;
+  out += `- [ ] **Not included:** ${cls.notIncluded.join(' / ')}\n`;
+  for (const l of cls.lists) out += `- [ ] **${l.title}** (${l.source}): ${l.groups.map((g) => `${g.title ? g.title + ': ' : ''}${g.items.map((i) => `${i.letter ? i.letter + ' ' : ''}${i.text}${i.detail ? ' (' + i.detail + ')' : ''}${i.qty ? ' ' + i.qty : ''}`).join('; ')}`).join(' · ')}\n`;
+}
 // B2 children's card: transcribed as is; list the cells that differ from "dose per kg × weight".
 const enf = edition().enfant;
 if (enf) {

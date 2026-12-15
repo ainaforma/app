@@ -6,6 +6,7 @@
     {"id": "reveil", "visible": false},
     {"id": "materiel", "visible": false},
     {"id": "calculs", "visible": true},
+    {"id": "checklists", "visible": true},
     {"id": "apprendre", "visible": false},
     {"id": "quiz", "visible": false},
     {"id": "protocoles", "visible": false}

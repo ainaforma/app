@@ -12,10 +12,10 @@ Mandritsara, Claude writes no dose or threshold: it comes from these sheets, and
 | norad_adr_dopamine (PSE and sérum) | dilutions and ml/h tables, 30–100 kg | B1 infusions (done: `medicaments/perfusions.json`) |
 | fentanylHVMMlaunch (Dec 2023) | fentanyl indications, doses, monitoring, naloxone | B1 (done: `medicaments/fentanyl.json`), C1 |
 | paeds cheat sheet – Anesthésie pédiatrique HVMM (Aug 2023) | per-kg doses, tube and airway sizes, ventilation, fluids, 2.5–40 kg | **B2 children's card** (done: `enfant/carte.json`), B1 |
-| checklistanesthesie (Apr 2022), liste de contrôle table, Set up and test (Glostavent) | daily machine and equipment check, monthly sign-off | B3 |
-| Check list theatre: briefing (CRPE), sécurité du patient (PPPP), passation post-op (PACS) | team briefing, safety checklist, handover | B3 |
-| checklist intubation difficile attendue | expected difficult intubation checklist (only the headings in the file) | B3 |
-| Chariots d'urgence – listes de contenu (Aug 2024) | contents of 5 trolleys (urgence, néonatale, maternelle, intubation difficile adulte and pédiatrique), plans A–D labels | B3 trolley checks, intubation difficile cards |
+| checklistanesthesie (Apr 2022), liste de contrôle table, Set up and test (Glostavent) | daily machine and equipment check, monthly sign-off | B3 (done: `checklists/checklists.json`) |
+| Check list theatre: briefing (CRPE), sécurité du patient (PPPP), passation post-op (PACS) | team briefing, safety checklist, handover | B3 (done) |
+| checklist intubation difficile attendue | expected difficult intubation checklist (only the headings in the file) | B3 (done) |
+| Chariots d'urgence – listes de contenu (Aug 2024) | contents of 5 trolleys (urgence, néonatale, maternelle, intubation difficile adulte and pédiatrique), plans A–D labels | B3 trolley checks (done), intubation difficile cards |
 | Cricothyroïdotomie = Bistouri→Bougie→Sonde | plan D equipment | intubation difficile |
 | Score VITAL adult (Jan 2022) and pédiatrique (Apr 2022) | recovery discharge score, ≥ 9 to transfer | **C1 discharge criteria**, B3 |
 | FORMULAIRE d'admission soins intensifs (Oct 2022) | reasons for HDU admission, planned treatment | C1 escalation |

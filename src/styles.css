@@ -472,3 +472,19 @@ h1.page{font:700 26px/1.1 var(--cond);text-transform:uppercase;letter-spacing:.0
   .enf-t th,.enf-t td{padding:2px 4px}
   .enf-card .about-h{margin:8px 0 2px;font-size:14px}
 }
+
+/* B3 checklists */
+.cl-sub{color:var(--muted);margin:-6px 0 10px}
+.cl-list{list-style:none;padding:0;margin:0 0 8px}
+.cl-item{display:flex;align-items:flex-start;gap:12px;min-height:52px;padding:10px 2px;border-bottom:1px solid var(--rule);cursor:pointer}
+.cl-item input{position:absolute;opacity:0;width:1px;height:1px}
+.cl-box{flex:0 0 28px;height:28px;border:2.5px solid var(--ink);border-radius:3px;background:var(--sheet)}
+.cl-item input:checked+.cl-box{background:var(--green);border-color:var(--green);box-shadow:inset 0 0 0 4px var(--sheet)}
+.cl-item input:focus-visible+.cl-box{outline:3px solid var(--blue);outline-offset:2px}
+.cl-item input:checked~.cl-txt{color:var(--muted)}
+.cl-txt{flex:1}
+.cl-txt small{display:block;color:var(--muted);font-size:15px}
+.cl-qty{flex:0 0 auto;max-width:40%;text-align:right;font:700 15px var(--cond);color:var(--ink)}
+.cl-letter{flex:0 0 40px;height:40px;display:flex;align-items:center;justify-content:center;font:700 26px var(--cond);background:var(--ink);color:#fff;border-radius:4px}
+.cl-done{font-weight:700;margin:12px 0 0}
+@media print{ .cl-item{min-height:0;padding:3px 0} .cl-box{flex-basis:14px;height:14px;border-width:1.5px} .cl-letter{flex-basis:24px;height:24px;font-size:16px} }

@@ -1,6 +1,6 @@
 import { t } from '../i18n.js';
 import { esc } from '../util.js';
-import { site, sections, scenarios, algorithms, algorithm, ventilateur, medicaments, enfant } from '../content.js';
+import { site, sections, scenarios, algorithms, algorithm, ventilateur, medicaments, enfant, checklists } from '../content.js';
 import { release } from '../release.js';
 import { load } from '../store.js';
 import { orderSections } from '../role.js';
@@ -34,6 +34,11 @@ const SECTIONS = {
     if (!medicaments && !enfant) return null;           // only where the site has its own drug sheets
     const row = (href, title, desc) => `<a class="idx" href="${href}"><span class="idx-t"><b>${esc(title)}</b><small>${esc(desc)}</small></span><span class="idx-s">${esc(t('vent.open'))}</span></a>`;
     return { count: t('meds.count'), rows: (enfant ? row('#/enfant', t('enfant.title'), t('enfant.desc')) : '') + (medicaments ? row('#/calculs', t('meds.title'), t('meds.desc')) : '') };
+  },
+  checklists() {
+    if (!checklists) return null;                       // only where the site has its own checklists
+    const rows = ['bloc', 'chariot'].map((k) => `<a class="idx" href="#/checklists"><span class="idx-t"><b>${esc(t('cl.kind.' + k))}</b><small>${esc(checklists.lists.filter((l) => l.kind === k).map((l) => l.title).join(' · '))}</small></span><span class="idx-s">${esc(t('vent.open'))}</span></a>`).join('');
+    return { count: t('cl.lists', { n: checklists.lists.length }), rows };
   },
   algorithmes() {
     const rows = algorithms.map((a) => `<a class="idx" href="#/algo/${esc(a.id)}">

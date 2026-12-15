@@ -86,7 +86,8 @@ export function loadEdition(siteId = DEFAULT_SITE) {
   // B1 drug calculator: the hospital's own sheets (dilution tables, protocols). Only editions that have them show it.
   const meds = { perfusions: single(siteId, 'medicaments/perfusions.json'), reanimation: single(siteId, 'medicaments/reanimation.json'),
     fentanyl: single(siteId, 'medicaments/fentanyl.json') };
-  const enfant = single(siteId, 'enfant/carte.json');      // B2 children's card: the site's paediatric sheet
+  const enfant = single(siteId, 'enfant/carte.json');
+  const checklists = single(siteId, 'checklists/checklists.json');   // B3: the site's checklists and trolley lists      // B2 children's card: the site's paediatric sheet
   const hasMeds = Object.values(meds).some(Boolean);
   const vent = { device: single(siteId, 'ventilateur/device.json'), patients: single(siteId, 'ventilateur/patients.json'),
     fiches: single(siteId, 'ventilateur/fiches.json'), protocole: single(siteId, 'ventilateur/protocole.json') };
@@ -105,12 +106,13 @@ export function loadEdition(siteId = DEFAULT_SITE) {
       // Which units the simulator offers: the site's ventilators that device.json describes (vivo50, vivo65).
       models: site.equipment.ventilators.filter((v) => vent.device.data.models && vent.device.data.models[v]) } : null,
     enfant: enfant ? enfant.data : null,
+    checklists: checklists ? checklists.data : null,
     medicaments: hasMeds ? Object.fromEntries(Object.entries(meds).map(([k, f]) => [k, f ? f.data : null])) : null,
     catalogue: catalogue ? catalogue.data : { drugGroups: [], ventilators: [], anaesthesiaMachines: [] },
     files: { sections: sections && sections.file, monitor: monitor && monitor.file, catalogue: catalogue && catalogue.file,
       ventDevice: vent.device && vent.device.file, ventPatients: vent.patients && vent.patients.file,
       ventFiches: vent.fiches && vent.fiches.file, ventProtocole: vent.protocole && vent.protocole.file,
-      enfant: enfant && enfant.file,
+      enfant: enfant && enfant.file, checklists: checklists && checklists.file,
       meds: Object.fromEntries(Object.entries(meds).map(([k, f]) => [k, f && f.file])) }
   };
 }
@@ -154,6 +156,7 @@ export function editionPlugin(siteId) {
         ventilateur: e.ventilateur,
         medicaments: e.medicaments,
         enfant: e.enfant,
+        checklists: e.checklists,
         pdf: hasPdf(siteId) ? pdfName(siteId) : null
       });
     }
