@@ -11,10 +11,10 @@ export const defaultsFor = (device, mode) => {
   return d;
 };
 export const setupItems = (device, mode) => Object.keys(defaultsFor(device, mode));
-export const alarmItems = (device) => Object.keys(device.alarms).filter((k) => k[0] !== '_' && k !== 'verify');
+export const alarmItems = (device) => Object.keys(device.alarms).filter((k) => k[0] !== '_' && k !== 'verify' && !device.alarms[k].fixed);
 // The ventilation (Pression / Volume / CPAP) a breath mode belongs to.
 export const ventilationOf = (device, mode) => device.menu.ventilation.find((v) => v.modes.includes(mode));
-export const defaultLimits = (device) => Object.fromEntries(alarmItems(device).map((k) => [k, device.alarms[k].default]));
+export const defaultLimits = (device) => Object.fromEntries(Object.keys(device.alarms).filter((k) => k[0] !== '_' && k !== 'verify').map((k) => [k, device.alarms[k].default]));
 
 function offAllowed(def, ctx) {
   return def.off === true || (def.offCircuits || []).includes(ctx.circuit) || (def.offModes || []).includes(ctx.mode);
@@ -85,18 +85,22 @@ export function resolve(device, dev) {
     maskLeakK: dev.patient.maskLeakK || 0,
     secretions: dev.patient.secretions || 0,
     tubeBlock: dev.patient.tubeBlock || 0,
-    sitUp: !!dev.patient.sitUp
+    sitUp: !!dev.patient.sitUp,
+    mounted: dev.patient.mounted || dev.circuit,
+    maskVented: !!dev.patient.maskVented
   };
 }
 
 // The device at the start of Mode libre: switched off, defaults, the circuit that suits the patient's interface.
+// mounted: the circuit physically fitted ('leak' leakage valve, 'valve' exhalation valve, 'simple' no valve); maskVented: a
+// vented mask. HVMM's protocol (p.15): both its circuits take a NON-vented mask; a simple circuit needs a vented one.
 export function setupDevice(device, pt) {
   const trach = pt.interface === 'trachéotomie';
   const dev = {
     power: 'off', running: false, stopConfirmUntil: -1,
     mode: trach ? 'PCV(A)' : 'PSV', circuit: trach ? 'valve' : 'leak', home: false,
     settings: {}, limits: defaultLimits(device),
-    patient: { disconnected: false, o2Lmin: 0, maskLeakK: 0, secretions: 0, tubeBlock: 0, sitUp: false }
+    patient: { disconnected: false, o2Lmin: 0, maskLeakK: 0, secretions: 0, tubeBlock: 0, sitUp: false, mounted: trach ? 'valve' : 'leak', maskVented: false }
   };
   for (const m of ['PSV', 'CPAP', 'PCV(A)', 'VCV(A)']) dev.settings[m] = defaultsFor(device, m);
   dev.modeShown = dev.mode;

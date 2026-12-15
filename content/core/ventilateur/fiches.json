@@ -63,13 +63,38 @@
       "id": "circuit",
       "kind": "geste",
       "title": "Type de circuit",
-      "what": "Circuit à fuite : masque, VNI et CPAP, avec un orifice de fuite. Circuit à valve expiratoire : trachéotomie, ventilation invasive.",
+      "what": "Deux circuits : le circuit à valve de fuite (« Leakage ») et le circuit à valve expiratoire active (« Exhalation Valve »). La CPAP se fait avec le circuit à fuite ; un patient intubé ou trachéotomisé est ventilé avec le circuit à valve expiratoire.",
       "steps": [
-        "« Others » → « Patient Circuit » : « Leakage » (circuit à fuite) ou « Exhalation Valve » (valve expiratoire). Le changement n'est possible qu'en veille.",
-        "Le circuit choisi doit être celui monté sur l'appareil."
+        "Reconnaître le circuit (photos du protocole de l'hôpital, p.5) : le circuit « Leakage » est un tuyau simple qui finit par un embout violet avec un petit orifice de fuite : c'est par là que sort l'air expiré. Le circuit « Exhalation Valve » a une valve ronde grise près du patient, avec de petits tuyaux fins qui reviennent à l'appareil.",
+        "« Others » → « Patient Circuit » : « Leakage » ou « Exhalation Valve ». Le changement n'est possible qu'en veille.",
+        "Pour passer de la CPAP à la ventilation invasive (ou l'inverse) : éteindre complètement l'appareil, monter le nouveau circuit, puis refaire le test avant utilisation (« Others » → « Pre-use Test »). Le test doit reconnaître le circuit monté.",
+        "Avec ces deux circuits, utiliser un masque NON ventilé (voir la fiche « Masque ventilé ou non ventilé »)."
       ],
       "mistakes": [
-        "Garder le réglage « circuit à fuite » pour un patient trachéotomisé : les volumes affichés et les alarmes sont faux."
+        "Garder le réglage « Leakage » pour un patient intubé ou trachéotomisé : les volumes affichés et les alarmes sont faux.",
+        "Réglage « Patient Circuit » différent du circuit monté.",
+        "Changer de circuit sans refaire le test avant utilisation.",
+        "Utiliser un circuit simple sans valve avec un masque non ventilé : l'air expiré n'a aucune sortie, le patient réinhale son CO2. DANGER.",
+        "Couvrir l'orifice de fuite de l'embout violet (drap, oreiller) : l'air expiré ne sort plus."
+      ],
+      "start": "Avant de brancher : regarder le circuit monté sur l'appareil, puis le réglage « Patient Circuit ». Les deux doivent être pareils."
+    },
+    {
+      "id": "masque",
+      "kind": "geste",
+      "title": "Masque ventilé ou non ventilé",
+      "what": "Un masque ventilé a de petits orifices (sur la coque ou le coude) par où sort l'air expiré. Un masque non ventilé n'en a pas. À l'HVMM, avec le circuit à valve de fuite et le circuit à valve expiratoire, on utilise un masque NON ventilé : c'est la valve du circuit qui laisse sortir l'air.",
+      "start": "Regarder le masque : y a-t-il des orifices ? Lire l'étiquette du masque ou du coude (« vented », « non-vented », « NV »). Puis regarder le circuit : a-t-il une valve ?",
+      "steps": [
+        "Circuit à valve de fuite (« Leakage ») ou à valve expiratoire (« Exhalation Valve ») : masque non ventilé.",
+        "Circuit simple à une branche, sans valve (celui d'autres appareils) : il faut un masque ventilé, sinon l'air expiré ne sort pas.",
+        "Il doit toujours y avoir une sortie pour l'air expiré : la valve du circuit, ou les orifices du masque.",
+        "Dans le simulateur : les boutons « Circuit monté » et « Masque » du patient. Essayez un circuit simple avec un masque non ventilé, et regardez ce qui se passe."
+      ],
+      "mistakes": [
+        "Masque non ventilé sur un circuit simple sans valve : aucune sortie pour l'air expiré, réinhalation du CO2, le patient devient somnolent et s'épuise. DANGER.",
+        "Masque ventilé sur le circuit à fuite ou à valve expiratoire : fuite en plus, volumes faux, alarmes de fuite.",
+        "Boucher les orifices d'un masque ventilé (drap, oreiller, pansement)."
       ]
     },
     {
@@ -396,6 +421,25 @@
       ],
       "keys": [
         "highLeak"
+      ]
+    },
+    {
+      "id": "alarme-rebreathing",
+      "kind": "alarme",
+      "title": "Réinhalation",
+      "keys": [
+        "rebreathing"
+      ],
+      "what": "Le circuit est réglé sur « Leakage » mais l'appareil ne mesure presque pas de fuite : l'air expiré ne sort peut-être pas, et le patient réinhale son CO2.",
+      "steps": [
+        "Regarder le patient d'abord : conscience, respiration, SpO2.",
+        "Chercher la sortie de l'air expiré : la valve de fuite du circuit est-elle là et libre ? Si le circuit n'a pas de valve, le masque est-il ventilé ?",
+        "Vérifier le réglage « Patient Circuit » : il doit être celui du circuit monté (faire le test avant utilisation en veille).",
+        "Si le patient est somnolent, épuisé ou désature : appeler {appel}."
+      ],
+      "mistakes": [
+        "Couper le son et repartir sans chercher la cause.",
+        "Boucher la valve de fuite ou les orifices du masque pour « réduire la fuite »."
       ]
     }
   ]

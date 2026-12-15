@@ -17,6 +17,11 @@ const device = ventilateur && ventilateur.device;
 const banner = () => `<p class="vent-banner">${esc(device.banner)}</p>`;
 const sayAppel = (text) => withAppel(site, text);
 const fiches = () => (ventilateur && ventilateur.fiches) || [];
+// The units the hospital has (Vivo 50 and Vivo 65 types at HVMM): the learner picks one; remembered on this phone.
+const MODEL_KEY = 'aina.vent.model';
+const models = () => (ventilateur && ventilateur.models) || ['vivo50'];
+function modelId() { let m = null; try { m = localStorage.getItem(MODEL_KEY); } catch { /* private mode */ } return models().includes(m) ? m : models()[0]; }
+function setModel(m) { try { localStorage.setItem(MODEL_KEY, m); } catch { /* private mode */ } }
 
 export function ventIndex() {
   if (!device) return `<p>${esc(t('notFound'))}</p>`;
@@ -24,6 +29,7 @@ export function ventIndex() {
     <p class="note">${esc(t('vent.audience'))}</p>
     <div class="idx-list">
       <a class="idx" href="#/ventilateur/libre"><span class="idx-t"><b>${esc(t('vent.free'))}</b><small>${esc(t('vent.free.desc'))}</small></span><span class="idx-s">${esc(t('vent.open'))}</span></a>
+      ${ventilateur.protocole ? `<a class="idx" href="#/ventilateur/protocole"><span class="idx-t"><b>${esc(ventilateur.protocole.title)}</b><small>${esc(t('vent.protocole.desc'))}</small></span><span class="idx-s">${esc(t('vent.open'))}</span></a>` : ''}
       <a class="idx" href="#/ventilateur/fiches"><span class="idx-t"><b>${esc(t('vent.fiches'))}</b><small>${esc(t('vent.fiches.desc'))}</small></span><span class="idx-s">${esc(t('vent.open'))}</span></a>
     </div>
     <h2 class="about-h">${esc(t('vent.about'))}</h2>
@@ -36,6 +42,20 @@ export function ventPatients() {
     <h2 class="about-h">${esc(t('vent.choosePatient'))}</h2>
     <div class="idx-list">${ventilateur.patients.map((p) => `<a class="idx" href="#/ventilateur/libre/${esc(p.id)}">
       <span class="idx-t"><b>${esc(p.label)}</b><small>${esc(t('vent.patientLine', { kg: p.weightKg, iface: p.interface }))}</small></span></a>`).join('')}</div>`;
+}
+
+// ---------- the hospital's protocol (transcribed; translation shown with the original) ----------
+
+export function ventProtocole() {
+  const P = ventilateur && ventilateur.protocole;
+  if (!P) return `<p>${esc(t('notFound'))}</p>`;
+  return `<h1 class="page">${esc(P.title)}</h1>${banner()}
+    <p class="note">${esc(t('vent.protocole.source', { source: P.source }))}</p>
+    ${P.sections.map((x) => `<section class="proto" id="p-${esc(x.id)}"><h2 class="about-h">${esc(x.title)} <small>p.${x.page}</small></h2>
+      <ul class="proto-l">${x.fr.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>
+      <details class="proto-en"><summary>${esc(t('vent.protocole.original'))} : ${esc(x.en_title)}</summary><ul class="proto-l">${x.en.map((l) => `<li>${esc(l)}</li>`).join('')}</ul></details>
+    </section>`).join('')}
+    ${[...(P.notes || []), ...(P.inconsistencies || [])].map((n) => `<p class="note">${esc(n)}</p>`).join('')}`;
 }
 
 // ---------- the Fiches ----------
@@ -77,8 +97,14 @@ export function mountVent(root, patientId) {
   const pt = device && ventilateur.patients.find((p) => p.id === patientId);
   if (!pt) { root.innerHTML = `<p>${esc(t('notFound'))}</p>`; return () => {}; }
   const M = device.model, menu = device.menu, SECS = menu.sections, PER = menu.itemsPerPage;
+  const MID = modelId(), MD = device.models[MID];
+  const LED = { ti: ['led ti" id="led-ti', 'Ti', 'vent.led.ti'], mains: ['led mains on', '~', 'vent.led.mains'], dc: ['led', '⎓', 'vent.led.dc'],
+    battery: ['led', '▭', 'vent.led.battery'], battery2: ['led', '◁▭', 'vent.led.battery2'], alarm: ['led alarm" id="led-alarm', '△', 'vent.led.alarm'],
+    alarm2: ['led', '', 'vent.led.alarm'], pause: ['led pause" id="led-pause', '🔕', 'vent.led.pause'] };
+  const keyLabel = (k) => (MD.arrows && k.id === 'minus' ? '◀' : MD.arrows && k.id === 'plus' ? '▶' : k.label);
+  const keyHelp = (id) => t((MD.arrows && (id === 'minus' || id === 'plus') ? 'vent.help65.' : 'vent.help.') + id);
 
-  const dev = Object.assign(setupDevice(device, pt), { sec: 3, page: 0, sel: -1, msg: null, confirm: null, help: false, sound: true });
+  const dev = Object.assign(setupDevice(device, pt), { sec: 3, page: 0, sel: -1, msg: null, confirm: null, help: false, sound: true, patientMode: 'adult', pending: null });
   if (dev.power === 'on') { dev.sec = 0; dev.sel = 0; }
 
   const sim = createSim(pt, M);
@@ -89,18 +115,14 @@ export function mountVent(root, patientId) {
 
   const SC = device.screen;
   root.innerHTML = `<div class="vent">${banner()}
-    <div class="vdev">
+    ${models().length > 1 ? `<div class="vmodels" role="group" aria-label="${esc(t('vent.model'))}">${models().map((m) => `<button type="button" class="btn${m === MID ? ' on' : ''}" data-model="${m}" aria-pressed="${m === MID}">${esc(device.models[m].label)}</button>`).join('')}</div>` : ''}
+    <div class="vdev m-${MID} t-${MD.theme}">
       <div class="vtop">
-        <span class="vbrand">${esc(t('vent.brand'))}</span>
+        <span class="vbrand">${esc(t('vent.brand'))} · ${esc(MD.label)}</span>
         <button type="button" class="vswitch" data-key="switch" aria-label="${esc(t('vent.key.switch'))}">I/O</button>
       </div>
       <div class="vface">
-        <div class="vleds">
-          <span class="led ti" id="led-ti" title="${esc(t('vent.led.ti'))}"></span><i>Ti</i>
-          <span class="led mains on" title="${esc(t('vent.led.mains'))}"></span><i>~</i>
-          <span class="led" title="${esc(t('vent.led.battery'))}"></span><i>▭</i>
-          <span class="led alarm" id="led-alarm" title="${esc(t('vent.led.alarm'))}"></span><i>△</i>
-          <span class="led pause" id="led-pause" title="${esc(t('vent.led.pause'))}"></span><i>🔕</i>
+        <div class="vleds">${MD.leds.map((l) => `<span class="${LED[l][0]}" title="${esc(t(LED[l][2]))}"></span><i>${LED[l][1]}</i>`).join('')}
         </div>
         <div class="vscreen" id="vscreen"></div>
       </div>
@@ -108,14 +130,14 @@ export function mountVent(root, patientId) {
       <p class="vcoach" id="vcoach" aria-live="polite"></p>
       <p class="vhelp">${esc(t('vent.help.nav'))}</p>
       <div class="vkeys">
-        <div class="vcross">${KEYS.map((k) => `<button type="button" class="vkey k-${k.id}" data-key="${k.id}" aria-label="${esc(t('vent.key.' + k.id))}">${k.label}<small class="vhelp">${esc(t('vent.help.' + k.id))}</small></button>`).join('')}</div>
+        <div class="vcross">${KEYS.map((k) => `<button type="button" class="vkey k-${k.id}" data-key="${k.id}" aria-label="${esc(t('vent.key.' + k.id))}">${keyLabel(k)}<small class="vhelp">${esc(keyHelp(k.id))}</small></button>`).join('')}</div>
         <div class="vside">
           <button type="button" class="vkey wide start" data-key="start">Start/Stop<small class="vhelp">${esc(t('vent.help.start'))}</small></button>
           <button type="button" class="vkey wide" data-key="pause">🔕<small class="vhelp">${esc(t('vent.help.pause'))}</small></button>
           <button type="button" class="vkey info" data-key="info" aria-label="${esc(t('vent.key.info'))}">i</button>
         </div>
       </div>
-      <p class="vhelp vhelp-switch">${esc(t('vent.help.switch'))} ${esc(t('vent.help.unlock'))}</p>
+      <p class="vhelp vhelp-switch">${esc(t('vent.help.switch'))} ${esc(t(MD.arrows ? 'vent.help65.unlock' : 'vent.help.unlock'))}${MD.confirm ? ' ' + esc(t('vent.help65.next')) : ''}</p>
     </div>
     <div class="vpat" id="vpat"></div>
     <div class="btns vtools">
@@ -129,8 +151,13 @@ export function mountVent(root, patientId) {
 
   // ----- sections, pages, lines -----
   const pageItems = (pid) => {
-    if (pid === 'mode') return ['ventilation', 'breath', 'devmode', 'reset'];
-    if (pid.startsWith('setup')) return chunk(setupItems(device, dev.mode), PER, +pid.slice(5) - 1);
+    if (pid === 'mode') return MD.patientMode ? ['ventilation', 'breath', 'patientMode', 'devmode', 'reset'] : ['ventilation', 'breath', 'devmode', 'reset'];
+    if (pid.startsWith('setup')) {
+      const list = setupItems(device, dev.mode);
+      // Rows seen on the Vivo 65 Settings page that the simulator shows but does not run (PScalc, Target Volume…).
+      const extra = list.includes('pinsp') ? MD.extraSetup : [];
+      return chunk(list.concat(extra), PER, +pid.slice(5) - 1);
+    }
     if (pid.startsWith('alarm')) return chunk(alarmItems(device), PER, +pid.slice(5) - 1);
     if (pid === 'others') return ['circuit', 'pretest'];
     return [];
@@ -143,8 +170,8 @@ export function mountVent(root, patientId) {
   const fmtMon = (k, v) => {
     if (k === 'rise') { const r = dev.settings[dev.mode].rise; return r == null ? '—' : r; }
     if (v == null) return '—';
-    if (k === 'ie') return String(v).replace('.', ',');
-    if (k === 'mv' || k === 'ti') return v.toFixed(1).replace('.', ',');
+    if (k === 'ie') return String(v);
+    if (k === 'mv' || k === 'ti') return v.toFixed(1);
     return Math.round(v);
   };
   // Mode page: ventilation (Pressure/Volume/CPAP) + breath mode (Support/MPV/Assist/Control/SIMV) give the mode.
@@ -162,12 +189,22 @@ export function mountVent(root, patientId) {
   };
   const monPage = () => `<div class="vallvals">${MP.columns.map((col) => `<div>${col.map(monCell).join('')}</div>`).join('')}</div><p class="vhint">${esc(SC.curvesHint)}</p>`;
 
+  // The Vivo 50 puts the unit in the label; the Vivo 65 after the value, pressures with one decimal ("15.0 cmH2O").
+  const unitLabel = (label, unit) => (MD.decimals || !unit ? label : `${label} (${unit})`);
+  // The device is in English: decimal point, not comma.
+  function withUnit(def, v) {
+    if (typeof v === 'string') v = v.replace(',', '.');
+    if (!MD.decimals || typeof v !== 'number' && !/^[\d.]+$/.test(String(v))) return v;
+    const n = def.unit === 'cmH2O' ? Number(v).toFixed(MD.decimals) : String(v);
+    return def.unit ? `${n} ${def.unit}` : n;
+  }
   function line(id, i) {
     const pid = curPage().id, cls = dev.sel === i ? 'sel' : '';
     if (pid === 'mode' || id === 'circuit') {
       let label, body;
       if (id === 'ventilation') { label = SC.ventilationMode; body = chips(menu.ventilation, ventOf(dev.modeShown)); }
       if (id === 'breath') { const v = ventOf(dev.modeShown); label = SC.breathMode; body = chips(menu.breathModes, breathOf(dev.modeShown), (b) => !!(MO[v] || {})[b]); }
+      if (id === 'patientMode') { label = SC.patientMode; body = chips([{ id: 'adult', label: SC.adult }, { id: 'paed', label: SC.paediatric }], dev.patientMode); }
       if (id === 'devmode') { label = SC.deviceMode; body = chips([{ id: 'clinical', label: SC.clinical }, { id: 'home', label: SC.home }], dev.home ? 'home' : 'clinical'); }
       if (id === 'reset') return `<li class="vopt vbtn ${cls}"><span>${esc(SC.reset)}</span></li>`;
       if (id === 'circuit') { label = SC.circuit; body = chips(device.circuits, dev.circuit); }
@@ -175,14 +212,19 @@ export function mountVent(root, patientId) {
     }
     let label, value;
     if (id === 'pretest') { label = SC.pretest; value = ''; }
-    else if (pid.startsWith('setup')) {
+    else if (MD.extraSetup.includes(id)) {
+      const st = dev.settings[dev.mode], pv = (v) => withUnit({ unit: 'cmH2O' }, v);
+      label = SC[id];
+      value = id === 'pscalc' ? pv(st.pinsp - (st.peep === OFF ? 0 : st.peep)) : id === 'targetVolume' ? 'Off' : pv(st.pinsp);
+      label = unitLabel(label, null);
+    } else if (pid.startsWith('setup')) {
       const def = device.settings[id];
-      label = def.label + (def.unit ? ` (${def.unit})` : '');
-      value = format(def, dev.settings[dev.mode][id]);
+      label = unitLabel(def.label, def.unit);
+      value = withUnit(def, format(def, dev.settings[dev.mode][id]));
     } else {
       const def = device.alarms[id];
-      label = def.label + (def.unit ? ` (${def.unit})` : '');
-      value = format(def, def.onOff ? dev.limits[id] : (dev.limits[id] == null ? OFF : dev.limits[id]));
+      label = unitLabel(def.label, def.unit);
+      value = withUnit(def, format(def, def.onOff ? dev.limits[id] : (dev.limits[id] == null ? OFF : dev.limits[id])));
     }
     const lock = dev.home ? ' 🔒' : '';
     return `<li class="${cls}"><span>${esc(label)}</span><b>${esc(String(value))}${lock}</b></li>`;
@@ -192,10 +234,13 @@ export function mountVent(root, patientId) {
     const btns = root.querySelectorAll('.vnavkeys .vkey');
     const labels = dev.power !== 'on' ? ['', '', '', '', '']
       : dev.confirm ? [SC.yes, '', '', '', SC.no]
-        : SECS.map((x) => x.label);
+        : dev.pending ? ['', '', '', SC.cancel, SC.next]
+          : SECS.map((x) => x.label);
     btns.forEach((b, i) => { if (i < SECS.length) b.classList.toggle('on', !dev.confirm && dev.power === 'on' && i === dev.sec); });
     const nf = screen.querySelector('.vnavfield');
-    if (nf) nf.innerHTML = labels.map((l, i) => `<span class="${!dev.confirm && i === dev.sec ? 'on' : ''}">${esc(l)}</span>`).join('');
+    const plain = !dev.confirm && !dev.pending;
+    if (nf) nf.innerHTML = (dev.pending ? `<p class="vpress">${esc(SC.pressNext)}</p>` : '') + labels.map((l, i) => `<span class="${plain && i === dev.sec ? 'on' : ''}">${esc(l)}</span>`).join('');
+    nf && nf.classList.toggle('pending', !!dev.pending);
   }
 
   function renderScreen() {
@@ -220,7 +265,7 @@ export function mountVent(root, patientId) {
       </div>` : `<p class="vstandby">${esc(SC.standby)}</p>`;
     const alarmRow = `<div class="vmonhead"><div class="valarm" id="valarm"></div><span class="vicons" id="vicons"></span></div>`;
     const ctx = `<div class="vctx"><b>${esc(pg.title)}</b><span>${pages.length > 1 ? `${pages.indexOf(pg) + 1}(${pages.length})` : ''}</span><span id="vclock">${hhmm()}</span></div>`;
-    const left = `<div class="vleft"><div class="vtitle"><b>${esc(dev.mode)}</b>${dev.home ? '<span>🔒</span>' : ''}</div>${bars}
+    const left = `<div class="vleft"><div class="vtitle"><b>${esc(dev.mode + (MD.patientMode ? '-' + (dev.patientMode === 'paed' ? SC.paediatric : SC.adult) : ''))}</b>${dev.home ? '<span>🔒</span>' : ''}</div>${bars}
       ${full ? '' : `<div class="vmonbox"><p class="vpane-t">${esc(SC.monitoring)}</p>${alarmRow}<div class="vfield">${device.field.map(valCell).join('')}</div></div>`}</div>`;
     screen.innerHTML = full
       ? `<div class="vsc full">${left}<div class="vright">${ctx}${alarmRow}<div class="vbody">${body}</div></div></div><div class="vnavfield"></div><div class="vhold" id="vhold" hidden><i></i></div>`
@@ -311,7 +356,7 @@ export function mountVent(root, patientId) {
         <circle cx="196" cy="74" r="17" class="skin"/>
         ${isTrach
           ? `<rect x="168" y="80" width="12" height="9" rx="2" class="iface"/><g id="vp-secr"><circle cx="171" cy="78" r="2.4" class="secr"/><circle cx="176" cy="76" r="1.8" class="secr"/></g>`
-          : `<path d="M203 62 q14 4 10 22 q-10 4 -18 -6 z" class="iface" id="vp-mask"/><g id="vp-leak"><path d="M214 60 l8 -6 M216 66 l9 -2" class="leak"/></g>`}
+          : `<path d="M203 62 q14 4 10 22 q-10 4 -18 -6 z" class="iface" id="vp-mask"/><g id="vp-holes"><circle cx="208" cy="70" r="1.3" class="hole"/><circle cx="210" cy="74" r="1.3" class="hole"/><circle cx="211" cy="78" r="1.3" class="hole"/></g><g id="vp-leak"><path d="M214 60 l8 -6 M216 66 l9 -2" class="leak"/></g>`}
       </g>
       <path id="vp-tube" class="tube" d=""/>
     </svg>`;
@@ -325,6 +370,8 @@ export function mountVent(root, patientId) {
         <span class="vo2">O2 <button type="button" class="btn" data-pat="o2-" aria-label="${esc(t('vent.o2less'))}">−</button><b id="vp-o2"></b><button type="button" class="btn" data-pat="o2+" aria-label="${esc(t('vent.o2more'))}">+</button></span>
         ${isTrach ? `<button type="button" class="btn" data-pat="suction">${esc(t('vent.suction'))}</button>`
           : `<button type="button" class="btn" data-pat="mask">${esc(t('vent.reposition'))}</button>`}
+        <button type="button" class="btn" data-pat="mounted" id="vp-mounted"></button>
+        ${isTrach ? '' : `<button type="button" class="btn" data-pat="maskType" id="vp-masktype"></button>`}
         <button type="button" class="btn" data-pat="sit" id="vp-sit"></button>
         <button type="button" class="btn" data-pat="disc" id="vp-disc"></button>
       </div>
@@ -349,6 +396,9 @@ export function mountVent(root, patientId) {
     $('vp-o2').textContent = P.o2Lmin + ' L/min';
     $('vp-disc').textContent = t(P.disconnected ? 'vent.reconnect' : 'vent.disconnect');
     $('vp-sit').textContent = t(P.sitUp ? 'vent.lieDown' : 'vent.sitUp');
+    $('vp-mounted').textContent = t('vent.mounted.' + P.mounted);
+    const mt = root.querySelector('#vp-masktype'); if (mt) mt.textContent = t(P.maskVented ? 'vent.mask.on' : 'vent.mask.off');
+    const holes = root.querySelector('#vp-holes'); if (holes) holes.style.display = P.maskVented ? '' : 'none';
     const secr = root.querySelector('#vp-secr'); if (secr) secr.style.display = (P.secretions || 0) > 0.2 || (P.tubeBlock || 0) > 0.2 ? '' : 'none';
     const leak = root.querySelector('#vp-leak'); if (leak) leak.style.display = (P.maskLeakK || 0) > 1 ? '' : 'none';
     const say = $('vp-say'); if (patSay && patSay.until < now()) patSay = null; say.textContent = patSay ? patSay.text : '';
@@ -402,6 +452,9 @@ export function mountVent(root, patientId) {
   function changeValue(dir) {
     const pid = curPage().id, id = items()[dev.sel];
     if (id == null) return;
+    if (MD.extraSetup.includes(id)) return say('vent.rowNotSimulated');
+    const editable = !dev.home && (pid.startsWith('setup') || pid.startsWith('alarm') || (pid === 'mode' && ['ventilation', 'breath', 'patientMode'].includes(id)) || (pid === 'others' && id === 'circuit' && !dev.running));
+    if (MD.confirm && editable && !dev.pending) dev.pending = JSON.stringify({ mode: dev.mode, modeShown: dev.modeShown, patientMode: dev.patientMode, circuit: dev.circuit, settings: dev.settings, limits: dev.limits });
     if (pid === 'mode') {
       if (dev.home && id !== 'devmode') return say('vent.locked');
       if (id === 'ventilation') {
@@ -415,6 +468,9 @@ export function mountVent(root, patientId) {
         if (!avail.length) return;
         const j = avail.indexOf(breathOf(dev.modeShown));
         setMode(map[avail[Math.min(avail.length - 1, Math.max(0, j + dir))]]);
+      } else if (id === 'patientMode') {
+        dev.patientMode = dir > 0 ? 'paed' : 'adult';
+        if (dev.patientMode === 'paed') coach(t('vent.paedNote'), 5000);
       } else if (id === 'devmode') {
         if (dev.home) return say('vent.unlockHow');
         if (dir > 0) dev.confirm = { text: t('vent.confirmHome'), yes: () => { dev.home = true; say('vent.homeOn'); } };
@@ -422,7 +478,12 @@ export function mountVent(root, patientId) {
         dev.confirm = { text: t('vent.confirmReset', { mode: dev.mode }), yes: () => { dev.settings[dev.mode] = defaultsFor(device, dev.mode); say('vent.resetDone'); } };
       }
     } else if (pid === 'others') {
-      if (id === 'pretest') return say('vent.pretestNotSimulated');
+      if (id === 'pretest') {
+        // The pre-use test (simplified): in standby, it reports the circuit it finds and whether it matches the setting.
+        if (dev.running) return say('vent.pretest.standby');
+        const m = dev.patient.mounted;
+        return say(m === 'simple' ? 'vent.pretest.simple' : m === dev.circuit ? 'vent.pretest.ok.' + m : 'vent.pretest.mismatch.' + m, 7000);
+      }
       if (id !== 'circuit') return;
       if (dev.home) return say('vent.locked');
       if (dev.running) return say('vent.circuitStandby');
@@ -439,11 +500,17 @@ export function mountVent(root, patientId) {
         else { const nv = stepValue(def, dev.limits[id] == null ? OFF : dev.limits[id], dir, {}); dev.limits[id] = nv === OFF ? null : nv; }
       }
     }
-    params = resolve(device, dev);
+    if (!dev.pending) params = resolve(device, dev);
     renderScreen();
   }
 
   function nav(i) {
+    if (dev.pending) {
+      if (i === SECS.length - 1) { dev.pending = null; params = resolve(device, dev); say('vent.applied'); }
+      else if (i === SECS.length - 2) { Object.assign(dev, JSON.parse(dev.pending)); dev.pending = null; say('vent.cancelled'); }
+      else say('vent.nextOrCancel');
+      renderScreen(); return;
+    }
     if (dev.confirm) {
       if (i === 0) { const y = dev.confirm.yes; dev.confirm = null; y(); }
       else if (i === SECS.length - 1) dev.confirm = null;
@@ -460,7 +527,7 @@ export function mountVent(root, patientId) {
     if (key === 'switch') {
       if (dev.power === 'off') { dev.power = 'boot'; renderScreen(); setTimeout(() => { if (dev.power === 'boot') { dev.power = 'on'; dev.sec = 0; dev.page = 0; dev.sel = 0; dev.msg = null; coach(''); renderScreen(); } }, 1200); return; }
       if (dev.power !== 'on') return;
-      if (!dev.running) { dev.power = 'off'; dev.confirm = null; renderScreen(); return; }
+      if (!dev.running) { dev.power = 'off'; dev.confirm = null; dev.pending = null; renderScreen(); return; }
       if (now() < dev.stopConfirmUntil) { dev.running = false; dev.stopConfirmUntil = -1; params = resolve(device, dev); say('vent.stopped'); renderScreen(); return; }
       return say('vent.stopFirst');
     }
@@ -492,6 +559,8 @@ export function mountVent(root, patientId) {
     if (b.dataset.key === 'plus' || b.dataset.key === 'minus') cancelHold('unlock');
   };
   const onClick = (ev) => {
+    const mb = ev.target.closest('[data-model]');
+    if (mb) { setModel(mb.dataset.model); window.dispatchEvent(new HashChangeEvent('hashchange')); return; }
     const tool = ev.target.closest('[data-tool]');
     if (tool) {
       if (tool.dataset.tool === 'help') { dev.help = !dev.help; vdev.classList.toggle('show-help', dev.help); tool.setAttribute('aria-pressed', String(dev.help)); }
@@ -505,6 +574,12 @@ export function mountVent(root, patientId) {
     if (a === 'disc') dev.patient.disconnected = !dev.patient.disconnected;
     if (a === 'sit') dev.patient.sitUp = !dev.patient.sitUp;
     // Problems the learner causes on purpose, to see the alarms and practise the fix (reposition, suction).
+    if (a === 'maskType') { dev.patient.maskVented = !dev.patient.maskVented; patMsg(dev.patient.maskVented ? 'vent.mask.onMsg' : 'vent.mask.offMsg'); }
+    if (a === 'mounted') {
+      const order = ['leak', 'valve', 'simple'];
+      dev.patient.mounted = order[(order.indexOf(dev.patient.mounted) + 1) % order.length];
+      patMsg('vent.mounted.msg.' + dev.patient.mounted);
+    }
     if (a === 'p-leak') { dev.patient.maskLeakK = M.problemLeakK; patMsg('vent.provoked.leak'); }
     if (a === 'p-secr') { dev.patient.secretions = M.problemSecretions; patMsg('vent.provoked.secretions'); }
     if (a === 'p-block') { dev.patient.tubeBlock = M.problemBlock; patMsg('vent.provoked.block'); }

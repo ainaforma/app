@@ -92,3 +92,24 @@ test('Secretions lower the Vt in PCV and suction brings it back; sitting up rais
   assert.ok(blocked < clear * 0.3, `blocked tube: ${blocked.toFixed(0)} ml`);
   assert.ok(up > clear * 1.05, `sitting up: ${up.toFixed(0)} vs ${clear.toFixed(0)} ml`);
 });
+
+test('Simple circuit (no valve) with a non-vented mask: CO2 rises and Rebreathing sounds; a vented mask prevents both', () => {
+  const pts = JSON.parse(readFileSync(new URL('../../content/core/ventilateur/patients.json', import.meta.url), 'utf8')).patients;
+  const pt = pts.find((x) => x.id === 'normal');
+  const p = { ...base, mode: 'PCV(A)', circuit: 'leak', pinsp: 14, peep: 5, rate: 14, trigLmin: 3 };
+  const go = (maskVented) => {
+    const s = createSim(pt, M), a = createAlarms(); started(a, 0);
+    const q = { ...p, mounted: 'simple', maskVented };
+    run(s, q, pt, 240, () => { if (Math.round(s.t / DT) % 10 === 0) evaluate(a, device.alarms, limits, s, q, monitor(s, pt, M)); });
+    return { paco2: s.paco2, alarm: !!a.active.rebreathing };
+  };
+  const vented = go(true), blocked = go(false);
+  // HVMM's own set-up: leakage valve circuit with a non-vented mask, no alarm.
+  const s = createSim(pt, M), a = createAlarms(); started(a, 0);
+  const ok = { ...p, mounted: 'leak', maskVented: false };
+  run(s, ok, pt, 120, () => { if (Math.round(s.t / DT) % 10 === 0) evaluate(a, device.alarms, limits, s, ok, monitor(s, pt, M)); });
+  assert.ok(!a.active.rebreathing, 'no Rebreathing with the leakage valve circuit and a non-vented mask');
+  assert.ok(!vented.alarm, 'no Rebreathing alarm with a vented mask');
+  assert.ok(blocked.alarm, 'Rebreathing alarm with no exhalation port');
+  assert.ok(blocked.paco2 > vented.paco2 + 10, `PaCO2 ${blocked.paco2.toFixed(0)} vs ${vented.paco2.toFixed(0)} mmHg`);
+});
