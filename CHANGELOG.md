@@ -8,7 +8,7 @@ Add a new entry at the top for every release. "Notes" is for us only.
 - Apprendre : quatre nouvelles fiches tirées des formations de l'hôpital. Urgences et gestion des voies aériennes (avril 2024), Inotropes et vasopresseurs (HDU), Salle de réveil (douleur, nausées, température), Liquides, rein et potassium (HDU).
 - Quiz de révision « Urgences des voies aériennes » : vrai ou faux, et réponses à montrer.
 ### Notes
-- From the HVMM slide decks; English slides (PAACS II) translated with the original kept. REVIEW.md: slide typos to confirm (diurèse "mg/kg/hr", "Calcium glucose"), HDU emergency-bolus slide: ephedrine "1mg dans 10ml" corrected to 30 mg in 10 ml, as confirmed.
+- From the HVMM slide decks; English slides (PAACS II) translated with the original kept. Corrected as confirmed: ephedrine bolus "1mg dans 10ml" → 30 mg in 10 ml; urine output "mg/kg/hr" → ml/kg/h; "Calcium glucose" → calcium gluconate.
 
 ## 0.13.0 – 2026-12-15
 ### Quoi de neuf
