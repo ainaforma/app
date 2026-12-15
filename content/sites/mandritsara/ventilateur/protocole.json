@@ -198,10 +198,9 @@
       ]
     }
   ],
-  "inconsistencies": [
-    "Interrupteur ON/OFF : « côté droit » (p.4) mais « panneau latéral gauche » (p.16) : à vérifier sur l'appareil."
-  ],
+  "inconsistencies": [],
   "notes": [
+    "Interrupteur ON/OFF : sur le côté droit de l'appareil (p.4). Le guide rapide (p.16) dit « panneau latéral gauche » : d'après l'équipe, c'est bien le côté droit (à confirmer sur l'appareil).",
     "VNI : l'appareil accepte les deux circuits (p.15) ; le guide rapide de l'hôpital demande le circuit à valve expiratoire pour la VNI (p.16). La CPAP se fait toujours avec le circuit à fuite."
   ]
 }
