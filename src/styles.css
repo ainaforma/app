@@ -247,7 +247,7 @@ h1.page{font:700 26px/1.1 var(--cond);text-transform:uppercase;letter-spacing:.0
 .vbrand{flex:1;color:#8b959d;font:700 12px var(--cond);letter-spacing:.2em}
 .vswitch{min-width:56px;min-height:40px;border-radius:8px;border:2px solid #111;background:#1b1f23;color:#cfd6dc;font:700 15px var(--cond);cursor:pointer}
 .vswitch.down,.vkey.down{transform:translateY(1px);filter:brightness(1.3)}
-.vscreen{position:relative;background:#05080a;color:#e8eef2;border-radius:6px;border:3px solid #111;min-height:300px;font:13px/1.3 var(--text);overflow:hidden}
+.vscreen{position:relative;background:#05080a;color:#e8eef2;border-radius:6px;border:3px solid #111;min-height:240px;display:flex;flex-direction:column;font:13px/1.3 var(--text);overflow:hidden}
 .vscreen.off{background:#0b0d0e;display:flex;align-items:center;justify-content:center}
 .vmsg-off,.vboot{margin:0;padding:24px;text-align:center;color:#7d8891;font-size:15px}
 .vboot{color:#39ff7a;align-self:center;width:100%}
@@ -313,7 +313,7 @@ h1.page{font:700 26px/1.1 var(--cond);text-transform:uppercase;letter-spacing:.0
 .vctx{display:flex;gap:10px;align-items:baseline;padding:3px 8px;border-top:1px solid #20282e;border-bottom:1px solid #20282e}
 .vctx b{flex:1;font:700 14px var(--cond);text-transform:uppercase;letter-spacing:.04em}
 .vctx span{color:#9aa5ad;font:600 12px var(--cond)}
-.vbody{min-height:190px}
+.vbody{min-height:150px}
 .vallvals{display:grid;grid-template-columns:repeat(4,1fr);gap:0 4px;padding:0 4px}
 .vallvals b{font-size:19px;min-height:21px}
 .vempty{padding:20px 10px;color:#ffb36b;text-align:center}
@@ -354,3 +354,38 @@ h1.page{font:700 26px/1.1 var(--cond);text-transform:uppercase;letter-spacing:.0
 .fiche-bad li{color:var(--bad)}
 .vpat-prob{margin-top:8px;padding-top:8px;border-top:1px dashed var(--muted)}
 .vpat-prob .k{flex-basis:100%;font:700 11px var(--cond);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+/* Screen laid out as on HVMM's Vivo 50 (photo): LEDs on the left; left half = mode, bars, Monitoring; right half = page */
+.vface{display:grid;grid-template-columns:26px 1fr;gap:6px}
+.vleds{display:grid;grid-template-columns:10px 12px;gap:10px 4px;align-content:center;justify-items:center}
+.vleds i{font:600 10px var(--cond);color:#9aa5ad;font-style:normal}
+.vleds .led{width:8px;height:8px}
+.led.ti.on,.led.mains.on{background:#39ff7a;box-shadow:0 0 6px #39ff7a}
+.led.alarm.on{background:#ffcc00;box-shadow:0 0 8px #ffcc00}
+.led.alarm.on.red{background:#ff3b30;box-shadow:0 0 8px #ff3b30}
+.vsc{display:grid;grid-template-columns:1fr;gap:0}
+@media (min-width:600px){.vsc:not(.full){grid-template-columns:1fr 1fr}.vsc:not(.full) .vright{border-left:1px solid #20282e}}
+.vleft,.vright{min-width:0}
+.vpane-t{margin:0;padding:2px 8px;font:600 11px var(--cond);color:#9aa5ad;border-top:1px solid #20282e}
+.vmonhead{display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:24px;padding:0 8px 0 0;background:#10171c}
+.vmonhead .valarm{flex:1}
+.vstandby{margin:0;padding:26px 8px;text-align:center;font:700 16px var(--cond);letter-spacing:.06em;background:#05080a}
+.vfield{grid-template-columns:repeat(2,1fr)}
+.vchips{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.vchips span{padding:3px 7px;border:1px solid transparent;font:600 13px var(--cond);color:#cfd6dc}
+.vchips span.on{border-color:#a8e05f;color:#a8e05f}
+.vchips span.na{color:#4a545b}
+.vlist li.vopt{display:block}
+.vlist li.vopt>span{font-size:12px;color:#9aa5ad}
+.vlist li.vopt.sel>span{color:#05080a}
+.vlist li.vopt.sel .vchips span{color:#05080a}
+.vlist li.vopt.sel .vchips span.on{border-color:#05080a;background:#fff8}
+.vlist li.vbtn span{font-size:14px;color:#fff}
+.vcoach{min-height:20px;margin:6px 2px 0;font-size:14px;color:#e8d9a8}
+.vnavkeys{margin-left:32px;align-items:center;margin-bottom:6px}
+.vkey.nav{min-height:34px;border-radius:50%;width:34px;height:34px;justify-self:center;padding:0}
+.vkey.nav .vhelp{position:absolute;top:36px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:10px}
+.vkey.info{min-height:34px;width:34px;border-radius:50%;align-self:flex-end;font:700 15px serif;padding:0}
+.vsc{flex:1}
+.vscreen .vnavfield{margin-top:auto}
+.fiche-screen{padding:6px 10px;background:#10171c;color:#e8eef2;border-radius:4px}
+.fiche-screen b{color:#a8e05f}

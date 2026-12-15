@@ -3,6 +3,12 @@
 The newest entry appears in the app: version, date, and the "Quoi de neuf" bullets (in French, for the nurses).
 Add a new entry at the top for every release. "Notes" is for us only.
 
+## 0.6.0 – 2026-12-15
+### Quoi de neuf
+- Ventilateur : l'écran ressemble maintenant à celui des Vivo 50 de l'hôpital, en anglais comme sur l'appareil (Mode, Setup, Alarm, Monitor, Others). Les conseils restent en français sous l'écran, et chaque fiche indique les mots anglais à chercher.
+### Notes
+- From Joel's photos of HVMM's units: two-half screen, Mode page as rows of choices (Pressure/Volume/CPAP × Support/MPV/Assist/Control/SIMV), 4-value Monitoring box, Ti/mains/alarm/audio-pause LEDs, round section buttons. English words in device.json ("label", "screen"; French kept as "fr"); REVIEW.md lists them.
+
 ## 0.5.0 – 2026-12-15
 ### Quoi de neuf
 - Ventilateur : 27 fiches courtes, une par réglage, par alarme et par geste, pour apprendre à se servir de l'appareil.
