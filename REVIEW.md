@@ -635,3 +635,77 @@ Check against the operating manual (doc. 004970/005003) or a real device. Ranges
 - [ ] **Apnée** (alarme): Aucun cycle déclenché par le patient pendant le délai réglé. Étapes : Regarder d'abord le patient : conscience, couleur, mouvements du thorax, SpO2 sur le moniteur patient. / Le patient est-il réveillable ? Respire-t-il ? / Trigger trop peu sensible. / Si vous ne trouvez pas la cause ou si le patient va mal : ventiler au ballon avec de l'oxygène et appeler le médecin responsable du patient.
 - [ ] **Fuite importante** (alarme): La fuite non intentionnelle est au-dessus de la limite. Étapes : Regarder d'abord le patient : conscience, couleur, mouvements du thorax, SpO2 sur le moniteur patient. / Masque mal posé ou mal serré : repositionner. / Bouche ouverte sous masque nasal. / Circuit percé ou mal branché. / Si vous ne trouvez pas la cause ou si le patient va mal : ventiler au ballon avec de l'oxygène et appeler le médecin responsable du patient. Erreurs : Serrer très fort le masque : blessure du nez, inconfort.
 - [ ] **Réinhalation** (alarme): Le circuit est réglé sur « Leakage » mais l'appareil ne mesure presque pas de fuite : l'air expiré ne sort peut-être pas, et le patient réinhale son CO2. Étapes : Regarder le patient d'abord : conscience, respiration, SpO2. / Chercher la sortie de l'air expiré : la valve de fuite du circuit est-elle là et libre ? Si le circuit n'a pas de valve, le masque est-il ventilé ? / Vérifier le réglage « Patient Circuit » : il doit être celui du circuit monté (faire le test avant utilisation en veille). / Si le patient est somnolent, épuisé ou désature : appeler le médecin responsable du patient. Erreurs : Couper le son et repartir sans chercher la cause. / Boucher la valve de fuite ou les orifices du masque pour « réduire la fuite ».
+
+### Calculs – médicaments (B1): HVMM sheets transcribed (`content/sites/mandritsara/medicaments/`)
+
+- [ ] **What the app adds (arithmetic only):** for a weight that is not a column of a dilution table (30–100 kg), the rate is calculated with the sheet's own formula (dose × kg × 60 ÷ mcg/ml), which gives every printed cell exactly, shown with the sheet's decimals; outside 30–100 kg nothing is calculated. Perfuser tables also show the volume per 24 h (ml/h × 24). Protocol doses are multiplied by the weight and turned into ml with the concentration the sheet gives. The weight is not saved.
+- [ ] **Dilution tables** (`content/sites/mandritsara/medicaments/perfusions.json`): NORADRÉNALINE / ADRÉNALINE: 4mg Noradrénaline / Adrénaline dans 50ml Glucose 5% / Salé; 8mg Noradrénaline / Adrénaline dans 50ml Glucose 5% / Salé; 4mg Noradrénaline / Adrénaline dans 500ml Glucose 5% / Salé; 8mg Noradrénaline / Adrénaline dans 500ml Glucose 5% / Salé · DOPAMINE: 200mg Dopamine dans 50ml Glucose 5% / Salé; 400mg Dopamine dans 50ml Glucose 5% / Salé; 600mg Dopamine dans 50ml Glucose 5% / Salé; 200mg Dopamine dans 500ml Glucose 5% / Salé; 400mg Dopamine dans 500ml Glucose 5% / Salé; 600mg Dopamine dans 500ml Glucose 5% / Salé. Every cell checked against the formula by `npm run check`.
+- [ ] **Transcription fixes:** « ½ ampoule » : le ½ est une équation dans le fichier Word, recopiée en texte. / « (1 ampoule Noradrénaline / 8 ampoules Adrénaline) » : le 1 est une équation vide dans le fichier, ajouté. / Couleurs des tableaux « serum » : les gris (AEAAAA, A5A5A5) sont lus comme le gris de la légende « >3 litres / 24 heures ».
+- [ ] **Perfuser colours that don't match the 24-hour volume (19; the app shows the sheet's colours in "Le tableau complet" and the calculated volume in the main table):**
+  - 4mg Noradrénaline / Adrénaline dans 500ml Glucose 5% / Salé, 0.15 mcg/kg/min at 60 kg: 68 ml/h = 1.63 L/24 h, coloured "2-3 litres / 24 heures"
+  - 4mg Noradrénaline / Adrénaline dans 500ml Glucose 5% / Salé, 0.15 mcg/kg/min at 70 kg: 79 ml/h = 1.90 L/24 h, coloured "2-3 litres / 24 heures"
+  - 4mg Noradrénaline / Adrénaline dans 500ml Glucose 5% / Salé, 0.2 mcg/kg/min at 90 kg: 135 ml/h = 3.24 L/24 h, coloured "2-3 litres / 24 heures"
+  - 4mg Noradrénaline / Adrénaline dans 500ml Glucose 5% / Salé, 0.2 mcg/kg/min at 100 kg: 150 ml/h = 3.60 L/24 h, coloured "2-3 litres / 24 heures"
+  - 8mg Noradrénaline / Adrénaline dans 500ml Glucose 5% / Salé, 0.2 mcg/kg/min at 100 kg: 75 ml/h = 1.80 L/24 h, coloured "2-3 litres / 24 heures"
+  - 8mg Noradrénaline / Adrénaline dans 500ml Glucose 5% / Salé, 0.25 mcg/kg/min at 80 kg: 75 ml/h = 1.80 L/24 h, coloured "2-3 litres / 24 heures"
+  - 8mg Noradrénaline / Adrénaline dans 500ml Glucose 5% / Salé, 0.35 mcg/kg/min at 60 kg: 79 ml/h = 1.90 L/24 h, coloured "2-3 litres / 24 heures"
+  - 200mg Dopamine dans 500ml Glucose 5% / Salé, 20 mcg/kg/min at 30 kg: 90 ml/h = 2.16 L/24 h, coloured ">3 litres / 24 heures"
+  - 200mg Dopamine dans 500ml Glucose 5% / Salé, 20 mcg/kg/min at 40 kg: 120 ml/h = 2.88 L/24 h, coloured ">3 litres / 24 heures"
+  - 400mg Dopamine dans 500ml Glucose 5% / Salé, 15 mcg/kg/min at 30 kg: 34 ml/h = 0.82 L/24 h, coloured "<1-2 litres / 24 heures"
+  - 600mg Dopamine dans 500ml Glucose 5% / Salé, 15 mcg/kg/min at 30 kg: 23 ml/h = 0.55 L/24 h, coloured "<1-2 litres / 24 heures"
+  - 600mg Dopamine dans 500ml Glucose 5% / Salé, 15 mcg/kg/min at 40 kg: 30 ml/h = 0.72 L/24 h, coloured "<1-2 litres / 24 heures"
+  - 600mg Dopamine dans 500ml Glucose 5% / Salé, 15 mcg/kg/min at 50 kg: 38 ml/h = 0.91 L/24 h, coloured "<1-2 litres / 24 heures"
+  - 600mg Dopamine dans 500ml Glucose 5% / Salé, 15 mcg/kg/min at 90 kg: 68 ml/h = 1.63 L/24 h, coloured "2-3 litres / 24 heures"
+  - 600mg Dopamine dans 500ml Glucose 5% / Salé, 15 mcg/kg/min at 100 kg: 75 ml/h = 1.80 L/24 h, coloured "2-3 litres / 24 heures"
+  - 600mg Dopamine dans 500ml Glucose 5% / Salé, 20 mcg/kg/min at 30 kg: 30 ml/h = 0.72 L/24 h, coloured "<1-2 litres / 24 heures"
+  - 600mg Dopamine dans 500ml Glucose 5% / Salé, 20 mcg/kg/min at 40 kg: 40 ml/h = 0.96 L/24 h, coloured "<1-2 litres / 24 heures"
+  - 600mg Dopamine dans 500ml Glucose 5% / Salé, 20 mcg/kg/min at 70 kg: 70 ml/h = 1.68 L/24 h, coloured "2-3 litres / 24 heures"
+  - 600mg Dopamine dans 500ml Glucose 5% / Salé, 20 mcg/kg/min at 80 kg: 80 ml/h = 1.92 L/24 h, coloured "2-3 litres / 24 heures"
+- [ ] **"veinotoxique" (black) cells:** only in the noradrenaline/adrenaline perfuser tables, at the highest rates. Kept as on the sheet.
+
+#### Réanimation : intubation et sédation (`content/sites/mandritsara/medicaments/reanimation.json`): original transcribed, French translation by Claude
+
+- [ ] **Médicaments de l'intubation** (p.3, Intubation):
+  - Drugs (if patient is unconscious or in cardiac arrest, drugs may not be required):
+    → Médicaments (si le patient est inconscient ou en arrêt cardiaque, ils peuvent ne pas être nécessaires) :
+  - 1) Ketamine 100mg (2cc) and wait one minute
+    → 1) Kétamine 100 mg (2 ml), puis attendre une minute
+  - 2) Pancuronium 4mg (2cc) and wait 90 seconds before intubation
+    → 2) Pancuronium 4 mg (2 ml), puis attendre 90 secondes avant d'intuber
+  - 3) Have ephedrine (30mg in 10cc) or adrenaline (1mg in 10cc) ready. Give 3cc(9mg) boluses of diluted ephedrine or 1cc(100mcg) of diluted adrenaline if blood pressure drops significantly.
+    → 3) Avoir prêts de l'éphédrine (30 mg dans 10 ml) ou de l'adrénaline (1 mg dans 10 ml). Donner des bolus de 3 ml (9 mg) d'éphédrine diluée ou de 1 ml (100 mcg) d'adrénaline diluée si la tension artérielle baisse nettement.
+- [ ] **Sédation pour la ventilation : objectifs** (p.11, Goals of sedation for ventilation):
+  - 1. Pain control
+    → 1. Contrôler la douleur
+  - 2. Tube tolerance
+    → 2. Faire tolérer la sonde
+  - 3. In the case of neurological indications for intubation, to optimise cerebral blood flow and pressure dynamics.
+    → 3. Si l'intubation est pour une raison neurologique : optimiser le débit sanguin et les pressions cérébrales.
+  - 4. In the case of respiratory failure, to minimise work of breathing and respiratory drive
+    → 4. En insuffisance respiratoire : réduire le travail respiratoire et la commande ventilatoire
+  - 5. Synchrony with mechanical ventilation
+    → 5. Synchronie avec le ventilateur
+  - The least amount of sedation is used to achieved the safest conditions for tolerance of mechanical ventilation and patient comfort. If this is not possible, sedation needs to be increased or additional agents added, and as a last resort, pancuronium needs to be administered to achieve adequate mechanical ventilation.
+    → On utilise la sédation la plus légère qui donne les conditions les plus sûres de tolérance de la ventilation et le confort du patient. Si ce n'est pas possible, il faut augmenter la sédation ou ajouter d'autres produits et, en dernier recours, donner du pancuronium pour obtenir une ventilation correcte.
+  - An important principle of sedation given by infusion: It takes 4.5 half-lives to get up to a steady drug level (when no bolus is given) and 4.5 half-lives to fully wash sedation out of the system on weaning.
+    → Principe important de la sédation en perfusion : il faut 4,5 demi-vies pour atteindre un taux stable (sans bolus) et 4,5 demi-vies pour éliminer complètement la sédation au sevrage.
+- [ ] **Sédation : les options à l'HVMM** (p.11, Sedation options at HVMM):
+  - Intermittent intravenous Diazepam: Intermittent dosing with Diazepam may be all that is needed. A dose of 0.5-5mg of Diazepam IV every 6-8 hours or on a PRN basis.
+    → Diazépam IV intermittent : des doses intermittentes de diazépam peuvent suffire. 0,5 à 5 mg de diazépam IV toutes les 6 à 8 heures ou à la demande.
+  - Morphine infusion: Will treat pain and may improve tube tolerance. Can be used in addition to intermittent diazepam or ketamine/midazolam infusions. 50mg in 50ml 0.9% saline/5% dextrose (1mg/ml). Infusion 1-10mg/hour
+    → Morphine en perfusion : traite la douleur et peut améliorer la tolérance de la sonde. Peut s'ajouter au diazépam intermittent ou aux perfusions de kétamine/midazolam. 50 mg dans 50 ml de sérum salé 0,9 % / glucosé 5 % (1 mg/ml). Perfusion 1 à 10 mg/heure
+  - Ketamine infusion: 2500mg in 50ml (50mg/ml). 0.5-3mg/kg/hr
+    → Kétamine en perfusion : 2500 mg dans 50 ml (50 mg/ml). 0,5 à 3 mg/kg/heure
+  - Morphine and Ketamine infusion (in a single syringe): 50mg of morphine and 100mg of ketamine in 50ml 0.9% saline/5% dextrose (1mg/ml of morphine and 2mg/ml of ketamine). 1-10ml/hr. Avoid in alcoholics
+    → Morphine et kétamine en perfusion (dans une seule seringue) : 50 mg de morphine et 100 mg de kétamine dans 50 ml de sérum salé 0,9 % / glucosé 5 % (1 mg/ml de morphine et 2 mg/ml de kétamine). 1 à 10 ml/heure. À éviter chez les patients alcooliques
+  - Midazolam: 1-5mg/hr
+    → Midazolam : 1 à 5 mg/heure
+  - Fentanyl: 50-200mcg/hr
+    → Fentanyl : 50 à 200 mcg/heure
+- [ ] **Doses the app calculates from this sheet:** Diazépam IV intermittent 0.5–5 mg; Morphine (50 mg dans 50 ml) 1–10 mg/h (morphine 1 mg/ml); Kétamine (2500 mg dans 50 ml) 0.5–3 mg/kg/h (kétamine 50 mg/ml); Morphine + kétamine (une seringue de 50 ml) 1–10 ml/h (morphine 1 mg/ml + kétamine 2 mg/ml); Midazolam 1–5 mg/h; Fentanyl 50–200 mcg/h; Kétamine (intubation) 100 mg = 2 ml; Pancuronium (intubation) 4 mg = 2 ml; Éphédrine diluée (30 mg dans 10 ml) 9 mg = 3 ml; Adrénaline diluée (1 mg dans 10 ml) 100 mcg = 1 ml
+
+#### Fentanyl au bloc (adultes) (`content/sites/mandritsara/medicaments/fentanyl.json`): the sheet's own English and French, transcribed
+
+- [ ] **Transcription fixes:** Les titres « Induction » / « induction de l'anesthésie » et « Maintenance » / « L’entretien » sont placés en tête de leur paragraphe.
+- [ ] **Doses the app calculates from this sheet:** Induction 2 mcg/kg (fentanyl 50 mcg/ml); Entretien (si mouvements ou réponse sympathique) 1 mcg/kg (fentanyl 50 mcg/ml); Limite indicative (total par heure, jamais en perfusion) 2 mcg/kg/h
+- [ ] **Is the fentanyl protocol still in force as written?** It was a 2-month trial from December 2023 (adults, GA with intubation only, not < 16 years, not spinal). The ICU protocol also lists a fentanyl infusion 50–200 mcg/h for ventilated patients (outside theatre).

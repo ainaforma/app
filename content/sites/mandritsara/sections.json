@@ -5,7 +5,7 @@
     {"id": "ventilateur", "visible": true},
     {"id": "reveil", "visible": false},
     {"id": "materiel", "visible": false},
-    {"id": "calculs", "visible": false},
+    {"id": "calculs", "visible": true},
     {"id": "apprendre", "visible": false},
     {"id": "quiz", "visible": false},
     {"id": "protocoles", "visible": false}

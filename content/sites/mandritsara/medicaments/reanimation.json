@@ -1,0 +1,83 @@
+{
+  "title": "Réanimation : intubation et sédation",
+  "source": "Protocol for Invasive and Non-invasive Ventilation in ITU at HVMM, mis à jour le 5/12/23",
+  "translated": true,
+  "sections": [
+    {
+      "id": "intubation",
+      "page": 3,
+      "title": "Médicaments de l'intubation",
+      "en_title": "Intubation",
+      "en": [
+        "Drugs (if patient is unconscious or in cardiac arrest, drugs may not be required):",
+        "1) Ketamine 100mg (2cc) and wait one minute",
+        "2) Pancuronium 4mg (2cc) and wait 90 seconds before intubation",
+        "3) Have ephedrine (30mg in 10cc) or adrenaline (1mg in 10cc) ready. Give 3cc(9mg) boluses of diluted ephedrine or 1cc(100mcg) of diluted adrenaline if blood pressure drops significantly."
+      ],
+      "fr": [
+        "Médicaments (si le patient est inconscient ou en arrêt cardiaque, ils peuvent ne pas être nécessaires) :",
+        "1) Kétamine 100 mg (2 ml), puis attendre une minute",
+        "2) Pancuronium 4 mg (2 ml), puis attendre 90 secondes avant d'intuber",
+        "3) Avoir prêts de l'éphédrine (30 mg dans 10 ml) ou de l'adrénaline (1 mg dans 10 ml). Donner des bolus de 3 ml (9 mg) d'éphédrine diluée ou de 1 ml (100 mcg) d'adrénaline diluée si la tension artérielle baisse nettement."
+      ]
+    },
+    {
+      "id": "objectifs",
+      "page": 11,
+      "title": "Sédation pour la ventilation : objectifs",
+      "en_title": "Goals of sedation for ventilation",
+      "en": [
+        "1. Pain control",
+        "2. Tube tolerance",
+        "3. In the case of neurological indications for intubation, to optimise cerebral blood flow and pressure dynamics.",
+        "4. In the case of respiratory failure, to minimise work of breathing and respiratory drive",
+        "5. Synchrony with mechanical ventilation",
+        "The least amount of sedation is used to achieved the safest conditions for tolerance of mechanical ventilation and patient comfort. If this is not possible, sedation needs to be increased or additional agents added, and as a last resort, pancuronium needs to be administered to achieve adequate mechanical ventilation.",
+        "An important principle of sedation given by infusion: It takes 4.5 half-lives to get up to a steady drug level (when no bolus is given) and 4.5 half-lives to fully wash sedation out of the system on weaning."
+      ],
+      "fr": [
+        "1. Contrôler la douleur",
+        "2. Faire tolérer la sonde",
+        "3. Si l'intubation est pour une raison neurologique : optimiser le débit sanguin et les pressions cérébrales.",
+        "4. En insuffisance respiratoire : réduire le travail respiratoire et la commande ventilatoire",
+        "5. Synchronie avec le ventilateur",
+        "On utilise la sédation la plus légère qui donne les conditions les plus sûres de tolérance de la ventilation et le confort du patient. Si ce n'est pas possible, il faut augmenter la sédation ou ajouter d'autres produits et, en dernier recours, donner du pancuronium pour obtenir une ventilation correcte.",
+        "Principe important de la sédation en perfusion : il faut 4,5 demi-vies pour atteindre un taux stable (sans bolus) et 4,5 demi-vies pour éliminer complètement la sédation au sevrage."
+      ]
+    },
+    {
+      "id": "sedation",
+      "page": 11,
+      "title": "Sédation : les options à l'HVMM",
+      "en_title": "Sedation options at HVMM",
+      "en": [
+        "Intermittent intravenous Diazepam: Intermittent dosing with Diazepam may be all that is needed. A dose of 0.5-5mg of Diazepam IV every 6-8 hours or on a PRN basis.",
+        "Morphine infusion: Will treat pain and may improve tube tolerance. Can be used in addition to intermittent diazepam or ketamine/midazolam infusions. 50mg in 50ml 0.9% saline/5% dextrose (1mg/ml). Infusion 1-10mg/hour",
+        "Ketamine infusion: 2500mg in 50ml (50mg/ml). 0.5-3mg/kg/hr",
+        "Morphine and Ketamine infusion (in a single syringe): 50mg of morphine and 100mg of ketamine in 50ml 0.9% saline/5% dextrose (1mg/ml of morphine and 2mg/ml of ketamine). 1-10ml/hr. Avoid in alcoholics",
+        "Midazolam: 1-5mg/hr",
+        "Fentanyl: 50-200mcg/hr"
+      ],
+      "fr": [
+        "Diazépam IV intermittent : des doses intermittentes de diazépam peuvent suffire. 0,5 à 5 mg de diazépam IV toutes les 6 à 8 heures ou à la demande.",
+        "Morphine en perfusion : traite la douleur et peut améliorer la tolérance de la sonde. Peut s'ajouter au diazépam intermittent ou aux perfusions de kétamine/midazolam. 50 mg dans 50 ml de sérum salé 0,9 % / glucosé 5 % (1 mg/ml). Perfusion 1 à 10 mg/heure",
+        "Kétamine en perfusion : 2500 mg dans 50 ml (50 mg/ml). 0,5 à 3 mg/kg/heure",
+        "Morphine et kétamine en perfusion (dans une seule seringue) : 50 mg de morphine et 100 mg de kétamine dans 50 ml de sérum salé 0,9 % / glucosé 5 % (1 mg/ml de morphine et 2 mg/ml de kétamine). 1 à 10 ml/heure. À éviter chez les patients alcooliques",
+        "Midazolam : 1 à 5 mg/heure",
+        "Fentanyl : 50 à 200 mcg/heure"
+      ]
+    }
+  ],
+  "calc": [
+    { "id": "diazepam", "label": "Diazépam IV intermittent", "section": "sedation", "lo": 0.5, "hi": 5, "unit": "mg", "every": "toutes les 6 à 8 heures ou à la demande" },
+    { "id": "morphine", "label": "Morphine (50 mg dans 50 ml)", "section": "sedation", "lo": 1, "hi": 10, "unit": "mg", "time": "h", "conc": [{ "label": "morphine", "perMl": 1, "unit": "mg" }] },
+    { "id": "ketamine", "label": "Kétamine (2500 mg dans 50 ml)", "section": "sedation", "per": "kg", "lo": 0.5, "hi": 3, "unit": "mg", "time": "h", "conc": [{ "label": "kétamine", "perMl": 50, "unit": "mg" }] },
+    { "id": "morphine-ketamine", "label": "Morphine + kétamine (une seringue de 50 ml)", "section": "sedation", "lo": 1, "hi": 10, "unit": "ml", "time": "h", "conc": [{ "label": "morphine", "perMl": 1, "unit": "mg" }, { "label": "kétamine", "perMl": 2, "unit": "mg" }] },
+    { "id": "midazolam", "label": "Midazolam", "section": "sedation", "lo": 1, "hi": 5, "unit": "mg", "time": "h" },
+    { "id": "fentanyl", "label": "Fentanyl", "section": "sedation", "lo": 50, "hi": 200, "unit": "mcg", "time": "h" },
+    { "id": "ketamine-intubation", "label": "Kétamine (intubation)", "section": "intubation", "lo": 100, "unit": "mg", "ml": 2 },
+    { "id": "pancuronium-intubation", "label": "Pancuronium (intubation)", "section": "intubation", "lo": 4, "unit": "mg", "ml": 2 },
+    { "id": "ephedrine-bolus", "label": "Éphédrine diluée (30 mg dans 10 ml)", "section": "intubation", "lo": 9, "unit": "mg", "ml": 3 },
+    { "id": "adrenaline-bolus", "label": "Adrénaline diluée (1 mg dans 10 ml)", "section": "intubation", "lo": 100, "unit": "mcg", "ml": 1 }
+  ]
+}

@@ -8,9 +8,9 @@
     "build:site": "node scripts/check-content.mjs && vite build",
     "preview": "vite preview --host --outDir dist --base /",
     "review": "node scripts/review.mjs",
-    "check": "node scripts/check-content.mjs && node --test \"src/vent/*.test.js\"",
+    "check": "node scripts/check-content.mjs && node --test \"src/vent/*.test.js\" \"src/*.test.js\"",
     "pdf": "node scripts/check-content.mjs && node scripts/pdf.mjs",
-    "test": "node --test \"src/vent/*.test.js\""
+    "test": "node --test \"src/vent/*.test.js\" \"src/*.test.js\""
   },
   "devDependencies": {
     "vite": "^8.4.2",

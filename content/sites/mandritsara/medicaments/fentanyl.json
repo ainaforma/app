@@ -1,0 +1,69 @@
+{
+  "title": "Fentanyl au bloc (adultes)",
+  "source": "Protocole pour l'utilisation initiale du fentanyl à l'Hôpital Vaovao Mahafaly (« fentanylHVMMlaunch », décembre 2023)",
+  "translated": false,
+  "fixes": ["Les titres « Induction » / « induction de l'anesthésie » et « Maintenance » / « L’entretien » sont placés en tête de leur paragraphe."],
+  "warning": "ADULTES + ANESTHÉSIE GÉNÉRALE + NÉCESSITANT UNE INTUBATION",
+  "sections": [
+    {
+      "id": "qui",
+      "title": "Pour quels patients",
+      "en_title": "Protocol for the initial use of fentanyl at Hopitaly Vaovao Mahafaly",
+      "en": [
+        "For the initial launch - starting December 2023 for a trial period of 2 months",
+        "Fentanyl can only be used for the following patients:",
+        "ADULTS + GENERAL ANESTHESIA + REQUIRING INTUBATION",
+        "Please do not use fentanyl in patients <16 years old or for spinal anaesthesia. These will be reviewed when staff are familiar with the use and adverse effects of fentanyl.",
+        "Fentanyl is to be kept in the combination-lock cupboard in recovery. Record-keeping of fentanyl should follow the same procedure as morphine. Each vial that is removed requires an entry in the logbook together with double signature confirmation, alongside daily stock counts.",
+        "Fentanyl is a strong opioid which provides good intraoperative analgesia. It can improve operative conditions and reduce the dose of other anaesthetic agents.",
+        "A dose of 100microgram fentanyl can produce equivalent analgesia to approximately 10mg of morphine. However, IV fentanyl has a faster onset (60 seconds) and shorter duration of action (30-40 minutes) compared to morphine."
+      ],
+      "fr": [
+        "Pour le lancement initial - à partir de décembre 2023 pour une période d'essai de 2 mois",
+        "Le fentanyl ne peut être utilisé que pour les patients suivants :",
+        "ADULTES + ANESTHÉSIE GÉNÉRALE + NÉCESSITANT UNE INTUBATION",
+        "Veuillez ne pas utiliser le fentanyl chez les patients de moins de 16 ans ni pour l'anesthésie rachidienne. Ces cas seront examinés lorsque le personnel sera familiarisé avec l'utilisation et les effets indésirables du fentanyl.",
+        "Le fentanyl doit être conservé dans l'armoire à code de combinaison en salle de réveil. La tenue des dossiers pour le fentanyl doit suivre la même procédure que la morphine. Chaque flacon retiré nécessite une entrée dans le journal, avec confirmation de double signature, ainsi que des décomptes de stock quotidiens.",
+        "Le fentanyl est un puissant opioïde qui offre une bonne analgésie peropératoire. Il peut améliorer les conditions opératoires et réduire la dose d'autres agents anesthésiques.",
+        "Une dose de 100 microgrammes de fentanyl peut produire une analgésie équivalente à environ 10 mg de morphine. Cependant, le fentanyl IV a un début d'action plus rapide (60 secondes) et une durée d'action plus courte (30 à 40 minutes) par rapport à la morphine."
+      ]
+    },
+    {
+      "id": "doses",
+      "title": "Induction et entretien",
+      "en_title": "Induction · Maintenance",
+      "en": [
+        "Induction: For induction of anaesthesia, a dose of 2 micrograms/kg, or 100micrograms for the average patient is sufficient.",
+        "Maintenance: During surgery, fentanyl can be given at a dose of 1 microgram/kg in response to patient moving or sympathetic response to surgical stimuli. (2ml = 100mcg. Assuming 50kg average weight, administer 1ml = 50 micrograms).",
+        "High doses are associated with apnoea or respiratory depression. As a guide, limit fentanyl dose to 2 micrograms/kg/hr – this would work out to be 1 vial per hour for a 50kg adult (100 micrograms). For a 2 hour case, that would be 200 micrograms of fentanyl (2 vials).",
+        "Avoid fentanyl in the last 30mins of surgery. Ensure adequate ventilation before extubation.",
+        "Never use fentanyl as an infusion intraoperatively."
+      ],
+      "fr": [
+        "Induction de l'anesthésie : pour l'induction de l'anesthésie, une dose de 2 microgrammes/kg, ou 100 microgrammes pour le patient moyen, est suffisante.",
+        "L’entretien : pendant la chirurgie, le fentanyl peut être administré à une dose de 1 microgramme/kg en réponse aux mouvements du patient ou à la réponse sympathique aux stimuli chirurgicaux. (2 ml = 100 microgrammes. En supposant un poids moyen de 50 kg, administrer 1 ml = 50 microgrammes).",
+        "Des doses élevées sont associées à une apnée ou à une dépression respiratoire. À titre indicatif, limitez la dose de fentanyl à 2 microgrammes/kg/heure - cela équivaudrait à 1 flacon par heure pour un adulte de 50 kg (100 microgrammes). Pour un cas de 2 heures, cela représenterait 200 microgrammes de fentanyl (2 flacons).",
+        "Évitez le fentanyl dans les 30 dernières minutes de la chirurgie. Assurez-vous d'une ventilation adéquate avant l'extubation.",
+        "N’utilisez jamais de fentanyl en perfusion peropératoire."
+      ]
+    },
+    {
+      "id": "surveillance",
+      "title": "Surveillance et précautions",
+      "en_title": "Postoperative monitoring · Caution",
+      "en": [
+        "Monitor respiratory rate and depth in recovery. If the rate is less than 8 per minute or signs of opioid toxicity, administer nalaxone (400 micrograms per vial).",
+        "Dose should be reduced in the following circumstances: the elderly, haemodynamically unstable patients, and patients with renal or liver failure."
+      ],
+      "fr": [
+        "Surveillez la fréquence respiratoire et la profondeur en salle de réveil. Si la fréquence est inférieure à 8 par minute ou s'il y a des signes de toxicité aux opioïdes, administrez la naloxone (400 microgramme par flacon).",
+        "La dose doit être réduite dans les cas suivants : les personnes âgées, les patients hémodynamiquement instables et les patients présentant une insuffisance rénale ou hépatique."
+      ]
+    }
+  ],
+  "calc": [
+    { "id": "induction", "label": "Induction", "section": "doses", "per": "kg", "lo": 2, "unit": "mcg", "conc": [{ "label": "fentanyl", "perMl": 50, "unit": "mcg" }] },
+    { "id": "entretien", "label": "Entretien (si mouvements ou réponse sympathique)", "section": "doses", "per": "kg", "lo": 1, "unit": "mcg", "conc": [{ "label": "fentanyl", "perMl": 50, "unit": "mcg" }] },
+    { "id": "limite", "label": "Limite indicative (total par heure, jamais en perfusion)", "section": "doses", "per": "kg", "lo": 2, "unit": "mcg", "time": "h" }
+  ]
+}

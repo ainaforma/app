@@ -11,12 +11,13 @@ import { getRole, setRole } from './role.js';
 import { rolePage, aboutPage } from './views/about.js';
 import { site } from './content.js';
 import { profilePage, mountProfile } from './views/profile.js';
+import { medsIndex, mountMeds } from './views/meds.js';
 import { ventIndex, ventPatients, mountVent, ventFiches, ventFiche, ventProtocole } from './views/vent.js';
 
 const app = document.getElementById('app');
 let cleanup = () => {};
 
-// Routes: #/ · #/profil · #/ventilateur[/libre[/<patient>] | /fiches[/<id>]] · #/simulations · #/sim/<id> · #/algorithmes · #/algo/<id>?kg=18 · #/apropos · #/role/<id>
+// Routes: #/ · #/profil · #/ventilateur[/libre[/<patient>] | /fiches[/<id>]] · #/simulations · #/sim/<id> · #/algorithmes · #/algo/<id>?kg=18 · #/calculs · #/apropos · #/role/<id>
 function route() {
   cleanup(); cleanup = () => {};
   const [path, query] = (location.hash.slice(1) || '/').split('?');
@@ -47,6 +48,12 @@ function route() {
   else if (parts[0] === 'profil') {
     app.innerHTML = back(site.id === 'general' ? '#/' : '#/apropos') + profilePage();
     cleanup = mountProfile(app);
+    window.scrollTo(0, 0);
+    return;
+  }
+  else if (parts[0] === 'calculs') {
+    app.innerHTML = back('#/') + medsIndex();
+    cleanup = mountMeds(app);
     window.scrollTo(0, 0);
     return;
   }
