@@ -15,12 +15,13 @@ import { medsIndex, mountMeds } from './views/meds.js';
 import { enfantPage } from './views/enfant.js';
 import { checklistsIndex, checklistPage, mountChecklist } from './views/checklists.js';
 import { reveilIndex, vitalPage, mountVital, admissionPage } from './views/reveil.js';
+import { preopPage } from './views/preop.js';
 import { ventIndex, ventPatients, mountVent, ventFiches, ventFiche, ventProtocole } from './views/vent.js';
 
 const app = document.getElementById('app');
 let cleanup = () => {};
 
-// Routes: #/ · #/profil · #/ventilateur[/libre[/<patient>] | /fiches[/<id>]] · #/simulations · #/sim/<id> · #/algorithmes · #/algo/<id>?kg=18 · #/calculs · #/enfant?p=<kg> · #/checklists[/<id>] · #/reveil[/vital|/admission] · #/apropos · #/role/<id>
+// Routes: #/ · #/profil · #/ventilateur[/libre[/<patient>] | /fiches[/<id>]] · #/simulations · #/sim/<id> · #/algorithmes · #/algo/<id>?kg=18 · #/calculs · #/enfant?p=<kg> · #/checklists[/<id>] · #/reveil[/vital|/admission] · #/preop · #/apropos · #/role/<id>
 function route() {
   cleanup(); cleanup = () => {};
   const [path, query] = (location.hash.slice(1) || '/').split('?');
@@ -60,6 +61,7 @@ function route() {
     window.scrollTo(0, 0);
     return;
   }
+  else if (parts[0] === 'preop') html = back('#/') + preopPage();
   else if (parts[0] === 'reveil' && parts[1] === 'vital') {
     app.innerHTML = back('#/reveil') + vitalPage();
     cleanup = mountVital(app);

@@ -3,6 +3,12 @@
 The newest entry appears in the app: version, date, and the "Quoi de neuf" bullets (in French, for the nurses).
 Add a new entry at the top for every release. "Notes" is for us only.
 
+## 0.12.0 – 2026-12-15
+### Quoi de neuf
+- Nouveau : Consultation préanesthésique. Les rubriques de la fiche de l'hôpital (antécédents, examen, labo, intubation, ASA, jeûne, plan), pour ne rien oublier pendant la visite.
+### Notes
+- B4 from the HVMM pre-op chart (V3 10/22), headings only, no patient fields.
+
 ## 0.11.0 – 2026-12-15
 ### Quoi de neuf
 - Nouveau : Salle de réveil. Le score VITAL pédiatrique (<12 ans) à coter sur le téléphone, avec la règle de sortie de l'hôpital, et les rubriques du formulaire d'admission en soins intensifs.

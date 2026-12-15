@@ -56,6 +56,9 @@ if (vent) {
   }
   for (const x of vent.fiches) out += `- [ ] **${x.title}** (${x.kind}): ${escal(x.what)}${x.start ? ' Départ : ' + escal(x.start) : ''}${x.steps ? ' Étapes : ' + x.steps.map(escal).join(' / ') : ''}${x.mistakes ? ' Erreurs : ' + x.mistakes.join(' / ') : ''}\n`;
 }
+// B4 pre-op chart.
+const pre = edition().preop;
+if (pre) out += `\n### Consultation préanesthésique (B4): \`${edition().files.preop}\` (${pre.source})\n\n- [ ] **Headings:** ${pre.groups.map((g) => `${g.title}${g.items.length ? ': ' + g.items.join(', ') : ''}`).join(' · ')}\n- [ ] **ASA:** ${pre.asa.map((a) => `${a.class} ${a.text}`).join(' / ')}. **Fasting:** ${pre.fasting.items.join(' / ')}\n- [ ] **Not included:** ${pre.notIncluded.join(' / ')}\n`;
 // C1 recovery cards.
 const rv = edition().reveil;
 if (rv) {

@@ -88,7 +88,8 @@ export function loadEdition(siteId = DEFAULT_SITE) {
     fentanyl: single(siteId, 'medicaments/fentanyl.json') };
   const enfant = single(siteId, 'enfant/carte.json');
   const checklists = single(siteId, 'checklists/checklists.json');
-  const reveil = single(siteId, 'reveil/reveil.json');               // C1: discharge score, HDU admission form   // B3: the site's checklists and trolley lists      // B2 children's card: the site's paediatric sheet
+  const reveil = single(siteId, 'reveil/reveil.json');
+  const preop = single(siteId, 'preop/preop.json');                   // B4: pre-anaesthetic consultation chart               // C1: discharge score, HDU admission form   // B3: the site's checklists and trolley lists      // B2 children's card: the site's paediatric sheet
   const hasMeds = Object.values(meds).some(Boolean);
   const vent = { device: single(siteId, 'ventilateur/device.json'), patients: single(siteId, 'ventilateur/patients.json'),
     fiches: single(siteId, 'ventilateur/fiches.json'), protocole: single(siteId, 'ventilateur/protocole.json') };
@@ -109,12 +110,13 @@ export function loadEdition(siteId = DEFAULT_SITE) {
     enfant: enfant ? enfant.data : null,
     checklists: checklists ? checklists.data : null,
     reveil: reveil ? reveil.data : null,
+    preop: preop ? preop.data : null,
     medicaments: hasMeds ? Object.fromEntries(Object.entries(meds).map(([k, f]) => [k, f ? f.data : null])) : null,
     catalogue: catalogue ? catalogue.data : { drugGroups: [], ventilators: [], anaesthesiaMachines: [] },
     files: { sections: sections && sections.file, monitor: monitor && monitor.file, catalogue: catalogue && catalogue.file,
       ventDevice: vent.device && vent.device.file, ventPatients: vent.patients && vent.patients.file,
       ventFiches: vent.fiches && vent.fiches.file, ventProtocole: vent.protocole && vent.protocole.file,
-      enfant: enfant && enfant.file, checklists: checklists && checklists.file, reveil: reveil && reveil.file,
+      enfant: enfant && enfant.file, checklists: checklists && checklists.file, reveil: reveil && reveil.file, preop: preop && preop.file,
       meds: Object.fromEntries(Object.entries(meds).map(([k, f]) => [k, f && f.file])) }
   };
 }
@@ -160,6 +162,7 @@ export function editionPlugin(siteId) {
         enfant: e.enfant,
         checklists: e.checklists,
         reveil: e.reveil,
+        preop: e.preop,
         pdf: hasPdf(siteId) ? pdfName(siteId) : null
       });
     }

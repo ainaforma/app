@@ -1,6 +1,6 @@
 import { t } from '../i18n.js';
 import { esc } from '../util.js';
-import { site, sections, scenarios, algorithms, algorithm, ventilateur, medicaments, enfant, checklists, reveil } from '../content.js';
+import { site, sections, scenarios, algorithms, algorithm, ventilateur, medicaments, enfant, checklists, reveil, preop } from '../content.js';
 import { release } from '../release.js';
 import { load } from '../store.js';
 import { orderSections } from '../role.js';
@@ -43,7 +43,8 @@ const SECTIONS = {
   checklists() {
     if (!checklists) return null;                       // only where the site has its own checklists
     const rows = ['bloc', 'chariot'].map((k) => `<a class="idx" href="#/checklists"><span class="idx-t"><b>${esc(t('cl.kind.' + k))}</b><small>${esc(checklists.lists.filter((l) => l.kind === k).map((l) => l.title).join(' · '))}</small></span><span class="idx-s">${esc(t('vent.open'))}</span></a>`).join('');
-    return { count: t('cl.lists', { n: checklists.lists.length }), rows };
+    const pre = preop ? `<a class="idx" href="#/preop"><span class="idx-t"><b>${esc(preop.title)}</b><small>${esc(t('preop.desc'))}</small></span><span class="idx-s">${esc(t('vent.open'))}</span></a>` : '';
+    return { count: t('cl.lists', { n: checklists.lists.length }), rows: pre + rows };
   },
   algorithmes() {
     const rows = algorithms.map((a) => `<a class="idx" href="#/algo/${esc(a.id)}">

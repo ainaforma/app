@@ -1,0 +1,151 @@
+{
+ "title": "Consultation / Visite Préanesthésique",
+ "source": "HVMM, « preop anaes chart 17oct22 » (V3 10/22)",
+ "note": "Les rubriques de la fiche papier, pour ne rien oublier. Rien n'est enregistré : remplissez la fiche papier.",
+ "groups": [
+  {
+   "id": "antecedents",
+   "title": "Antécédents",
+   "items": [
+    "Problème d’anesthésie",
+    "Chirurgicaux",
+    "Cardio-vasculaire",
+    "Pulmonaire",
+    "Allergique",
+    "Métabolique/Diabète",
+    "Neurologique",
+    "Tabagisme",
+    "Alcool",
+    "Autres"
+   ]
+  },
+  {
+   "id": "pediatrique",
+   "title": "Pédiatrique",
+   "items": [
+    "Aucun",
+    "Prématuré",
+    "IVRS",
+    "MUAC (pour les enfants de 6 mois à 5 ans) : rouge / jaune / vert",
+    "Autres"
+   ]
+  },
+  {
+   "id": "obstetricaux",
+   "title": "Obstétricaux",
+   "items": [
+    "Aucune",
+    "Prééclampsie/éclampsie",
+    "Hémorragie",
+    "Autres"
+   ]
+  },
+  {
+   "id": "traitements",
+   "title": "Traitement(s)",
+   "items": []
+  },
+  {
+   "id": "examen",
+   "title": "Examen Clinique",
+   "items": [
+    "Temp (⁰C)",
+    "Poids (kg)",
+    "TA",
+    "Pouls (b/min)",
+    "Sp02 (%)",
+    "Cardiovasculaire : Normale / Souffle / Œdème",
+    "Pulmonaire : Libre / Crépitations / Sifflante",
+    "Neurologique : Conscient / Non-coopérant / Inconscient",
+    "Coloration : Coloré / Pâleur / Cyanosé"
+   ]
+  },
+  {
+   "id": "labo",
+   "title": "Labo",
+   "items": [
+    "GB",
+    "Hb",
+    "Pl",
+    "K+",
+    "Cr",
+    "Gly",
+    "Temps de saignement"
+   ]
+  },
+  {
+   "id": "intubation",
+   "title": "Evaluation des conditions d’intubation",
+   "items": [
+    "Mallampati",
+    "Dents : Manquantes / Bougent / Prothèses"
+   ]
+  },
+  {
+   "id": "circonstances",
+   "title": "Circonstances",
+   "items": [
+    "Programmée",
+    "Urgence"
+   ]
+  },
+  {
+   "id": "technique",
+   "title": "Technique d’Anesthésie",
+   "items": [
+    "AG : Avec IOT / Sans IOT / sédation",
+    "Locorégional : RA / Bloc périphériques"
+   ]
+  },
+  {
+   "id": "complication",
+   "title": "Complication attendue",
+   "items": [
+    "intubation difficile",
+    "cardiopathie",
+    "hémorragie",
+    "diabète",
+    "autres"
+   ]
+  },
+  {
+   "id": "plan",
+   "title": "Plan",
+   "items": [
+    "Avis favorable pour anesthésie",
+    "Discuter avec Chirurgien(ne)",
+    "Consentement du patient : oui / non"
+   ]
+  }
+ ],
+ "asa": [
+  {
+   "class": "I",
+   "text": "Patient normal"
+  },
+  {
+   "class": "II",
+   "text": "Anomalie systémique modérée"
+  },
+  {
+   "class": "III",
+   "text": "Anomalie systémique sévère"
+  },
+  {
+   "class": "IV",
+   "text": "« Menace vitale constante »"
+  }
+ ],
+ "fasting": {
+  "title": "Jeun préopératoire",
+  "items": [
+   "Dernier repas (solide) > 6h",
+   "Dernière boisson (liquide) > 2h",
+   "Si enfant – dernière tétée > 4h"
+  ]
+ },
+ "notIncluded": [
+  "Les champs d'identité du patient (nom, prénom, commune, âge, lit, fiche nº).",
+  "La partie per-opératoire de la fiche (technique, ventilation, surveillance, position, accès veineux, rachi, état du nouveau-né, complications) et la feuille de surveillance « fiche2 – table obs preop »."
+ ]
+}
