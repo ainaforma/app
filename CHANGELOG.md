@@ -3,6 +3,13 @@
 The newest entry appears in the app: version, date, and the "Quoi de neuf" bullets (in French, for the nurses).
 Add a new entry at the top for every release. "Notes" is for us only.
 
+## 0.11.0 – 2026-12-15
+### Quoi de neuf
+- Nouveau : Salle de réveil. Le score VITAL pédiatrique (<12 ans) à coter sur le téléphone, avec la règle de sortie de l'hôpital, et les rubriques du formulaire d'admission en soins intensifs.
+- Protocole de ventilation : sevrage, critères d'extubation et extubation (pages 13–14), en français avec le texte anglais.
+### Notes
+- C1 from the HVMM VITAL sheets and HDU admission form. Both VITAL files are the paediatric score: the adult VITAL is missing (REVIEW.md).
+
 ## 0.10.0 – 2026-12-15
 ### Quoi de neuf
 - Nouveau : Check-lists. Celles du bloc (au quotidien, briefing CREP, sécurité du patient PPPP, passation PACS, intubation difficile attendue, contrôle de la salle) et les listes de contenu des chariots d'urgence (urgence, néonatale, maternelle, intubation difficile adulte et pédiatrique, plan D). À cocher sur le téléphone ou à imprimer.

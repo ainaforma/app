@@ -488,3 +488,15 @@ h1.page{font:700 26px/1.1 var(--cond);text-transform:uppercase;letter-spacing:.0
 .cl-letter{flex:0 0 40px;height:40px;display:flex;align-items:center;justify-content:center;font:700 26px var(--cond);background:var(--ink);color:#fff;border-radius:4px}
 .cl-done{font-weight:700;margin:12px 0 0}
 @media print{ .cl-item{min-height:0;padding:3px 0} .cl-box{flex-basis:14px;height:14px;border-width:1.5px} .cl-letter{flex-basis:24px;height:24px;font-size:16px} }
+
+/* C1 recovery cards */
+.vit-item{margin:18px 0 6px}
+.vit-h{display:flex;align-items:center;gap:10px;font:700 18px var(--cond);text-transform:uppercase;margin:0 0 6px}
+.vit-opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;font:inherit;font-size:15px;color:var(--ink);background:var(--sheet);border:1.5px solid var(--rule2);border-radius:3px;padding:10px 12px;margin:0 0 6px;min-height:56px;cursor:pointer}
+.vit-opt.on{border:3px solid var(--ink);padding:8.5px 10.5px}
+.vit-score{flex:0 0 28px;font:700 24px var(--cond);text-align:center}
+.vit-total{position:sticky;bottom:0;margin:16px 0 0;padding:12px;background:var(--sheet);border:3px solid var(--rule2);border-radius:3px}
+.vit-total.ok{border-color:var(--green)} .vit-total.bad{border-color:var(--red)}
+.vit-total b{font:700 22px var(--cond)} .vit-total span{margin-left:10px;color:var(--muted)} .vit-total p{margin:6px 0 0}
+.adm-l{list-style:none;padding:0;columns:2;column-gap:16px;margin:4px 0}
+.adm-l li{margin:3px 0;break-inside:avoid}

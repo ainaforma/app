@@ -1,6 +1,6 @@
 import { t } from '../i18n.js';
 import { esc } from '../util.js';
-import { site, sections, scenarios, algorithms, algorithm, ventilateur, medicaments, enfant, checklists } from '../content.js';
+import { site, sections, scenarios, algorithms, algorithm, ventilateur, medicaments, enfant, checklists, reveil } from '../content.js';
 import { release } from '../release.js';
 import { load } from '../store.js';
 import { orderSections } from '../role.js';
@@ -34,6 +34,11 @@ const SECTIONS = {
     if (!medicaments && !enfant) return null;           // only where the site has its own drug sheets
     const row = (href, title, desc) => `<a class="idx" href="${href}"><span class="idx-t"><b>${esc(title)}</b><small>${esc(desc)}</small></span><span class="idx-s">${esc(t('vent.open'))}</span></a>`;
     return { count: t('meds.count'), rows: (enfant ? row('#/enfant', t('enfant.title'), t('enfant.desc')) : '') + (medicaments ? row('#/calculs', t('meds.title'), t('meds.desc')) : '') };
+  },
+  reveil() {
+    if (!reveil) return null;                           // only where the site has its own recovery sheets
+    const row = (href, title, desc) => `<a class="idx" href="${href}"><span class="idx-t"><b>${esc(title)}</b><small>${esc(desc)}</small></span><span class="idx-s">${esc(t('vent.open'))}</span></a>`;
+    return { count: t('reveil.count'), rows: (reveil.vital ? row('#/reveil/vital', reveil.vital.title, t('reveil.vital.desc')) : '') + (reveil.admission ? row('#/reveil/admission', reveil.admission.title, t('reveil.admission.desc')) : '') };
   },
   checklists() {
     if (!checklists) return null;                       // only where the site has its own checklists

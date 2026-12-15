@@ -17,8 +17,8 @@ Mandritsara, Claude writes no dose or threshold: it comes from these sheets, and
 | checklist intubation difficile attendue | expected difficult intubation checklist (only the headings in the file) | B3 (done) |
 | Chariots d'urgence – listes de contenu (Aug 2024) | contents of 5 trolleys (urgence, néonatale, maternelle, intubation difficile adulte and pédiatrique), plans A–D labels | B3 trolley checks (done), intubation difficile cards |
 | Cricothyroïdotomie = Bistouri→Bougie→Sonde | plan D equipment | intubation difficile |
-| Score VITAL adult (Jan 2022) and pédiatrique (Apr 2022) | recovery discharge score, ≥ 9 to transfer | **C1 discharge criteria**, B3 |
-| FORMULAIRE d'admission soins intensifs (Oct 2022) | reasons for HDU admission, planned treatment | C1 escalation |
+| Score VITAL adult (Jan 2022) and pédiatrique (Apr 2022) | recovery discharge score, ≥ 9 to transfer | **C1 discharge criteria** (done: paediatric only, `reveil/reveil.json`), B3 |
+| FORMULAIRE d'admission soins intensifs (Oct 2022) | reasons for HDU admission, planned treatment | C1 escalation (done: headings only) |
 | CODES TRANSFUSION (Sept 2022) | urgency codes rouge / jaune / vert, lab codes 0–3 | `site.json` blood (done), hémorragie cards |
 | preop anaes chart (Oct 2022) | pre-op assessment items, fasting times, ASA, Mallampati | B4 pre-op aid |
 | Awake fibreoptic intubation | topical lidocaine technique and maximum | D1 lesson |

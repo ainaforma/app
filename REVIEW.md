@@ -571,6 +571,75 @@ Check against the operating manual (doc. 004970/005003) or a real device. Ranges
     → « Sup. Pressure » : 15 cmH2O
   - Exp. Trigger 3
     → « Exp. Trigger » : 3
+- [ ] **Sevrage du ventilateur** (p.13, Weaning):
+  - Weaning should be step-wise and incremental, and followed by frequent reassessments. Weaning should be considered as soon as there is evidence of clinical resolution, for example, a reduction in FiO2 to maintain adequate SpO2 or improvement in compliance (the tidal volume achieved for a given pressure.)
+    → Le sevrage se fait par petites étapes, avec des réévaluations fréquentes. On y pense dès que la situation clinique s'améliore, par exemple quand il faut moins d'oxygène pour garder une SpO2 correcte ou quand la compliance s'améliore (le volume courant obtenu pour une pression donnée).
+  - Throughout weaning the patient should be maintaining average tidal volumes of 6-8ml/kg PBW, SpO2 ≥92% and an end-tidal CO2 in the normal range.
+    → Pendant tout le sevrage, le patient doit garder un volume courant moyen de 6–8 ml/kg de poids idéal, une SpO2 ≥ 92 % et une EtCO2 normale.
+  - Weaning can be encouraged by employing the following strategies:
+    → Pour favoriser le sevrage :
+  - 1. Sedation holds followed by maintaining the patients on the minimum possible amount of sedation to maintain ventilator synchrony.
+    → 1. Fenêtres de sédation, puis la sédation la plus légère possible qui garde le patient synchrone avec le ventilateur.
+  - 2. Reducing overall mandatory ventilation by reducing SIMV rate to 8bpm, thereby encouraging patient-triggered breaths.
+    → 2. Réduire la ventilation imposée en baissant la fréquence SIMV à 8/min, pour encourager les cycles déclenchés par le patient.
+  - 3. Reduce the inspiratory pressure to maintain a tidal volume of 6-8ml/kgPBW.
+    → 3. Baisser la pression inspiratoire en gardant un volume courant de 6–8 ml/kg de poids idéal.
+  - 4. If adequate oxygenation on 5L oxygen, gradual reduction in PEEP by 1-2cmH2O to a minimum of 5cmH2O.
+    → 4. Si l'oxygénation est bonne avec 5 L d'oxygène, baisser la PEEP de 1–2 cmH2O à la fois, jusqu'à 5 cmH2O au minimum.
+  - 5. Gradual reduction in 1-2cmH2O of support pressure down to 5 cmH2O
+    → 5. Baisser l'aide inspiratoire de 1–2 cmH2O à la fois, jusqu'à 5 cmH2O.
+  - 6. Switching from SIMV-VCV to Pressure Support mode. No mandatory breaths are delivered and all ventilatory effort is triggered by patient
+    → 6. Passer de SIMV-VCV en aide inspiratoire (Pressure Support) : plus de cycles imposés, tous les cycles sont déclenchés par le patient.
+  - 7. Spontaneous breathing trials. See below.
+    → 7. Épreuves de ventilation spontanée : voir ci-dessous.
+  - A spontaneous breathing trial (SBT) involves a brief trial (usually 30 mins) of providing minimal ventilatory support. This can involve using support pressure of 0cmH2O or using a T-piece (T-bag) whilst remaining intubated. Features during a SBT which would predict an unsuccessful extubation attempt include increased RR or work of breathing (>30bpm), reduction in SpO2 or tachycardia.
+    → Une épreuve de ventilation spontanée (EVS) est un court essai (en général 30 min) avec une aide minimale : aide inspiratoire à 0 cmH2O, ou pièce en T, le patient restant intubé. Annoncent un échec de l'extubation : fréquence respiratoire ou travail respiratoire qui augmente (> 30/min), SpO2 qui baisse, ou tachycardie.
+- [ ] **Critères d'extubation** (p.13, Criteria for extubation):
+  - 1. Maintaining adequate SpO2 values on minimal amounts of oxygen
+    → 1. SpO2 correcte avec très peu d'oxygène
+  - 2. Ventilatory mode. Mode should be pressure support or SIMV with RR: 8.0
+    → 2. Mode : aide inspiratoire, ou SIMV avec une fréquence de 8
+  - 3. Most if not all breaths should be patient triggered
+    → 3. La plupart des cycles, sinon tous, sont déclenchés par le patient
+  - 4. FiO2 5L/min or less
+    → 4. Oxygène à 5 L/min ou moins
+  - 5. Pressure support of 5-8cmH2O
+    → 5. Aide inspiratoire de 5–8 cmH2O
+  - 6. PEEP: 5-7cm H2O
+    → 6. PEEP : 5–7 cmH2O
+  - 7. Spontaneous RR < 30 bpm
+    → 7. Fréquence respiratoire spontanée < 30/min
+  - 8. A successful SBT of at least 30 mins: RR maintained < 30bpm, minimal change in work of breath, minimal haemodynamic disturbance
+    → 8. Une épreuve de ventilation spontanée réussie d'au moins 30 min : fréquence restée < 30/min, travail respiratoire presque inchangé, peu de retentissement hémodynamique
+  - 9. Minimal secretions or adequate cough when secretions present.
+    → 9. Peu de sécrétions, ou une toux efficace s'il y en a.
+  - 10. Appropriate neurology. Assess GCS. Assess if able to open eyes spontaneously and obey commands. Patient should be relatively calm and able to follow simple commands.
+    → 10. État neurologique adapté. Évaluer le score de Glasgow. Le patient ouvre-t-il les yeux spontanément, obéit-il aux ordres ? Il doit être plutôt calme et capable de suivre des ordres simples.
+  - 11. Assess if gag reflex is present and cough. Good cough strength in response to tracheal stimulation from suction catheter and to command.
+    → 11. Vérifier le réflexe nauséeux et la toux. Toux forte quand on stimule la trachée avec la sonde d'aspiration, et à la demande.
+  - 12. Improving clinical trajectory
+    → 12. Évolution clinique qui s'améliore
+  - 13. Minimal amounts of other organ support.
+    → 13. Peu d'autres suppléances d'organes.
+- [ ] **Extubation** (p.14, Extubation):
+  - Prior to extubation:
+    → Avant l'extubation :
+  - 1) Ensure criteria for extubation are met.
+    → 1) Vérifier que les critères d'extubation sont remplis.
+  - 2) Turn off sedation. Ensure sufficient time has passed for infusions to wean off. Consider Naloxone if patient has been on a morphine infusion. If patient responds to naxolone, keep intubated until morphine has worn off (RR > 12 and normal pupillary size) as the half life of naloxone is shorter than morphine.
+    → 2) Arrêter la sédation. Attendre assez longtemps pour que les perfusions ne fassent plus effet. Penser à la naloxone si le patient était sous morphine en perfusion. S'il répond à la naloxone, le garder intubé jusqu'à ce que la morphine ne fasse plus effet (FR > 12 et pupilles de taille normale), car la naloxone agit moins longtemps que la morphine.
+  - 3) If extubating to CPAP / BIPAP, ensure that the machine and circuit are functional
+    → 3) Si on extube vers une CPAP / VNI, vérifier que l'appareil et le circuit fonctionnent
+  - 4) Suction down ET tube +/-saline flushes to remove excess secretions.
+    → 4) Aspirer dans la sonde, +/- avec du sérum salé, pour enlever les sécrétions.
+  - 5) Check glucose
+    → 5) Contrôler la glycémie
+  - 6) Sit the patient up
+    → 6) Asseoir le patient
+  - 7) Suction down throat (next to ET tube)
+    → 7) Aspirer la gorge (à côté de la sonde)
+  - 8) Take patient off ventilator and put them on a T-piece (or ambu bag with oxygen), and assess respiratory rate, effort and Sp02.
+    → 8) Débrancher le patient du ventilateur, le mettre sur une pièce en T (ou un ballon autogonflant avec oxygène), et évaluer la fréquence respiratoire, l'effort et la SpO2.
 - [ ] **VNI et CPAP : masque et circuit** (p.15, Non-invasive ventilation / CPAP):
   - Both of these require a special facemask to work properly. There are nasal and helmet alternatives as well, which are not available in HVMM. Well-sealed facemasks come in two forms: vented and non-vented. As a simple rule, leakage valve and active exhalation valve circuits need non-vented facemasks to work properly, and simple single limb circuits need vented facemasks to allow air to escape.
     → Les deux demandent un masque facial adapté. Les masques nasaux et les casques n'existent pas à l'HVMM. Les masques étanches sont de deux sortes : ventilés (avec orifices) et non ventilés. Règle simple : les circuits à valve de fuite et à valve expiratoire active demandent un masque NON ventilé ; les circuits simples à une branche (sans valve) demandent un masque ventilé, pour que l'air puisse sortir.
@@ -635,6 +704,14 @@ Check against the operating manual (doc. 004970/005003) or a real device. Ranges
 - [ ] **Apnée** (alarme): Aucun cycle déclenché par le patient pendant le délai réglé. Étapes : Regarder d'abord le patient : conscience, couleur, mouvements du thorax, SpO2 sur le moniteur patient. / Le patient est-il réveillable ? Respire-t-il ? / Trigger trop peu sensible. / Si vous ne trouvez pas la cause ou si le patient va mal : ventiler au ballon avec de l'oxygène et appeler le médecin responsable du patient.
 - [ ] **Fuite importante** (alarme): La fuite non intentionnelle est au-dessus de la limite. Étapes : Regarder d'abord le patient : conscience, couleur, mouvements du thorax, SpO2 sur le moniteur patient. / Masque mal posé ou mal serré : repositionner. / Bouche ouverte sous masque nasal. / Circuit percé ou mal branché. / Si vous ne trouvez pas la cause ou si le patient va mal : ventiler au ballon avec de l'oxygène et appeler le médecin responsable du patient. Erreurs : Serrer très fort le masque : blessure du nez, inconfort.
 - [ ] **Réinhalation** (alarme): Le circuit est réglé sur « Leakage » mais l'appareil ne mesure presque pas de fuite : l'air expiré ne sort peut-être pas, et le patient réinhale son CO2. Étapes : Regarder le patient d'abord : conscience, respiration, SpO2. / Chercher la sortie de l'air expiré : la valve de fuite du circuit est-elle là et libre ? Si le circuit n'a pas de valve, le masque est-il ventilé ? / Vérifier le réglage « Patient Circuit » : il doit être celui du circuit monté (faire le test avant utilisation en veille). / Si le patient est somnolent, épuisé ou désature : appeler le médecin responsable du patient. Erreurs : Couper le son et repartir sans chercher la cause. / Boucher la valve de fuite ou les orifices du masque pour « réduire la fuite ».
+
+### Salle de réveil (C1): `content/sites/mandritsara/reveil/reveil.json`
+
+- [ ] **Score VITAL pédiatrique (<12 ans)** (HVMM, « Score VITAL pédiatrique (<12 ans) », mise à jour janvier 2022 (fichiers « Score VITAL-HVMM_Maj-01.2022 » et « Score VITAL-Péd-HVMM_5Avril.2022 », identiques)): V Voies aériennes / Respiration: 2 = Respiration facile, ample et tousse à la demande, SAT ≥ 94%; 1 = Dyspnée ou respiration superficielle et toux faible, SAT ≥ 89% à 93 %; 0 = Respiration irrégulière ou apnée ou n'arrive pas à tousser, SAT ≤ 88 % · I Inconscience/ Conscience: 2 = Activité normale, Mouvements dans les 4 membres; 1 = Activité réduite, Mouvements dans les 2 membres (inférieurs); 0 = Hypotonie/Inconscient, Pas de mouvements dans les membres · T TA/Pouls: 2 = pouls entre 100-150 /min / entre 90-140 /min / entre 80-120 /min, TRC <2 sec; 1 = pouls entre 90-99 /min ou 151-160 /min / entre 80-89 /min ou 141-150 /min / entre 70-79 /min ou 121-130 /min, TRC 2-3 sec; 0 = pouls inférieur à 90/min ou supérieur à 160/min / inférieur à 80/min ou supérieur à 150/min / inférieur à 70/min ou supérieur à 130/min, TRC >3 sec · A Anémie/ Saignements: 2 = Saignements Plaies & Drains Minimes +, Coloration Normale; 1 = Saignements Plaies & Drains Modérés ++, Pâle; 0 = Saignements Plaies & Drains Sévères +++, Très pâle · L L'inconfort / Douleurs/ Nausées /vomissements: 2 = Nausées /Vomissements Minimes +, Temp > 36°C, Douleurs Minimes +; 1 = Nausées /Vomissements Modérés ++, Temp entre 35°C et 36°C, Douleurs Modérées ++; 0 = Nausées /Vomissements Sévères +++, Temp < 35 °C, Douleurs Sévères +++. Rules: Si score ≥ 9 le patient peut être transféré au service / Si score inférieur < 9 ou il faut demander un avis chirurgical / médical et l'autorisation de transférer le patient / Si le patient a moins de 1 an il faut demander un avis chirurgical / médical et l'autorisation de transférer le patient
+- [ ] **What the app adds:** it adds up the five letters, shows the sheet's rule for the total, and the under-1-year rule when the age band is 0-11 mois. Nothing saved.
+- [ ] **Fixes:** « Temps < 35 °C » → « Temp < 35 °C ». / La ligne « Pouls » est découpée par tranche d’âge ; « TRC » est mis devant chaque durée.
+- [ ] **Missing:** Le fichier « Score VITAL-HVMM_Maj-01.2022 » (adulte) contient lui aussi le score pédiatrique : le score adulte manque.
+- [ ] **Formulaire d'admission en soins intensifs** (HVMM, « FORMULAIRE D_admission soins intensifs 17oct22 »): headings and tick boxes only, no patient fields. DIAGNOSTIC / PROCEDURE:  · ANTECEDENTS MEDICAUX: Aucun, Diabète de type II, Hypertension, Insuffisance cardiaque, BPCO, Insuffisance rénale, Hypertension portale, Épilepsie / crises convulsives, AVC, Maladie du foie, Autres · INCIDENTS PERIOPERATOIRES: Aucun, Choc, Hypoxie sévère, Hémorragie grave (>1,5 litres), Traumatismes iatrogènes, Complications de l’anesthésie, Arrêt cardiaque, Crises convulsives, Autres · MOTIF D’ADMISSION: Détresse respiratoire, Éclampsie, Risque élevé de complications postopératoires, Hémorragie grave (>1,5 litres), Hypotension/choc, Risque hémorragique, Inconscient, Préparation préopératoire, Cas complexe, Sepsis grave, Intubation difficile, Arrêt cardiaque au bloc, Durée d’anesthésie (longue), Autres · TRAITEMENT PREVU: Surveillance rapprochée, Inotrope/vasopresseur, Ventilation non-invasive, Transfusion, Ventilation invasive, Autres · DUREE D’ADMISSION ATTENDUE: Une nuit, Quelques jours, > Une semaine
 
 ### Check-lists (B3): `content/sites/mandritsara/checklists/checklists.json`, transcribed from the HVMM sheets
 

@@ -118,6 +118,15 @@ function checkEdition(id) {
       else if (x.en.length !== x.fr.length) err(`${e.files.ventProtocole}: section ${x.id}: ${x.en.length} lines in en but ${x.fr.length} in fr`);
     }
   }
+  // C1 recovery: every VITAL letter has scores 2, 1, 0 and the pulse is given for every age band.
+  if (e.reveil && e.reveil.vital) {
+    const V = e.reveil.vital;
+    for (const it of V.items) {
+      if (it.levels.map((l) => l.score).join() !== '2,1,0') err(`${e.files.reveil}: VITAL ${it.letter} needs levels 2, 1, 0`);
+      for (const l of it.levels) if (l.pulse && V.ages.some((a) => !l.pulse[a.id])) err(`${e.files.reveil}: VITAL ${it.letter} ${l.score}: a pulse is missing for an age band`);
+    }
+    if (!V.rules || !V.rules.pass || !V.rules.fail || !(V.pass > 0)) err(`${e.files.reveil}: VITAL needs pass and rules.pass/fail`);
+  }
   // B3 checklists: unique ids, every list has items.
   if (e.checklists) {
     const seen = new Set();
@@ -160,7 +169,7 @@ function checkEdition(id) {
       }
     }
   }
-  return { errors, summary: `[${id}] ${e.algorithms.length} algorithms, ${e.scenarios.length} scenarios${e.ventilateur ? `, ventilator (${e.ventilateur.fiches.length} fiches)` : ''}${e.medicaments ? ', drug sheets' : ''}${e.enfant ? ', children\'s card' : ''}${e.checklists ? `, ${e.checklists.lists.length} checklists` : ''}` };
+  return { errors, summary: `[${id}] ${e.algorithms.length} algorithms, ${e.scenarios.length} scenarios${e.ventilateur ? `, ventilator (${e.ventilateur.fiches.length} fiches)` : ''}${e.medicaments ? ', drug sheets' : ''}${e.enfant ? ', children\'s card' : ''}${e.checklists ? `, ${e.checklists.lists.length} checklists` : ''}${e.reveil ? ', recovery cards' : ''}` };
 }
 
 const ids = process.env.SITE ? [process.env.SITE] : siteIds();

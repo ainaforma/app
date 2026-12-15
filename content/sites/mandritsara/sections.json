@@ -3,7 +3,7 @@
     {"id": "simulations", "visible": true},
     {"id": "algorithmes", "visible": true},
     {"id": "ventilateur", "visible": true},
-    {"id": "reveil", "visible": false},
+    {"id": "reveil", "visible": true},
     {"id": "materiel", "visible": false},
     {"id": "calculs", "visible": true},
     {"id": "checklists", "visible": true},
