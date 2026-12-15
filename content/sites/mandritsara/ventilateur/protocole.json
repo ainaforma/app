@@ -4,7 +4,10 @@
   "source": "Protocol for Invasive and Non-invasive Ventilation in ITU at HVMM, mis à jour le 5/12/23",
   "sections": [
     {
-      "id": "verifications", "page": 4, "title": "Préparer le ventilateur (patient intubé)", "en_title": "Ventilator set-up checks",
+      "id": "verifications",
+      "page": 4,
+      "title": "Préparer le ventilateur (patient intubé)",
+      "en_title": "Ventilator set-up checks",
       "en": [
         "1) Attach the exhalation valve circuit, including oxygen tubing between the valve and the machine (see picture)",
         "2) Attach 10L/min oxygen to the oxygen input and turn oxygen machine on",
@@ -39,7 +42,10 @@
       ]
     },
     {
-      "id": "circuits", "page": 5, "title": "Types de circuit", "en_title": "Types of Circuit",
+      "id": "circuits",
+      "page": 5,
+      "title": "Types de circuit",
+      "en_title": "Types of Circuit",
       "en": [
         "Leakage valve circuit / Active exhalation valve circuit",
         "A leakage circuit needs to be used for CPAP.",
@@ -54,7 +60,10 @@
       ]
     },
     {
-      "id": "alarmes", "page": 6, "title": "Réglage des alarmes", "en_title": "Alarm settings",
+      "id": "alarmes",
+      "page": 6,
+      "title": "Réglage des alarmes",
+      "en_title": "Alarm settings",
       "en": [
         "It is important to set the pressure alarms in the first instance, as the delivery of breath will be terminated below the level of pressure alarm set. If the high pressure is too low, this would lead to insufficient delivery of the target breath.",
         "Set high pressure at: 35cmH20",
@@ -67,7 +76,10 @@
       ]
     },
     {
-      "id": "vcv", "page": 9, "title": "Réglages de départ en VCV(A) et surveillance", "en_title": "Settings for VCV(A)",
+      "id": "vcv",
+      "page": 9,
+      "title": "Réglages de départ en VCV(A) et surveillance",
+      "en_title": "Settings for VCV(A)",
       "en": [
         "Start the ventilator with the following settings:",
         "Tidal Volume 6-8ml/kg (approx 400ml in the average adult)",
@@ -100,7 +112,10 @@
       ]
     },
     {
-      "id": "simv", "page": 12, "title": "Réglages de départ en VCV-SIMV (sevrage)", "en_title": "Settings for VCV-SIMV",
+      "id": "simv",
+      "page": 12,
+      "title": "Réglages de départ en VCV-SIMV (sevrage)",
+      "en_title": "Settings for VCV-SIMV",
       "en": [
         "Start the ventilator with the following settings:",
         "Mandatory Breathing Settings",
@@ -131,7 +146,10 @@
       ]
     },
     {
-      "id": "vni", "page": 15, "title": "VNI et CPAP : masque et circuit", "en_title": "Non-invasive ventilation / CPAP",
+      "id": "vni",
+      "page": 15,
+      "title": "VNI et CPAP : masque et circuit",
+      "en_title": "Non-invasive ventilation / CPAP",
       "en": [
         "Both of these require a special facemask to work properly. There are nasal and helmet alternatives as well, which are not available in HVMM. Well-sealed facemasks come in two forms: vented and non-vented. As a simple rule, leakage valve and active exhalation valve circuits need non-vented facemasks to work properly, and simple single limb circuits need vented facemasks to allow air to escape.",
         "For the Vivo 50 machine, CPAP can only be used with the leakage valve circuit. NIV can be used with either circuit. A non-vent facemask is ideal with both circuits.",
@@ -150,7 +168,10 @@
       ]
     },
     {
-      "id": "rapide", "page": 16, "title": "Guide de mise en route rapide", "en_title": "Quick setup guide",
+      "id": "rapide",
+      "page": 16,
+      "title": "Guide de mise en route rapide",
+      "en_title": "Quick setup guide",
       "en": [
         "1. Switch on the Vivo 50 main power using the on/off switch on the left side panel.",
         "2. Press the start/stop button on the front panel until the progress bar is filled.",
@@ -178,7 +199,9 @@
     }
   ],
   "inconsistencies": [
-    "Interrupteur ON/OFF : « côté droit » (p.4) mais « panneau latéral gauche » (p.16).",
-    "VNI : « avec l'un ou l'autre circuit » (p.15) mais « circuit à valve expiratoire active pour la VNI » (p.16)."
+    "Interrupteur ON/OFF : « côté droit » (p.4) mais « panneau latéral gauche » (p.16) : à vérifier sur l'appareil."
+  ],
+  "notes": [
+    "VNI : l'appareil accepte les deux circuits (p.15) ; le guide rapide de l'hôpital demande le circuit à valve expiratoire pour la VNI (p.16). La CPAP se fait toujours avec le circuit à fuite."
   ]
 }

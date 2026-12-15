@@ -65,7 +65,7 @@
       "title": "Type de circuit",
       "what": "Deux circuits : le circuit à valve de fuite (« Leakage ») et le circuit à valve expiratoire active (« Exhalation Valve »). La CPAP se fait avec le circuit à fuite ; un patient intubé ou trachéotomisé est ventilé avec le circuit à valve expiratoire.",
       "steps": [
-        "Reconnaître le circuit : le circuit « Exhalation Valve » a une valve près du patient et un petit tuyau qui la relie à l'appareil. Le circuit « Leakage » a une valve de fuite, sans ce petit tuyau.",
+        "Reconnaître le circuit (photos du protocole de l'hôpital, p.5) : le circuit « Leakage » est un tuyau simple qui finit par un embout violet avec un petit orifice de fuite : c'est par là que sort l'air expiré. Le circuit « Exhalation Valve » a une valve ronde grise près du patient, avec de petits tuyaux fins qui reviennent à l'appareil.",
         "« Others » → « Patient Circuit » : « Leakage » ou « Exhalation Valve ». Le changement n'est possible qu'en veille.",
         "Pour passer de la CPAP à la ventilation invasive (ou l'inverse) : éteindre complètement l'appareil, monter le nouveau circuit, puis refaire le test avant utilisation (« Others » → « Pre-use Test »). Le test doit reconnaître le circuit monté.",
         "Avec ces deux circuits, utiliser un masque NON ventilé (voir la fiche « Masque ventilé ou non ventilé »)."
@@ -74,7 +74,8 @@
         "Garder le réglage « Leakage » pour un patient intubé ou trachéotomisé : les volumes affichés et les alarmes sont faux.",
         "Réglage « Patient Circuit » différent du circuit monté.",
         "Changer de circuit sans refaire le test avant utilisation.",
-        "Utiliser un circuit simple sans valve avec un masque non ventilé : l'air expiré n'a aucune sortie, le patient réinhale son CO2. DANGER."
+        "Utiliser un circuit simple sans valve avec un masque non ventilé : l'air expiré n'a aucune sortie, le patient réinhale son CO2. DANGER.",
+        "Couvrir l'orifice de fuite de l'embout violet (drap, oreiller) : l'air expiré ne sort plus."
       ],
       "start": "Avant de brancher : regarder le circuit monté sur l'appareil, puis le réglage « Patient Circuit ». Les deux doivent être pareils."
     },

@@ -52,6 +52,7 @@ if (vent) {
     out += `\n#### HVMM ventilation protocol (\`${edition().files.ventProtocole}\`): original transcribed, French translation by Claude\n\n`;
     for (const x of vent.protocole.sections) out += `- [ ] **${x.title}** (p.${x.page}, ${x.en_title}):\n${x.en.map((l, i) => `  - ${l}\n    → ${x.fr[i]}`).join('\n')}\n`;
     out += `- [ ] **Inconsistencies in the protocol, to settle:** ${vent.protocole.inconsistencies.join(' / ')}\n`;
+    out += `- [ ] **Notes added by Claude on the protocol page:** ${(vent.protocole.notes || []).join(' / ')}\n`;
   }
   for (const x of vent.fiches) out += `- [ ] **${x.title}** (${x.kind}): ${escal(x.what)}${x.start ? ' Départ : ' + escal(x.start) : ''}${x.steps ? ' Étapes : ' + x.steps.map(escal).join(' / ') : ''}${x.mistakes ? ' Erreurs : ' + x.mistakes.join(' / ') : ''}\n`;
 }

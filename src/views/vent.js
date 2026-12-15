@@ -54,7 +54,8 @@ export function ventProtocole() {
     ${P.sections.map((x) => `<section class="proto" id="p-${esc(x.id)}"><h2 class="about-h">${esc(x.title)} <small>p.${x.page}</small></h2>
       <ul class="proto-l">${x.fr.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>
       <details class="proto-en"><summary>${esc(t('vent.protocole.original'))} : ${esc(x.en_title)}</summary><ul class="proto-l">${x.en.map((l) => `<li>${esc(l)}</li>`).join('')}</ul></details>
-    </section>`).join('')}`;
+    </section>`).join('')}
+    ${[...(P.notes || []), ...(P.inconsistencies || [])].map((n) => `<p class="note">${esc(n)}</p>`).join('')}`;
 }
 
 // ---------- the Fiches ----------
