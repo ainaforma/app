@@ -560,8 +560,8 @@
    "source": "HVMM, « Anaesthesia (II) PAACS » (oct. 22), diapositives salle de réveil et HDU",
    "translated": true,
    "fixes": [
-    "« < 0.5mg/kg/hr » (diurèse) lu comme « < 0.5ml/kg/hr » : à confirmer.",
-    "« Calcium glucose 10% » lu comme gluconate de calcium 10 % : à confirmer."
+    "Diurèse « < 0.5mg/kg/hr » corrigé en « < 0.5ml/kg/hr » (confirmé).",
+    "« Calcium glucose 10% » corrigé en « Calcium gluconate 10% » (confirmé)."
    ],
    "sections": [
     {
@@ -631,7 +631,7 @@
       "Be aware of potassium in RL if hyperkalaemic",
       "Stop nephrotoxics – ibuprofen, captopril/lisinopril",
       "Adjust drugs influenced by renal elimination: Gentamicin – but ok with low prophylactic doses. Morphine",
-      "Renal urine output monitoring: < 0.5mg/kg/hr > 6 hours"
+      "Renal urine output monitoring: < 0.5ml/kg/hr > 6 hours"
      ],
      "fr": [
       "Le rein autour de l'opération : sepsis, hypovolémie, nécrose tubulaire aiguë, bilharziose non diagnostiquée (hydronéphrose), médicaments néphrotoxiques donnés sans y penser",
@@ -653,7 +653,7 @@
       "Risk of fatal arrhythmia",
       "Diagnose – potassium, and 3 lead ECG on HDU – widening QRS",
       "Treatment – Treat the cause – postrenal – relieve obstruction, nephrostomy etc",
-      "Calcium glucose 10% over 5 minutes to stabilise heart (duration 1h)",
+      "Calcium gluconate 10% over 5 minutes to stabilise heart (duration 1h)",
       "Insulin/glucose – 10 units of insulin in 500ml of 10% glucose over 30min (duration 6h)",
       "Nebulised salbutamol – 10mg",
       "Furosemide IV",

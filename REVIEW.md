@@ -854,7 +854,7 @@ Check against the operating manual (doc. 004970/005003) or a real device. Ranges
     → En résumé, en salle de réveil : penser à la douleur, aux nausées et vomissements, à la température
 #### Liquides, rein et potassium (HDU) (HVMM, « Anaesthesia (II) PAACS » (oct. 22), diapositives salle de réveil et HDU): French translation by Claude
 
-- [ ] **Fixes:** « < 0.5mg/kg/hr » (diurèse) lu comme « < 0.5ml/kg/hr » : à confirmer. / « Calcium glucose 10% » lu comme gluconate de calcium 10 % : à confirmer.
+- [ ] **Fixes:** Diurèse « < 0.5mg/kg/hr » corrigé en « < 0.5ml/kg/hr » (confirmé). / « Calcium glucose 10% » corrigé en « Calcium gluconate 10% » (confirmé).
 - [ ] **Liquides : les principes** (Fluids):
   - Too little is bad. Too much is also bad
     → Trop peu, c'est mauvais. Trop, c'est aussi mauvais
@@ -910,7 +910,7 @@ Check against the operating manual (doc. 004970/005003) or a real device. Ranges
     → Arrêter les néphrotoxiques : ibuprofène, captopril/lisinopril
   - Adjust drugs influenced by renal elimination: Gentamicin – but ok with low prophylactic doses. Morphine
     → Adapter les médicaments éliminés par le rein : gentamicine (mais les faibles doses de prophylaxie vont), morphine
-  - Renal urine output monitoring: < 0.5mg/kg/hr > 6 hours
+  - Renal urine output monitoring: < 0.5ml/kg/hr > 6 hours
     → Surveiller la diurèse : < 0,5 ml/kg/h pendant > 6 heures
 - [ ] **Hyperkaliémie** (Hyperkalemia):
   - Risk of fatal arrhythmia
@@ -919,7 +919,7 @@ Check against the operating manual (doc. 004970/005003) or a real device. Ranges
     → Diagnostic : kaliémie, et ECG 3 dérivations en HDU (QRS qui s'élargit)
   - Treatment – Treat the cause – postrenal – relieve obstruction, nephrostomy etc
     → Traitement : traiter la cause ; post-rénale → lever l'obstacle, néphrostomie, etc.
-  - Calcium glucose 10% over 5 minutes to stabilise heart (duration 1h)
+  - Calcium gluconate 10% over 5 minutes to stabilise heart (duration 1h)
     → Gluconate de calcium 10 % en 5 minutes pour protéger le cœur (effet 1 h)
   - Insulin/glucose – 10 units of insulin in 500ml of 10% glucose over 30min (duration 6h)
     → Insuline/glucose : 10 unités d'insuline dans 500 ml de glucosé 10 % en 30 min (effet 6 h)
