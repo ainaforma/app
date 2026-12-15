@@ -78,11 +78,13 @@ Reset to Basic Settings. Vivo 65 (also at HVMM): same layout plus Patient Mode [
 changes; everything around it (hints under the screen, help, patient panel, Fiches) is French. Each Fiche gives the
 English words to look for ("À l'écran"). English words not seen on a photo are listed in REVIEW.md to check.
 
-**Circuits and masks (Joel, Dec 2026):** HVMM has leakage and exhalation-valve circuits. The expired air must
-always have a way out: leakage circuit → vented mask or leak port; exhalation-valve circuit → non-vented mask.
-Simulated: the patient panel's mask/port button; no exit → CO2 rebreathed (model.rebreathFrac) and the
-Rebreathing alarm (to verify). The ICU intubation protocol (HVMM, 5 Dec 2023) with the Breas set-up is still to be
-added once the file is in sources/.
+**Circuits and masks (HVMM ITU ventilation protocol, 5/12/23, p.5 and p.15):** HVMM has a leakage valve circuit (CPAP)
+and an active exhalation valve circuit (intubated patients); both take a NON-vented mask. A simple single-limb circuit
+with no valve needs a vented mask. Simulated: the patient panel's "Circuit monté" (leak / valve / simple) and "Masque"
+(vented or not); a simple circuit with a non-vented mask → CO2 rebreathed (model.rebreathFrac) and the Rebreathing
+alarm (to verify); a vented mask on the hospital's circuits is an extra leak; the Pre-use Test (simplified) says
+whether the fitted circuit matches "Patient Circuit". The protocol's set-up sections are transcribed in
+content/sites/mandritsara/ventilateur/protocole.json (English original + French translation to check).
 
 **Still open**
 - Not found in the manual pages read: low MV, high rate, apnoea, high leak alarms; L/min per trigger step; ms per rise

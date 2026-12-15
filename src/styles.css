@@ -414,3 +414,8 @@ h1.page{font:700 26px/1.1 var(--cond);text-transform:uppercase;letter-spacing:.0
 .t-light .vnavfield span{color:#0d2233}
 .t-light .vnavfield span.on{background:#1f4f8f;color:#fff}
 .t-light .vlist li.vbtn span{color:#0d2233}
+.proto-l{margin:4px 0 8px;padding-left:20px}
+.proto-l li{margin:3px 0}
+.proto-en summary{cursor:pointer;color:#555;font-size:14px}
+.proto-en .proto-l{color:#444;font-size:14px}
+.about-h small{font-weight:400;color:#777}

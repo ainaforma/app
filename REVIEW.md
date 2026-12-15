@@ -471,12 +471,147 @@ Check against the operating manual (doc. 004970/005003) or a real device. Ranges
 
 #### Fiches (`content/core/ventilateur/fiches.json`): all text written by Claude
 
+
+#### HVMM ventilation protocol (`content/sites/mandritsara/ventilateur/protocole.json`): original transcribed, French translation by Claude
+
+- [ ] **Préparer le ventilateur (patient intubé)** (p.4, Ventilator set-up checks):
+  - 1) Attach the exhalation valve circuit, including oxygen tubing between the valve and the machine (see picture)
+    → 1) Monter le circuit à valve expiratoire, avec le tuyau (de commande) entre la valve et l'appareil (voir l'image).
+  - 2) Attach 10L/min oxygen to the oxygen input and turn oxygen machine on
+    → 2) Brancher l'oxygène à 10 L/min sur l'entrée d'oxygène et allumer le concentrateur.
+  - 3) Turn ventilator on (the “ON/OFF” button is located on the right side of the ventilator) Make sure the ventilator is in “Clinical Mode”. “VENTILATOR STANDBY” will appear at the top of the screen. If not, switch to clinical mode by pressing simultaneously on “-“ and “+” keys located on the right side of the monitoring screen for a few seconds.
+    → 3) Allumer le ventilateur (le bouton « ON/OFF » est sur le côté droit de l'appareil). Vérifier que le ventilateur est en mode clinique (« Clinical ») : « VENTILATOR STANDBY » s'affiche en haut de l'écran. Sinon, passer en mode clinique en appuyant en même temps sur les touches « − » et « + », à droite de l'écran, pendant quelques secondes.
+  - 4) Perform Pre-check
+    → 4) Faire le test avant utilisation (« Pre-use Test »).
+  - a. Machine should recognise an “exhalation valve circuit”
+    → a. L'appareil doit reconnaître un circuit à valve expiratoire (« Exhalation Valve »).
+  - 5) Basic Starting set-up for ventilator in an average 60kg patient is as follows (see photo)
+    → 5) Réglages de départ pour un patient moyen de 60 kg (voir la photo) :
+  - a. Ventilation mode: Volume
+    → a. Ventilation Mode : Volume
+  - b. Breathing mode: Assist/Control
+    → b. Breath Mode : Assist/Control
+  - c. Tidal volume: 500ml
+    → c. Volume courant (« Tidal Volume ») : 500 ml
+  - d. PEEP: 5cmH2O
+    → d. PEEP : 5 cmH2O
+  - e. Breath rate: 12 breaths/min
+    → e. Fréquence (« Breath Rate ») : 12/min
+  - f. Inspiratory time: 1.6 seconds
+    → f. Temps inspiratoire (« Insp. Time ») : 1,6 s
+  - g. IE ratio: 1:2
+    → g. Rapport I:E : 1:2
+  - 6) Perform all this set-up before intubation if time allows, and leave machine turned on
+    → 6) Si le temps le permet, tout préparer avant l'intubation et laisser l'appareil allumé.
+- [ ] **Types de circuit** (p.5, Types of Circuit):
+  - Leakage valve circuit / Active exhalation valve circuit
+    → Circuit à valve de fuite (« Leakage ») / circuit à valve expiratoire active (« Exhalation Valve »).
+  - A leakage circuit needs to be used for CPAP.
+    → La CPAP se fait avec un circuit à fuite.
+  - For ventilation of intubated patients, use an exhalation valve circuit.
+    → Pour ventiler un patient intubé, utiliser un circuit à valve expiratoire.
+  - If changing between CPAP and invasive ventilation, the machine needs to be turned fully off and a pre-check with the new circuit attached needs to be performed.
+    → Pour passer de la CPAP à la ventilation invasive (ou l'inverse), éteindre complètement l'appareil, monter le nouveau circuit et refaire le test avant utilisation.
+- [ ] **Réglage des alarmes** (p.6, Alarm settings):
+  - It is important to set the pressure alarms in the first instance, as the delivery of breath will be terminated below the level of pressure alarm set. If the high pressure is too low, this would lead to insufficient delivery of the target breath.
+    → Régler d'abord les alarmes de pression : l'insufflation s'arrête dès que la pression atteint la limite de l'alarme de pression haute. Si cette limite est trop basse, le patient ne reçoit pas tout le volume ou toute la pression prévus.
+  - Set high pressure at: 35cmH20
+    → Pression haute (« High Pressure ») : 35 cmH2O
+  - Low pressure at: 10cmH20
+    → Pression basse (« Low Pressure ») : 10 cmH2O
+- [ ] **Réglages de départ en VCV(A) et surveillance** (p.9, Settings for VCV(A)):
+  - Start the ventilator with the following settings:
+    → Démarrer le ventilateur avec ces réglages :
+  - Tidal Volume 6-8ml/kg (approx 400ml in the average adult)
+    → « Tidal Volume » : 6–8 ml/kg (environ 400 ml chez l'adulte moyen)
+  - PEEP 5.0 cmH2O
+    → « PEEP » : 5,0 cmH2O
+  - breath rate 12 bpm
+    → « Breath Rate » : 12/min
+  - Insp. Time 1.6 s
+    → « Insp. Time » : 1,6 s
+  - I:E ratio 1:2
+    → Rapport I:E : 1:2
+  - Rise Time 3
+    → « Rise Time » : 3
+  - Insp. Trigger 2
+    → « Insp. Trigger » : 2
+  - After starting the ventilator, It is important to monitor the following parameters and their targets:
+    → Après le démarrage, surveiller ces valeurs et leurs cibles :
+  - 1. Oxygen saturation (Sp02): 92-96% (88-92% if dependence on a hypoxic drive such as in advanced COPD is suspected)
+    → 1. Saturation (SpO2) : 92–96 % (88–92 % si on suspecte une dépendance à l'hypoxie, comme dans la BPCO avancée)
+  - 2. End Tidal Carbon Dioxide (EtC02): 4.7 – 6 kPa OR 35-45mmHg (higher targets are permitted in permissive hypercapnia.
+    → 2. CO2 expiré (EtCO2) : 4,7–6 kPa ou 35–45 mmHg (des cibles plus hautes sont permises en hypercapnie permissive)
+  - 3. Tidal Volume: 6-8ml/kg (240-480ml range for the average adult)
+    → 3. Volume courant : 6–8 ml/kg (240–480 ml chez l'adulte moyen)
+  - 4. Peak inspiratory pressure: 30cmH20
+    → 4. Pression de pointe : 30 cmH2O
+- [ ] **Réglages de départ en VCV-SIMV (sevrage)** (p.12, Settings for VCV-SIMV):
+  - Start the ventilator with the following settings:
+    → Démarrer le ventilateur avec ces réglages :
+  - Mandatory Breathing Settings
+    → Cycles imposés
+  - Insp. Volume 6-8ml/kg (approx 400ml in the average adult)
+    → « Insp. Volume » : 6–8 ml/kg (environ 400 ml chez l'adulte moyen)
+  - PEEP 5.0 cmH2O
+    → « PEEP » : 5,0 cmH2O
+  - SIMV rate 12 bpm
+    → « SIMV Rate » : 12/min
+  - Insp. Time 1.6 s
+    → « Insp. Time » : 1,6 s
+  - I:E ratio 1:2
+    → Rapport I:E : 1:2
+  - Rise Time 3
+    → « Rise Time » : 3
+  - Insp. Trigger 2
+    → « Insp. Trigger » : 2
+  - Support Breath Settings
+    → Cycles aidés
+  - Sup. Pressure 15 cmH20
+    → « Sup. Pressure » : 15 cmH2O
+  - Exp. Trigger 3
+    → « Exp. Trigger » : 3
+- [ ] **VNI et CPAP : masque et circuit** (p.15, Non-invasive ventilation / CPAP):
+  - Both of these require a special facemask to work properly. There are nasal and helmet alternatives as well, which are not available in HVMM. Well-sealed facemasks come in two forms: vented and non-vented. As a simple rule, leakage valve and active exhalation valve circuits need non-vented facemasks to work properly, and simple single limb circuits need vented facemasks to allow air to escape.
+    → Les deux demandent un masque facial adapté. Les masques nasaux et les casques n'existent pas à l'HVMM. Les masques étanches sont de deux sortes : ventilés (avec orifices) et non ventilés. Règle simple : les circuits à valve de fuite et à valve expiratoire active demandent un masque NON ventilé ; les circuits simples à une branche (sans valve) demandent un masque ventilé, pour que l'air puisse sortir.
+  - For the Vivo 50 machine, CPAP can only be used with the leakage valve circuit. NIV can be used with either circuit. A non-vent facemask is ideal with both circuits.
+    → Sur le Vivo 50, la CPAP ne se fait qu'avec le circuit à valve de fuite. La VNI peut se faire avec l'un ou l'autre circuit. Un masque non ventilé est l'idéal avec les deux circuits.
+  - CPAP pressure settings can range from 5 to 12 cmH20.
+    → Pression de CPAP : de 5 à 12 cmH2O.
+  - NIV pressure settings can range from 8-20 cmH20 for inspiratory pressure and 5-10 cmH20 for expiratory pressure. Bear in mind that the inspiratory pressure for the Vivo 50 refers to the total peak inspiratory pressure rather than the difference between inspiratory and expiratory pressure.
+    → VNI : pression inspiratoire de 8 à 20 cmH2O, pression expiratoire de 5 à 10 cmH2O. Attention : sur le Vivo 50, la pression inspiratoire (« Insp. Pressure ») est la pression de pointe totale, pas la différence entre pression inspiratoire et expiratoire.
+  - Select: Ventilation mode: Pressure; Breath mode: assist/control; Inspiratory pressure: 8-20cmH20; Expiratory pressure: 5-10cmH20
+    → Choisir : « Ventilation Mode » Pressure ; « Breath Mode » Assist/Control ; « Insp. Pressure » 8–20 cmH2O ; pression expiratoire (« PEEP ») 5–10 cmH2O.
+  - Application of the facemask requires care and patience in order to improve patient tolerance. Start with the lowest pressure setting and place it near the patient’s face. Once the patient is used to the sensation, the mask can be held tightly onto the face unstrapped first, then finally strapped firmly and pressure built up incrementally.
+    → Poser le masque demande du soin et de la patience pour qu'il soit bien toléré. Commencer avec la pression la plus basse et approcher le masque du visage. Quand le patient est habitué, tenir le masque fermement sur le visage sans les sangles, puis le sangler fermement et monter la pression par paliers.
+- [ ] **Guide de mise en route rapide** (p.16, Quick setup guide):
+  - 1. Switch on the Vivo 50 main power using the on/off switch on the left side panel.
+    → 1. Allumer le Vivo 50 avec l'interrupteur marche/arrêt du panneau latéral gauche.
+  - 2. Press the start/stop button on the front panel until the progress bar is filled.
+    → 2. Appuyer sur le bouton Start/Stop, sur la face avant, jusqu'à ce que la barre de progression soit pleine.
+  - 3. Connect the oxygen
+    → 3. Brancher l'oxygène.
+  - 4. Set up the correct circuit – leakage valve circuit for CPAP. Active exhalation valve circuit for NIV / IPPV.
+    → 4. Monter le bon circuit : circuit à valve de fuite pour la CPAP, circuit à valve expiratoire active pour la VNI et la ventilation invasive.
+  - 5. Run the pre-use test
+    → 5. Faire le test avant utilisation (« Pre-use Test »).
+  - 6. Adjust the pressure alarm settings: High pressure: 35cmH20; Low pressure: 10cmH20
+    → 6. Régler les alarmes de pression : « High Pressure » 35 cmH2O ; « Low Pressure » 10 cmH2O.
+  - 7. Set the ventilation parameter settings.
+    → 7. Régler les paramètres de ventilation.
+  - For mechanical ventilation, start with VCV(A): Tidal Volume 6-8ml/kg (approx 400ml in the average adult); PEEP 5.0 cmH2O; breath rate 12 bpm; Insp. Time 1.6 s; I:E ratio 1:2; Rise Time 3; Insp. Trigger 2
+    → Ventilation invasive : commencer en VCV(A) : « Tidal Volume » 6–8 ml/kg (environ 400 ml chez l'adulte moyen) ; « PEEP » 5,0 cmH2O ; « Breath Rate » 12/min ; « Insp. Time » 1,6 s ; I:E 1:2 ; « Rise Time » 3 ; « Insp. Trigger » 2.
+  - For NIV: Ventilation mode: Pressure; Breath mode: assist/control; Inspiratory pressure: 8-20cmH20; Expiratory pressure: 5-10cmH20
+    → VNI : « Ventilation Mode » Pressure ; « Breath Mode » Assist/Control ; « Insp. Pressure » 8–20 cmH2O ; pression expiratoire 5–10 cmH2O.
+  - For CPAP: Pressure: 5-12cmH20
+    → CPAP : pression 5–12 cmH2O.
+- [ ] **Inconsistencies in the protocol, to settle:** Interrupteur ON/OFF : « côté droit » (p.4) mais « panneau latéral gauche » (p.16). / VNI : « avec l'un ou l'autre circuit » (p.15) mais « circuit à valve expiratoire active pour la VNI » (p.16).
 - [ ] **Regarder le patient d'abord** (geste): Devant toute alarme ou tout changement, le patient passe avant l'appareil. Étapes : Regarder d'abord le patient : conscience, couleur, mouvements du thorax, SpO2 sur le moniteur patient. / Puis l'interface : masque bien posé, canule en place et perméable. / Puis le circuit : branché, pas plié, pas d'eau dedans. / Enfin l'appareil : mode, réglages, limites d'alarme. / Patient demi-assis s'il le tolère : il respire mieux. / Si le patient va mal : ventiler au ballon avec de l'oxygène et appeler le médecin responsable du patient.
 - [ ] **Allumer et démarrer** (geste): Le ventilateur s'allume par le bouton latéral, puis démarre la ventilation quand on maintient Start/Stop. Étapes : Appuyer sur le bouton latéral : l'appareil s'allume en veille. / Sur un vrai appareil : faire le test avant utilisation (non simulé ici). / Vérifier le circuit (« Others » → « Patient Circuit »), le mode (« Mode ») et les réglages (« Setup ») selon la prescription. / Régler les alarmes (« Alarm »). / Brancher le patient, puis maintenir Start/Stop jusqu'à ce que la barre soit pleine. Erreurs : Démarrer avant d'avoir vérifié les réglages laissés par le patient précédent. / Oublier de changer de circuit entre un patient au masque et un patient trachéotomisé.
 - [ ] **Arrêter et éteindre** (geste): L'arrêt demande deux gestes, pour éviter un arrêt par erreur. Étapes : Maintenir Start/Stop jusqu'à ce que la barre soit pleine. / Dans les 10 secondes, appuyer sur le bouton latéral pour confirmer l'arrêt. / L'appareil repasse en veille. Appuyer encore sur le bouton latéral pour l'éteindre. Erreurs : Débrancher le patient avant d'avoir arrêté : l'alarme de pression basse se déclenche.
 - [ ] **Mode domicile** (geste): En mode domicile, les réglages sont verrouillés : le patient ou la famille ne peut pas les changer par erreur. Étapes : « Mode » → « Device Mode » → « Home », puis confirmer avec le bouton « Yes ». / Pour revenir en mode clinique : maintenir − et + ensemble jusqu'à ce que la barre soit pleine. Erreurs : Laisser l'appareil en mode clinique quand le patient retourne dans le service ou chez lui.
-- [ ] **Type de circuit** (geste): Circuit à fuite : masque, VNI et CPAP, avec un orifice de fuite. Circuit à valve expiratoire : trachéotomie, ventilation invasive. Départ : Avant de brancher : regarder le circuit monté sur l'appareil, puis le réglage « Patient Circuit ». Les deux doivent être pareils. Étapes : Reconnaître le circuit : le circuit « Exhalation Valve » a une valve expiratoire près du patient et un petit tuyau de commande qui revient à l'appareil. Le circuit « Leakage » n'a pas de valve. / « Others » → « Patient Circuit » : « Leakage » (circuit à fuite) ou « Exhalation Valve » (valve expiratoire). Le changement n'est possible qu'en veille. / Le circuit choisi doit être celui monté sur l'appareil. / L'air expiré doit toujours pouvoir sortir. Circuit « Leakage » : masque ventilé (avec orifices) ou port de fuite. Circuit « Exhalation Valve » : c'est la valve qui laisse sortir l'air ; masque non ventilé. / Après un changement de circuit, faire le test avant utilisation (« Others » → « Pre-use Test »). Erreurs : Garder le réglage « circuit à fuite » pour un patient trachéotomisé : les volumes affichés et les alarmes sont faux. / Circuit « Leakage » avec un masque non ventilé et sans port de fuite : l'air expiré n'a pas de sortie, le patient réinhale son CO2. DANGER. / Réglage « Patient Circuit » différent du circuit monté.
-- [ ] **Masque ventilé ou non ventilé** (geste): Un masque ventilé a de petits orifices (sur la coque ou le coude) par où sort l'air expiré. Un masque non ventilé n'en a pas. Le bon masque dépend du circuit. Départ : Regarder le masque : y a-t-il des orifices ? Lire l'étiquette du masque ou du coude (« vented », « non-vented », « NV »). Étapes : Circuit « Leakage » : masque ventilé, ou masque non ventilé avec un port de fuite entre le masque et le circuit. / Circuit « Exhalation Valve » : masque non ventilé. / Vérifier que les orifices ne sont pas bouchés (drap, oreiller, pansement). / Dans le simulateur : le bouton « Masque » du patient change le type de masque. Essayez un masque non ventilé sur le circuit « Leakage » et regardez ce qui se passe. Erreurs : Masque non ventilé sur un circuit « Leakage » sans port de fuite : réinhalation du CO2, le patient devient somnolent et s'épuise. Alarme « Rebreathing ». / Masque ventilé sur un circuit « Exhalation Valve » : fuite en plus, volumes faux, alarmes de fuite. / Changer de masque sans regarder le circuit.
+- [ ] **Type de circuit** (geste): Deux circuits : le circuit à valve de fuite (« Leakage ») et le circuit à valve expiratoire active (« Exhalation Valve »). La CPAP se fait avec le circuit à fuite ; un patient intubé ou trachéotomisé est ventilé avec le circuit à valve expiratoire. Départ : Avant de brancher : regarder le circuit monté sur l'appareil, puis le réglage « Patient Circuit ». Les deux doivent être pareils. Étapes : Reconnaître le circuit : le circuit « Exhalation Valve » a une valve près du patient et un petit tuyau qui la relie à l'appareil. Le circuit « Leakage » a une valve de fuite, sans ce petit tuyau. / « Others » → « Patient Circuit » : « Leakage » ou « Exhalation Valve ». Le changement n'est possible qu'en veille. / Pour passer de la CPAP à la ventilation invasive (ou l'inverse) : éteindre complètement l'appareil, monter le nouveau circuit, puis refaire le test avant utilisation (« Others » → « Pre-use Test »). Le test doit reconnaître le circuit monté. / Avec ces deux circuits, utiliser un masque NON ventilé (voir la fiche « Masque ventilé ou non ventilé »). Erreurs : Garder le réglage « Leakage » pour un patient intubé ou trachéotomisé : les volumes affichés et les alarmes sont faux. / Réglage « Patient Circuit » différent du circuit monté. / Changer de circuit sans refaire le test avant utilisation. / Utiliser un circuit simple sans valve avec un masque non ventilé : l'air expiré n'a aucune sortie, le patient réinhale son CO2. DANGER.
+- [ ] **Masque ventilé ou non ventilé** (geste): Un masque ventilé a de petits orifices (sur la coque ou le coude) par où sort l'air expiré. Un masque non ventilé n'en a pas. À l'HVMM, avec le circuit à valve de fuite et le circuit à valve expiratoire, on utilise un masque NON ventilé : c'est la valve du circuit qui laisse sortir l'air. Départ : Regarder le masque : y a-t-il des orifices ? Lire l'étiquette du masque ou du coude (« vented », « non-vented », « NV »). Puis regarder le circuit : a-t-il une valve ? Étapes : Circuit à valve de fuite (« Leakage ») ou à valve expiratoire (« Exhalation Valve ») : masque non ventilé. / Circuit simple à une branche, sans valve (celui d'autres appareils) : il faut un masque ventilé, sinon l'air expiré ne sort pas. / Il doit toujours y avoir une sortie pour l'air expiré : la valve du circuit, ou les orifices du masque. / Dans le simulateur : les boutons « Circuit monté » et « Masque » du patient. Essayez un circuit simple avec un masque non ventilé, et regardez ce qui se passe. Erreurs : Masque non ventilé sur un circuit simple sans valve : aucune sortie pour l'air expiré, réinhalation du CO2, le patient devient somnolent et s'épuise. DANGER. / Masque ventilé sur le circuit à fuite ou à valve expiratoire : fuite en plus, volumes faux, alarmes de fuite. / Boucher les orifices d'un masque ventilé (drap, oreiller, pansement).
 - [ ] **Pause audio des alarmes** (geste): Le bouton de pause audio (cloche barrée) coupe le son des alarmes pendant 60 secondes. L'alarme reste affichée. Étapes : Appuyer sur la pause pour travailler au calme. / Regarder le patient, corriger la cause. / Si l'alarme revient, chercher encore la cause. Erreurs : Mettre en pause et partir. / Changer la limite d'alarme pour faire taire une alarme.
 - [ ] **CPAP** (reglage): Une pression positive continue, la même à l'inspiration et à l'expiration. Elle ouvre les alvéoles fermées et améliore l'oxygénation. Le patient respire seul : elle n'aide pas à éliminer le CO2. Départ : Souvent 5 à 10 cmH2O, selon la prescription, à augmenter par paliers de 1 à 2 cmH2O selon la SpO2. Erreurs : Choisir la CPAP pour un patient qui respire trop peu (somnolent, hypercapnique) : il lui faut une aide inspiratoire. / Un masque qui fuit : la pression n'est pas maintenue.
 - [ ] **P insp (aide ou pression inspiratoire)** (reglage): La pression envoyée à chaque inspiration. La différence P insp − PEEP fait le volume courant. Départ : En VNI pour hypercapnie, la P insp est souvent montée vers 20 cmH2O en 10 à 30 minutes, selon la prescription. Erreurs : Trop basse : petits volumes, le CO2 ne baisse pas. / Trop haute : fuites, inconfort, efforts du patient qui ne déclenchent plus de cycle.
@@ -499,4 +634,4 @@ Check against the operating manual (doc. 004970/005003) or a real device. Ranges
 - [ ] **Fréquence haute** (alarme): La fréquence est au-dessus de la limite. Étapes : Regarder d'abord le patient : conscience, couleur, mouvements du thorax, SpO2 sur le moniteur patient. / Le patient est-il en détresse ? / Autodéclenchement (trigger trop sensible, fuite). / Si vous ne trouvez pas la cause ou si le patient va mal : ventiler au ballon avec de l'oxygène et appeler le médecin responsable du patient.
 - [ ] **Apnée** (alarme): Aucun cycle déclenché par le patient pendant le délai réglé. Étapes : Regarder d'abord le patient : conscience, couleur, mouvements du thorax, SpO2 sur le moniteur patient. / Le patient est-il réveillable ? Respire-t-il ? / Trigger trop peu sensible. / Si vous ne trouvez pas la cause ou si le patient va mal : ventiler au ballon avec de l'oxygène et appeler le médecin responsable du patient.
 - [ ] **Fuite importante** (alarme): La fuite non intentionnelle est au-dessus de la limite. Étapes : Regarder d'abord le patient : conscience, couleur, mouvements du thorax, SpO2 sur le moniteur patient. / Masque mal posé ou mal serré : repositionner. / Bouche ouverte sous masque nasal. / Circuit percé ou mal branché. / Si vous ne trouvez pas la cause ou si le patient va mal : ventiler au ballon avec de l'oxygène et appeler le médecin responsable du patient. Erreurs : Serrer très fort le masque : blessure du nez, inconfort.
-- [ ] **Réinhalation** (alarme): L'appareil ne mesure presque pas de fuite alors que le circuit est « Leakage » : l'air expiré ne sort peut-être pas, et le patient réinhale son CO2. Étapes : Regarder le patient d'abord : conscience, respiration, SpO2. / Chercher la sortie de l'air expiré : masque ventilé ou port de fuite ? Orifices bouchés ? / Vérifier le réglage « Patient Circuit » : il doit être celui du circuit monté. / Si le patient est somnolent, épuisé ou désature : appeler le médecin responsable du patient. Erreurs : Couper le son et repartir sans chercher la cause. / Boucher les orifices du masque pour « réduire la fuite ».
+- [ ] **Réinhalation** (alarme): Le circuit est réglé sur « Leakage » mais l'appareil ne mesure presque pas de fuite : l'air expiré ne sort peut-être pas, et le patient réinhale son CO2. Étapes : Regarder le patient d'abord : conscience, respiration, SpO2. / Chercher la sortie de l'air expiré : la valve de fuite du circuit est-elle là et libre ? Si le circuit n'a pas de valve, le masque est-il ventilé ? / Vérifier le réglage « Patient Circuit » : il doit être celui du circuit monté (faire le test avant utilisation en veille). / Si le patient est somnolent, épuisé ou désature : appeler le médecin responsable du patient. Erreurs : Couper le son et repartir sans chercher la cause. / Boucher la valve de fuite ou les orifices du masque pour « réduire la fuite ».

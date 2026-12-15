@@ -112,6 +112,11 @@ function checkEdition(id) {
       if (!x.id || !x.title || !x.what || !['reglage', 'alarme', 'geste'].includes(x.kind)) err(`${e.files.ventFiches}: fiche ${x.id || '?'} needs id, title, what and kind reglage/alarme/geste`);
       for (const k of x.keys || []) if (!d.settings[k] && !d.alarms[k]) err(`${e.files.ventFiches}: fiche ${x.id} key "${k}" is neither a setting nor an alarm`);
     }
+    // The hospital protocol: each section has the original (en) and a translation (fr), line for line.
+    for (const x of (e.ventilateur.protocole || { sections: [] }).sections) {
+      if (!x.id || !x.title || !x.page || !Array.isArray(x.en) || !Array.isArray(x.fr)) err(`${e.files.ventProtocole}: section ${x.id || '?'} needs id, title, page, en and fr`);
+      else if (x.en.length !== x.fr.length) err(`${e.files.ventProtocole}: section ${x.id}: ${x.en.length} lines in en but ${x.fr.length} in fr`);
+    }
   }
   return { errors, summary: `[${id}] ${e.algorithms.length} algorithms, ${e.scenarios.length} scenarios${e.ventilateur ? `, ventilator (${e.ventilateur.fiches.length} fiches)` : ''}` };
 }

@@ -29,6 +29,7 @@ export function ventIndex() {
     <p class="note">${esc(t('vent.audience'))}</p>
     <div class="idx-list">
       <a class="idx" href="#/ventilateur/libre"><span class="idx-t"><b>${esc(t('vent.free'))}</b><small>${esc(t('vent.free.desc'))}</small></span><span class="idx-s">${esc(t('vent.open'))}</span></a>
+      ${ventilateur.protocole ? `<a class="idx" href="#/ventilateur/protocole"><span class="idx-t"><b>${esc(ventilateur.protocole.title)}</b><small>${esc(t('vent.protocole.desc'))}</small></span><span class="idx-s">${esc(t('vent.open'))}</span></a>` : ''}
       <a class="idx" href="#/ventilateur/fiches"><span class="idx-t"><b>${esc(t('vent.fiches'))}</b><small>${esc(t('vent.fiches.desc'))}</small></span><span class="idx-s">${esc(t('vent.open'))}</span></a>
     </div>
     <h2 class="about-h">${esc(t('vent.about'))}</h2>
@@ -41,6 +42,19 @@ export function ventPatients() {
     <h2 class="about-h">${esc(t('vent.choosePatient'))}</h2>
     <div class="idx-list">${ventilateur.patients.map((p) => `<a class="idx" href="#/ventilateur/libre/${esc(p.id)}">
       <span class="idx-t"><b>${esc(p.label)}</b><small>${esc(t('vent.patientLine', { kg: p.weightKg, iface: p.interface }))}</small></span></a>`).join('')}</div>`;
+}
+
+// ---------- the hospital's protocol (transcribed; translation shown with the original) ----------
+
+export function ventProtocole() {
+  const P = ventilateur && ventilateur.protocole;
+  if (!P) return `<p>${esc(t('notFound'))}</p>`;
+  return `<h1 class="page">${esc(P.title)}</h1>${banner()}
+    <p class="note">${esc(t('vent.protocole.source', { source: P.source }))}</p>
+    ${P.sections.map((x) => `<section class="proto" id="p-${esc(x.id)}"><h2 class="about-h">${esc(x.title)} <small>p.${x.page}</small></h2>
+      <ul class="proto-l">${x.fr.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>
+      <details class="proto-en"><summary>${esc(t('vent.protocole.original'))} : ${esc(x.en_title)}</summary><ul class="proto-l">${x.en.map((l) => `<li>${esc(l)}</li>`).join('')}</ul></details>
+    </section>`).join('')}`;
 }
 
 // ---------- the Fiches ----------
@@ -355,7 +369,8 @@ export function mountVent(root, patientId) {
         <span class="vo2">O2 <button type="button" class="btn" data-pat="o2-" aria-label="${esc(t('vent.o2less'))}">−</button><b id="vp-o2"></b><button type="button" class="btn" data-pat="o2+" aria-label="${esc(t('vent.o2more'))}">+</button></span>
         ${isTrach ? `<button type="button" class="btn" data-pat="suction">${esc(t('vent.suction'))}</button>`
           : `<button type="button" class="btn" data-pat="mask">${esc(t('vent.reposition'))}</button>`}
-        <button type="button" class="btn" data-pat="port" id="vp-port"></button>
+        <button type="button" class="btn" data-pat="mounted" id="vp-mounted"></button>
+        ${isTrach ? '' : `<button type="button" class="btn" data-pat="maskType" id="vp-masktype"></button>`}
         <button type="button" class="btn" data-pat="sit" id="vp-sit"></button>
         <button type="button" class="btn" data-pat="disc" id="vp-disc"></button>
       </div>
@@ -380,8 +395,9 @@ export function mountVent(root, patientId) {
     $('vp-o2').textContent = P.o2Lmin + ' L/min';
     $('vp-disc').textContent = t(P.disconnected ? 'vent.reconnect' : 'vent.disconnect');
     $('vp-sit').textContent = t(P.sitUp ? 'vent.lieDown' : 'vent.sitUp');
-    $('vp-port').textContent = t((isTrach ? 'vent.port.' : 'vent.mask.') + (P.ventPort ? 'on' : 'off'));
-    const holes = root.querySelector('#vp-holes'); if (holes) holes.style.display = P.ventPort ? '' : 'none';
+    $('vp-mounted').textContent = t('vent.mounted.' + P.mounted);
+    const mt = root.querySelector('#vp-masktype'); if (mt) mt.textContent = t(P.maskVented ? 'vent.mask.on' : 'vent.mask.off');
+    const holes = root.querySelector('#vp-holes'); if (holes) holes.style.display = P.maskVented ? '' : 'none';
     const secr = root.querySelector('#vp-secr'); if (secr) secr.style.display = (P.secretions || 0) > 0.2 || (P.tubeBlock || 0) > 0.2 ? '' : 'none';
     const leak = root.querySelector('#vp-leak'); if (leak) leak.style.display = (P.maskLeakK || 0) > 1 ? '' : 'none';
     const say = $('vp-say'); if (patSay && patSay.until < now()) patSay = null; say.textContent = patSay ? patSay.text : '';
@@ -461,7 +477,12 @@ export function mountVent(root, patientId) {
         dev.confirm = { text: t('vent.confirmReset', { mode: dev.mode }), yes: () => { dev.settings[dev.mode] = defaultsFor(device, dev.mode); say('vent.resetDone'); } };
       }
     } else if (pid === 'others') {
-      if (id === 'pretest') return say('vent.pretestNotSimulated');
+      if (id === 'pretest') {
+        // The pre-use test (simplified): in standby, it reports the circuit it finds and whether it matches the setting.
+        if (dev.running) return say('vent.pretest.standby');
+        const m = dev.patient.mounted;
+        return say(m === 'simple' ? 'vent.pretest.simple' : m === dev.circuit ? 'vent.pretest.ok.' + m : 'vent.pretest.mismatch.' + m, 7000);
+      }
       if (id !== 'circuit') return;
       if (dev.home) return say('vent.locked');
       if (dev.running) return say('vent.circuitStandby');
@@ -552,7 +573,12 @@ export function mountVent(root, patientId) {
     if (a === 'disc') dev.patient.disconnected = !dev.patient.disconnected;
     if (a === 'sit') dev.patient.sitUp = !dev.patient.sitUp;
     // Problems the learner causes on purpose, to see the alarms and practise the fix (reposition, suction).
-    if (a === 'port') { dev.patient.ventPort = !dev.patient.ventPort; patMsg((isTrach ? 'vent.port.' : 'vent.mask.') + (dev.patient.ventPort ? 'onMsg' : 'offMsg')); }
+    if (a === 'maskType') { dev.patient.maskVented = !dev.patient.maskVented; patMsg(dev.patient.maskVented ? 'vent.mask.onMsg' : 'vent.mask.offMsg'); }
+    if (a === 'mounted') {
+      const order = ['leak', 'valve', 'simple'];
+      dev.patient.mounted = order[(order.indexOf(dev.patient.mounted) + 1) % order.length];
+      patMsg('vent.mounted.msg.' + dev.patient.mounted);
+    }
     if (a === 'p-leak') { dev.patient.maskLeakK = M.problemLeakK; patMsg('vent.provoked.leak'); }
     if (a === 'p-secr') { dev.patient.secretions = M.problemSecretions; patMsg('vent.provoked.secretions'); }
     if (a === 'p-block') { dev.patient.tubeBlock = M.problemBlock; patMsg('vent.provoked.block'); }

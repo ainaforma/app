@@ -84,7 +84,7 @@ export function loadEdition(siteId = DEFAULT_SITE) {
   const monitor = single(siteId, 'monitor.json');
   const catalogue = single(siteId, 'catalogue.json');
   const vent = { device: single(siteId, 'ventilateur/device.json'), patients: single(siteId, 'ventilateur/patients.json'),
-    fiches: single(siteId, 'ventilateur/fiches.json') };
+    fiches: single(siteId, 'ventilateur/fiches.json'), protocole: single(siteId, 'ventilateur/protocole.json') };
   // The ventilator simulator is offered only in editions whose profile lists a Vivo 50 type ventilator.
   const hasVent = (site.equipment && site.equipment.ventilators || []).includes('vivo50') && vent.device && vent.patients;
   return {
@@ -96,12 +96,13 @@ export function loadEdition(siteId = DEFAULT_SITE) {
     monitor: monitor ? monitor.data : {},
     ventilateur: hasVent ? { device: vent.device.data, patients: vent.patients.data.patients,
       fiches: vent.fiches ? vent.fiches.data.fiches : [],
+      protocole: vent.protocole ? vent.protocole.data : null,   // the hospital's own ventilation protocol, if it has one
       // Which units the simulator offers: the site's ventilators that device.json describes (vivo50, vivo65).
       models: site.equipment.ventilators.filter((v) => vent.device.data.models && vent.device.data.models[v]) } : null,
     catalogue: catalogue ? catalogue.data : { drugGroups: [], ventilators: [], anaesthesiaMachines: [] },
     files: { sections: sections && sections.file, monitor: monitor && monitor.file, catalogue: catalogue && catalogue.file,
       ventDevice: vent.device && vent.device.file, ventPatients: vent.patients && vent.patients.file,
-      ventFiches: vent.fiches && vent.fiches.file }
+      ventFiches: vent.fiches && vent.fiches.file, ventProtocole: vent.protocole && vent.protocole.file }
   };
 }
 

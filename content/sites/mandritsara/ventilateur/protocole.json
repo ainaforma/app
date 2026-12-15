@@ -1,0 +1,184 @@
+{
+  "_note": "Ventilator set-up sections of 'Protocol for Invasive and Non-invasive Ventilation in ITU at HVMM' (updated 5/12/23; private copy in sources/hvmm-icu/). 'en' is the original, word for word (its spelling kept). 'fr' is Claude's translation, to check (REVIEW.md). The intubation drugs, sedation, weaning and extubation sections are not transcribed here.",
+  "title": "Protocole de ventilation en réanimation (HVMM)",
+  "source": "Protocol for Invasive and Non-invasive Ventilation in ITU at HVMM, mis à jour le 5/12/23",
+  "sections": [
+    {
+      "id": "verifications", "page": 4, "title": "Préparer le ventilateur (patient intubé)", "en_title": "Ventilator set-up checks",
+      "en": [
+        "1) Attach the exhalation valve circuit, including oxygen tubing between the valve and the machine (see picture)",
+        "2) Attach 10L/min oxygen to the oxygen input and turn oxygen machine on",
+        "3) Turn ventilator on (the “ON/OFF” button is located on the right side of the ventilator) Make sure the ventilator is in “Clinical Mode”. “VENTILATOR STANDBY” will appear at the top of the screen. If not, switch to clinical mode by pressing simultaneously on “-“ and “+” keys located on the right side of the monitoring screen for a few seconds.",
+        "4) Perform Pre-check",
+        "a. Machine should recognise an “exhalation valve circuit”",
+        "5) Basic Starting set-up for ventilator in an average 60kg patient is as follows (see photo)",
+        "a. Ventilation mode: Volume",
+        "b. Breathing mode: Assist/Control",
+        "c. Tidal volume: 500ml",
+        "d. PEEP: 5cmH2O",
+        "e. Breath rate: 12 breaths/min",
+        "f. Inspiratory time: 1.6 seconds",
+        "g. IE ratio: 1:2",
+        "6) Perform all this set-up before intubation if time allows, and leave machine turned on"
+      ],
+      "fr": [
+        "1) Monter le circuit à valve expiratoire, avec le tuyau (de commande) entre la valve et l'appareil (voir l'image).",
+        "2) Brancher l'oxygène à 10 L/min sur l'entrée d'oxygène et allumer le concentrateur.",
+        "3) Allumer le ventilateur (le bouton « ON/OFF » est sur le côté droit de l'appareil). Vérifier que le ventilateur est en mode clinique (« Clinical ») : « VENTILATOR STANDBY » s'affiche en haut de l'écran. Sinon, passer en mode clinique en appuyant en même temps sur les touches « − » et « + », à droite de l'écran, pendant quelques secondes.",
+        "4) Faire le test avant utilisation (« Pre-use Test »).",
+        "a. L'appareil doit reconnaître un circuit à valve expiratoire (« Exhalation Valve »).",
+        "5) Réglages de départ pour un patient moyen de 60 kg (voir la photo) :",
+        "a. Ventilation Mode : Volume",
+        "b. Breath Mode : Assist/Control",
+        "c. Volume courant (« Tidal Volume ») : 500 ml",
+        "d. PEEP : 5 cmH2O",
+        "e. Fréquence (« Breath Rate ») : 12/min",
+        "f. Temps inspiratoire (« Insp. Time ») : 1,6 s",
+        "g. Rapport I:E : 1:2",
+        "6) Si le temps le permet, tout préparer avant l'intubation et laisser l'appareil allumé."
+      ]
+    },
+    {
+      "id": "circuits", "page": 5, "title": "Types de circuit", "en_title": "Types of Circuit",
+      "en": [
+        "Leakage valve circuit / Active exhalation valve circuit",
+        "A leakage circuit needs to be used for CPAP.",
+        "For ventilation of intubated patients, use an exhalation valve circuit.",
+        "If changing between CPAP and invasive ventilation, the machine needs to be turned fully off and a pre-check with the new circuit attached needs to be performed."
+      ],
+      "fr": [
+        "Circuit à valve de fuite (« Leakage ») / circuit à valve expiratoire active (« Exhalation Valve »).",
+        "La CPAP se fait avec un circuit à fuite.",
+        "Pour ventiler un patient intubé, utiliser un circuit à valve expiratoire.",
+        "Pour passer de la CPAP à la ventilation invasive (ou l'inverse), éteindre complètement l'appareil, monter le nouveau circuit et refaire le test avant utilisation."
+      ]
+    },
+    {
+      "id": "alarmes", "page": 6, "title": "Réglage des alarmes", "en_title": "Alarm settings",
+      "en": [
+        "It is important to set the pressure alarms in the first instance, as the delivery of breath will be terminated below the level of pressure alarm set. If the high pressure is too low, this would lead to insufficient delivery of the target breath.",
+        "Set high pressure at: 35cmH20",
+        "Low pressure at: 10cmH20"
+      ],
+      "fr": [
+        "Régler d'abord les alarmes de pression : l'insufflation s'arrête dès que la pression atteint la limite de l'alarme de pression haute. Si cette limite est trop basse, le patient ne reçoit pas tout le volume ou toute la pression prévus.",
+        "Pression haute (« High Pressure ») : 35 cmH2O",
+        "Pression basse (« Low Pressure ») : 10 cmH2O"
+      ]
+    },
+    {
+      "id": "vcv", "page": 9, "title": "Réglages de départ en VCV(A) et surveillance", "en_title": "Settings for VCV(A)",
+      "en": [
+        "Start the ventilator with the following settings:",
+        "Tidal Volume 6-8ml/kg (approx 400ml in the average adult)",
+        "PEEP 5.0 cmH2O",
+        "breath rate 12 bpm",
+        "Insp. Time 1.6 s",
+        "I:E ratio 1:2",
+        "Rise Time 3",
+        "Insp. Trigger 2",
+        "After starting the ventilator, It is important to monitor the following parameters and their targets:",
+        "1. Oxygen saturation (Sp02): 92-96% (88-92% if dependence on a hypoxic drive such as in advanced COPD is suspected)",
+        "2. End Tidal Carbon Dioxide (EtC02): 4.7 – 6 kPa OR 35-45mmHg (higher targets are permitted in permissive hypercapnia.",
+        "3. Tidal Volume: 6-8ml/kg (240-480ml range for the average adult)",
+        "4. Peak inspiratory pressure: 30cmH20"
+      ],
+      "fr": [
+        "Démarrer le ventilateur avec ces réglages :",
+        "« Tidal Volume » : 6–8 ml/kg (environ 400 ml chez l'adulte moyen)",
+        "« PEEP » : 5,0 cmH2O",
+        "« Breath Rate » : 12/min",
+        "« Insp. Time » : 1,6 s",
+        "Rapport I:E : 1:2",
+        "« Rise Time » : 3",
+        "« Insp. Trigger » : 2",
+        "Après le démarrage, surveiller ces valeurs et leurs cibles :",
+        "1. Saturation (SpO2) : 92–96 % (88–92 % si on suspecte une dépendance à l'hypoxie, comme dans la BPCO avancée)",
+        "2. CO2 expiré (EtCO2) : 4,7–6 kPa ou 35–45 mmHg (des cibles plus hautes sont permises en hypercapnie permissive)",
+        "3. Volume courant : 6–8 ml/kg (240–480 ml chez l'adulte moyen)",
+        "4. Pression de pointe : 30 cmH2O"
+      ]
+    },
+    {
+      "id": "simv", "page": 12, "title": "Réglages de départ en VCV-SIMV (sevrage)", "en_title": "Settings for VCV-SIMV",
+      "en": [
+        "Start the ventilator with the following settings:",
+        "Mandatory Breathing Settings",
+        "Insp. Volume 6-8ml/kg (approx 400ml in the average adult)",
+        "PEEP 5.0 cmH2O",
+        "SIMV rate 12 bpm",
+        "Insp. Time 1.6 s",
+        "I:E ratio 1:2",
+        "Rise Time 3",
+        "Insp. Trigger 2",
+        "Support Breath Settings",
+        "Sup. Pressure 15 cmH20",
+        "Exp. Trigger 3"
+      ],
+      "fr": [
+        "Démarrer le ventilateur avec ces réglages :",
+        "Cycles imposés",
+        "« Insp. Volume » : 6–8 ml/kg (environ 400 ml chez l'adulte moyen)",
+        "« PEEP » : 5,0 cmH2O",
+        "« SIMV Rate » : 12/min",
+        "« Insp. Time » : 1,6 s",
+        "Rapport I:E : 1:2",
+        "« Rise Time » : 3",
+        "« Insp. Trigger » : 2",
+        "Cycles aidés",
+        "« Sup. Pressure » : 15 cmH2O",
+        "« Exp. Trigger » : 3"
+      ]
+    },
+    {
+      "id": "vni", "page": 15, "title": "VNI et CPAP : masque et circuit", "en_title": "Non-invasive ventilation / CPAP",
+      "en": [
+        "Both of these require a special facemask to work properly. There are nasal and helmet alternatives as well, which are not available in HVMM. Well-sealed facemasks come in two forms: vented and non-vented. As a simple rule, leakage valve and active exhalation valve circuits need non-vented facemasks to work properly, and simple single limb circuits need vented facemasks to allow air to escape.",
+        "For the Vivo 50 machine, CPAP can only be used with the leakage valve circuit. NIV can be used with either circuit. A non-vent facemask is ideal with both circuits.",
+        "CPAP pressure settings can range from 5 to 12 cmH20.",
+        "NIV pressure settings can range from 8-20 cmH20 for inspiratory pressure and 5-10 cmH20 for expiratory pressure. Bear in mind that the inspiratory pressure for the Vivo 50 refers to the total peak inspiratory pressure rather than the difference between inspiratory and expiratory pressure.",
+        "Select: Ventilation mode: Pressure; Breath mode: assist/control; Inspiratory pressure: 8-20cmH20; Expiratory pressure: 5-10cmH20",
+        "Application of the facemask requires care and patience in order to improve patient tolerance. Start with the lowest pressure setting and place it near the patient’s face. Once the patient is used to the sensation, the mask can be held tightly onto the face unstrapped first, then finally strapped firmly and pressure built up incrementally."
+      ],
+      "fr": [
+        "Les deux demandent un masque facial adapté. Les masques nasaux et les casques n'existent pas à l'HVMM. Les masques étanches sont de deux sortes : ventilés (avec orifices) et non ventilés. Règle simple : les circuits à valve de fuite et à valve expiratoire active demandent un masque NON ventilé ; les circuits simples à une branche (sans valve) demandent un masque ventilé, pour que l'air puisse sortir.",
+        "Sur le Vivo 50, la CPAP ne se fait qu'avec le circuit à valve de fuite. La VNI peut se faire avec l'un ou l'autre circuit. Un masque non ventilé est l'idéal avec les deux circuits.",
+        "Pression de CPAP : de 5 à 12 cmH2O.",
+        "VNI : pression inspiratoire de 8 à 20 cmH2O, pression expiratoire de 5 à 10 cmH2O. Attention : sur le Vivo 50, la pression inspiratoire (« Insp. Pressure ») est la pression de pointe totale, pas la différence entre pression inspiratoire et expiratoire.",
+        "Choisir : « Ventilation Mode » Pressure ; « Breath Mode » Assist/Control ; « Insp. Pressure » 8–20 cmH2O ; pression expiratoire (« PEEP ») 5–10 cmH2O.",
+        "Poser le masque demande du soin et de la patience pour qu'il soit bien toléré. Commencer avec la pression la plus basse et approcher le masque du visage. Quand le patient est habitué, tenir le masque fermement sur le visage sans les sangles, puis le sangler fermement et monter la pression par paliers."
+      ]
+    },
+    {
+      "id": "rapide", "page": 16, "title": "Guide de mise en route rapide", "en_title": "Quick setup guide",
+      "en": [
+        "1. Switch on the Vivo 50 main power using the on/off switch on the left side panel.",
+        "2. Press the start/stop button on the front panel until the progress bar is filled.",
+        "3. Connect the oxygen",
+        "4. Set up the correct circuit – leakage valve circuit for CPAP. Active exhalation valve circuit for NIV / IPPV.",
+        "5. Run the pre-use test",
+        "6. Adjust the pressure alarm settings: High pressure: 35cmH20; Low pressure: 10cmH20",
+        "7. Set the ventilation parameter settings.",
+        "For mechanical ventilation, start with VCV(A): Tidal Volume 6-8ml/kg (approx 400ml in the average adult); PEEP 5.0 cmH2O; breath rate 12 bpm; Insp. Time 1.6 s; I:E ratio 1:2; Rise Time 3; Insp. Trigger 2",
+        "For NIV: Ventilation mode: Pressure; Breath mode: assist/control; Inspiratory pressure: 8-20cmH20; Expiratory pressure: 5-10cmH20",
+        "For CPAP: Pressure: 5-12cmH20"
+      ],
+      "fr": [
+        "1. Allumer le Vivo 50 avec l'interrupteur marche/arrêt du panneau latéral gauche.",
+        "2. Appuyer sur le bouton Start/Stop, sur la face avant, jusqu'à ce que la barre de progression soit pleine.",
+        "3. Brancher l'oxygène.",
+        "4. Monter le bon circuit : circuit à valve de fuite pour la CPAP, circuit à valve expiratoire active pour la VNI et la ventilation invasive.",
+        "5. Faire le test avant utilisation (« Pre-use Test »).",
+        "6. Régler les alarmes de pression : « High Pressure » 35 cmH2O ; « Low Pressure » 10 cmH2O.",
+        "7. Régler les paramètres de ventilation.",
+        "Ventilation invasive : commencer en VCV(A) : « Tidal Volume » 6–8 ml/kg (environ 400 ml chez l'adulte moyen) ; « PEEP » 5,0 cmH2O ; « Breath Rate » 12/min ; « Insp. Time » 1,6 s ; I:E 1:2 ; « Rise Time » 3 ; « Insp. Trigger » 2.",
+        "VNI : « Ventilation Mode » Pressure ; « Breath Mode » Assist/Control ; « Insp. Pressure » 8–20 cmH2O ; pression expiratoire 5–10 cmH2O.",
+        "CPAP : pression 5–12 cmH2O."
+      ]
+    }
+  ],
+  "inconsistencies": [
+    "Interrupteur ON/OFF : « côté droit » (p.4) mais « panneau latéral gauche » (p.16).",
+    "VNI : « avec l'un ou l'autre circuit » (p.15) mais « circuit à valve expiratoire active pour la VNI » (p.16)."
+  ]
+}

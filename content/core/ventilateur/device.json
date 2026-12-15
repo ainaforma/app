@@ -469,7 +469,7 @@
       ],
       "verify": true,
       "fr": "Réinhalation",
-      "_note": "Leakage circuit and almost no leak measured: the expired air may have no way out (non-vented mask, no leak port). Name, priority and delay to check in the manual; not adjustable here.",
+      "_note": "Leakage circuit set but almost no leak measured: the expired air may have no way out (e.g. a simple circuit with no valve and a non-vented mask). Name, priority and delay to check in the manual; not adjustable here.",
       "minLeakLmin": 8,
       "_minLeakLmin": "total leak below which it counts: teaching value, to check"
     }
@@ -732,7 +732,7 @@
     "problemBlock": 0.3,
     "_problemNote": "Mode libre 'provoquer' buttons: mask leak k (≈ 75 L/min averaged over a PSV 14/5 breath, above the 60 L/min high leak limit), secretions 0–1, blocked trach 0–1 (with Vt 350 ml in VCV it reaches the 30 cmH2O high pressure limit).",
     "rebreathFrac": 0.6,
-    "_rebreathFrac": "share of the alveolar ventilation lost when a leakage circuit has no exhalation port (CO2 rebreathed): teaching value"
+    "_rebreathFrac": "share of the alveolar ventilation lost when the expired air has no way out (simple circuit, non-vented mask): teaching value"
   },
   "monitorPage": {
     "_note": "Layout of the Monitor page as on a photo of a running Vivo 50 (DOTmed listing 4897622, VCV(A), disconnection alarm): four columns, values the unit cannot measure shown greyed and empty. Leakage is greyed with the valve circuit, Rise Time in VCV.",

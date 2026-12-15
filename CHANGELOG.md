@@ -6,8 +6,9 @@ Add a new entry at the top for every release. "Notes" is for us only.
 ## 0.7.0 – 2026-12-15
 ### Quoi de neuf
 - Ventilateur : choix de l'appareil, type Vivo 50 ou type Vivo 65 (rangée Patient Mode, flèches ◀ ▶, changements validés par « Next »).
-- Masque ventilé ou non ventilé (port de fuite pour la trachéotomie) dans le panneau patient : un circuit « Leakage » sans sortie pour l'air expiré fait monter le CO2 et déclenche l'alarme « Rebreathing ».
-- Fiches : type de circuit complété, nouvelles fiches « Masque ventilé ou non ventilé » et « Réinhalation ».
+- Protocole de ventilation en réanimation de l'hôpital (5/12/23) : la préparation du Vivo 50, en français avec le texte anglais d'origine.
+- Panneau patient : circuit monté (à valve de fuite, à valve expiratoire, simple sans valve) et masque ventilé ou non. Sans sortie pour l'air expiré, le CO2 monte et l'alarme « Rebreathing » sonne. Le test avant utilisation dit si le circuit monté correspond au réglage.
+- Fiches : type de circuit complété selon le protocole, nouvelles fiches « Masque ventilé ou non ventilé » et « Réinhalation ».
 ### Notes
 - Vivo 65 from Joel's photos; Cancel/Next flow, ◀▶ unlock and the Rebreathing alarm (name, delay, leak threshold) are marked to check on a unit in REVIEW.md. Setting labels now "Insp. Pressure", "Exp. Trigger"… as photographed. Decimal points on the display.
 

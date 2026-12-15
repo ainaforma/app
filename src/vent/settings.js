@@ -86,19 +86,21 @@ export function resolve(device, dev) {
     secretions: dev.patient.secretions || 0,
     tubeBlock: dev.patient.tubeBlock || 0,
     sitUp: !!dev.patient.sitUp,
-    ventPort: !!dev.patient.ventPort
+    mounted: dev.patient.mounted || dev.circuit,
+    maskVented: !!dev.patient.maskVented
   };
 }
 
 // The device at the start of Mode libre: switched off, defaults, the circuit that suits the patient's interface.
-// ventPort: an exhalation port is fitted (vented mask, or a leak port on the circuit): a mask patient starts with a vented mask.
+// mounted: the circuit physically fitted ('leak' leakage valve, 'valve' exhalation valve, 'simple' no valve); maskVented: a
+// vented mask. HVMM's protocol (p.15): both its circuits take a NON-vented mask; a simple circuit needs a vented one.
 export function setupDevice(device, pt) {
   const trach = pt.interface === 'trachéotomie';
   const dev = {
     power: 'off', running: false, stopConfirmUntil: -1,
     mode: trach ? 'PCV(A)' : 'PSV', circuit: trach ? 'valve' : 'leak', home: false,
     settings: {}, limits: defaultLimits(device),
-    patient: { disconnected: false, o2Lmin: 0, maskLeakK: 0, secretions: 0, tubeBlock: 0, sitUp: false, ventPort: !trach }
+    patient: { disconnected: false, o2Lmin: 0, maskLeakK: 0, secretions: 0, tubeBlock: 0, sitUp: false, mounted: trach ? 'valve' : 'leak', maskVented: false }
   };
   for (const m of ['PSV', 'CPAP', 'PCV(A)', 'VCV(A)']) dev.settings[m] = defaultsFor(device, m);
   dev.modeShown = dev.mode;

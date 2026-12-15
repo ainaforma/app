@@ -11,7 +11,7 @@
 //   peep, cpap, pinsp, rate, ti, riseMs, trigLmin (null = Off), expPct (cycle when the flow falls to this % of its peak), minTi, maxTi, backupRate, backupTi,
 //   vt, flowPattern ('square'|'decel'), vcvFrac, highP (breath ends there), o2Lmin, maskLeakK (unintended leak: k·P/√10 L/min, so k√P at 10 cmH2O),
 //   secretions (0–1: raise R and the shunt; suction clears them), tubeBlock (0–1: plugged or kinked trach, raises R), sitUp,
-//   ventPort (an exhalation port is fitted: vented mask or leak port; undefined counts as fitted with a leakage circuit)
+//   mounted (the circuit fitted: 'leak' with its leak valve, 'valve', or 'simple' with no valve; default = circuit), maskVented
 // pt (the patient): see content/core/ventilateur/patients.json. CO2 production follows the weight: an alveolar
 // ventilation of vaPerKg × weight gives a PaCO2 of 40. The patient's effort is found (patientEffort) so that their
 // unsupported breathing holds their preset PaCO2; pt.effort = 0 makes a passive lung (tests).
@@ -198,11 +198,12 @@ export function step(s, p, pt, m, dt = DT) {
   } else {
     s.paw = pawPat;
     const root = Math.sqrt(Math.max(pawPat, 0));
-    // The exhalation port: the leakage circuit needs one (vented mask or leak port), or the patient rebreathes their CO2.
-    // A port on an exhalation-valve circuit is just an extra leak.
-    const port = p.ventPort !== false;
-    const intentional = p.circuit === 'leak' && port ? m.intentionalLeakK * root : 0;
-    const extra = p.circuit === 'valve' && p.ventPort ? m.intentionalLeakK * root : 0;
+    // The way out for the expired air: the leak valve of a leakage circuit, or the holes of a vented mask on a simple
+    // circuit. A vented mask on a leakage or exhalation-valve circuit is an extra leak. A simple circuit with a
+    // non-vented mask has no way out: the patient rebreathes their CO2 (see the gas exchange below).
+    const mounted = p.mounted || p.circuit;
+    const intentional = mounted === 'leak' || (mounted === 'simple' && p.maskVented) ? m.intentionalLeakK * root : 0;
+    const extra = p.maskVented && mounted !== 'simple' ? m.intentionalLeakK * root : 0;
     // A mask leak grows faster with pressure than the ventilator's √P estimate (the mask lifts off): so a big
     // leak is under-estimated in inspiration (late cycling) and over-estimated in expiration (missed triggers).
     const unintended = (p.maskLeakK || 0) * Math.max(pawPat, 0) / Math.sqrt(10) + extra;
@@ -233,7 +234,7 @@ export function step(s, p, pt, m, dt = DT) {
   const lastBreath = s.history[s.history.length - 1];
   if (lastBreath && lastBreath !== s.counted) {          // each closed breath adds its alveolar volume once
     s.counted = lastBreath;
-    const rebreath = p.running && !p.disconnected && p.circuit === 'leak' && p.ventPort === false ? (m.rebreathFrac || 0) : 0;
+    const rebreath = p.running && !p.disconnected && p.mounted === 'simple' && !p.maskVented ? (m.rebreathFrac || 0) : 0;
     s.vaSmooth += Math.max(0, lastBreath.vt - pt.deadSpace) * (1 - rebreath) / 1000 * PER_MIN / m.vaTau;
   }
   // Spontaneous breaths with the ventilator stopped still count (open to the room).

@@ -11,7 +11,7 @@ import { getRole, setRole } from './role.js';
 import { rolePage, aboutPage } from './views/about.js';
 import { site } from './content.js';
 import { profilePage, mountProfile } from './views/profile.js';
-import { ventIndex, ventPatients, mountVent, ventFiches, ventFiche } from './views/vent.js';
+import { ventIndex, ventPatients, mountVent, ventFiches, ventFiche, ventProtocole } from './views/vent.js';
 
 const app = document.getElementById('app');
 let cleanup = () => {};
@@ -40,6 +40,7 @@ function route() {
     return;
   }
   else if (parts[0] === 'ventilateur' && parts[1] === 'fiches' && parts[2]) html = back('#/ventilateur/fiches') + ventFiche(parts[2]);
+  else if (parts[0] === 'ventilateur' && parts[1] === 'protocole') html = back('#/ventilateur') + ventProtocole();
   else if (parts[0] === 'ventilateur' && parts[1] === 'fiches') html = back('#/ventilateur') + ventFiches();
   else if (parts[0] === 'ventilateur' && parts[1] === 'libre') html = back('#/ventilateur') + ventPatients();
   else if (parts[0] === 'ventilateur') html = back('#/') + ventIndex();
