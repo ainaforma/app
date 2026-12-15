@@ -129,6 +129,567 @@
      ]
     }
    ]
+  },
+  {
+   "id": "urgences-voies-aeriennes",
+   "title": "Urgences et gestion des voies aériennes",
+   "source": "HVMM, « Airway Emergencies » (JA, avril 2024 ; version longue, en français)",
+   "translated": false,
+   "fixes": [
+    "Chaque phrase apparaît deux fois dans les diapositives (texte et notes) : gardée une fois.",
+    "Les vidéos, photos et le graphique de désaturation ne sont pas repris.",
+    "« Quelqu'un doit pilote l'avion » → « doit piloter »."
+   ],
+   "sections": [
+    {
+     "id": "pourquoi",
+     "title": "Pourquoi ce sujet est important",
+     "fr": [
+      "Environ 80% des accidents d’avion sont dus à des erreurs humaines.",
+      "Le même type d'erreurs humaines dans l'aviation est également présent dans les urgences des voies respiratoires.",
+      "Nous ne pouvons pas éviter entièrement les erreurs humaines, mais nous pouvons apprendre à mieux les gérer."
+     ]
+    },
+    {
+     "id": "identification",
+     "title": "Conscience situationnelle : identifier",
+     "fr": [
+      "Nous n’arriverons pas à identifier un problème si nous...",
+      "Sommes distraits (Par exemple; facebook, vidéos, jeux).",
+      "Sommes fixés sur une tâche.",
+      "Faisons une évaluation préopératoire inadéquate (signes vitaux de base, poids, voies respiratoires…).",
+      "Permettons la rupture de la communication.",
+      "Ignorer ou ne pas faire confiance aux faits (par exemple, faibles saturations d'O2).",
+      "N'arrivons pas à entretenir et à préparer l'équipement.",
+      "Fixons des limites d’alarme incorrectes ou ne les vérifions pas.",
+      "Avons une formation insuffisante.",
+      "Sommes paresseux.",
+      "Sommes fatigués ou à court de personnel.",
+      "Faisons des raccourcis : « c'est juste une procédure rapide... »."
+     ]
+    },
+    {
+     "id": "comprehension",
+     "title": "Conscience situationnelle : comprendre",
+     "fr": [
+      "Nous ne pourrons pas comprendre quelque chose si…",
+      "Nous n'avons pas assez d'expérience et de formation.",
+      "Nous sommes fiers, arrogants ou trop confiants.",
+      "Nous sommes surchargés d’informations.",
+      "Nous sommes biaisés (à cause de l’expérience passée).",
+      "Nous ne gérons pas la pression (de l’urgence ou d’autres personnes).",
+      "Nous obtenons une vision tunnel et ne sommes pas en mesure de voir le tableau complet.",
+      "Nous ne prenons pas le temps de comprendre.",
+      "Nous sommes fixés sur une tâche."
+     ]
+    },
+    {
+     "id": "prediction",
+     "title": "Conscience situationnelle : prédire et planifier",
+     "fr": [
+      "Nous ne serons pas en mesure de prédire ce qui s’en vient ou de mettre en œuvre le meilleur plan si…",
+      "Nous paniquons.",
+      "Nous n'appelons pas à l'aide tôt.",
+      "Nous ne détectons et ne comprenons pas toutes les informations pertinentes.",
+      "Nous n'avons pas réussi à préparer et à communiquer notre plan B.",
+      "Nous manquons de suffisamment d'expérience.",
+      "Nous sommes fiers ou arrogants.",
+      "Nous n'écoutons pas et ne répondons pas aux autres.",
+      "Nous n'avons pas pratiqué de scénarios.",
+      "Nous avons une surcharge sensorielle.",
+      "Nous sommes submergés par la pression (de l'urgence ou d'autres personnes).",
+      "Nous avons une vision tunnel.",
+      "Nous sommes trop confiants."
+     ]
+    },
+    {
+     "id": "leadership",
+     "title": "Leadership",
+     "fr": [
+      "« Établir et maintenir la sensibilisation, la responsabilité et le contrôle de la situation. » Quelqu'un doit piloter l'avion !",
+      "Écoutez bien et continuez à communiquer calmement et clairement avec l’équipe en utilisant «communication en boucle fermée»… Par exemple; 1️⃣ Infirmière anesthésiste : «Manoa, donnez-moi le laryngoscope vidéo avec un tube de taille 7 s'il vous plaît.» 2️⃣ Manoa: «D’accord, je vais chercher le laryngoscope vidéo avec un tube de taille 7.» .... (30 secondes plus tard) «Le laryngoscope vidéo avec un tube de taille 7 est maintenant prêt.» (Ça va éviter tout malentendu concernant qui et quoi).",
+      "Établir des rôles avant les urgences.",
+      "Travaillez en équipe au lieu de le faire tout seul.",
+      "Prenez la situation dans son ensemble et maintenez une large sensibilisation au lieu de geler ou de se fixer sur une tâche.",
+      "Rappelez-vous que normalement le chef d’équipe est la personne la plus expérimentée dans la salle, mais nous ne devons jamais « supposer » qu'il est pleinement conscient de la situation et que c'est son rôle de sauver la situation par lui-même.",
+      "Soyez prêt à prendre ou à remettre le contrôle « clairement » en cas de besoin.",
+      "Donner à une seule personne les moyens de maintenir la responsabilité du contrôle de la situation d'urgence. Dirigez-leur vos préoccupations et vos idées.",
+      "Gardez le contrôle et ne tardez jamais à demander de l'aide.",
+      "Encouragez vos assistants à s'exprimer. Demandez-leur ce qu'ils pensent et écoutez-les.",
+      "Les bons chef d’équipe aident les autres à faire de leur mieux. Les chef d’équipe ont besoin que les autres soient prêts, tout comme les bons pilotes ont besoin que les copilotes soient prêts."
+     ]
+    },
+    {
+     "id": "communication",
+     "title": "Communication",
+     "fr": [
+      "Nous ne communiquerons pas …",
+      "Si nous arrêtons de parler.",
+      "Si nous ne reconnaissons pas que « tout le monde a une voix et tout le monde doit être entendu ».",
+      "Si nous n’écoutons pas bien : le contact visuel, le langage corporel.",
+      "Si nous ne sommes pas conscients des différences culturelles.",
+      "Si nous ne sommes pas honnêtes ou si nous cachons des informations.",
+      "Si nous ne sommes pas accessibles.",
+      "Si nous ne sommes pas assertifs en cas de besoin.",
+      "Si nous utilisons des mots complexes et des phrases longues. Surtout avec plusieurs langues.",
+      "Si nous ne sommes pas spécifiques.",
+      "Si nous n’utilisons pas de noms de personnel.",
+      "Si nous ne répondons pas aux gens, ils cesseront d’offrir des informations qui pourraient sauver une vie.",
+      "Si nous ne continuons pas à communiquer à haute voix. Les gens doivent savoir ce qui se passe et ce qui doit se passer ensuite. Ils ne peuvent pas lire dans vos pensées. Ne laissez pas la communication se tarir. Restez calme, respectueux et accessible."
+     ]
+    },
+    {
+     "id": "pret",
+     "title": "Toujours prêt",
+     "fr": [
+      "Faites régulièrement des contrôles de sécurité même s'il n'y a pas de patient.",
+      "Corrigez immédiatement tout ce qui ne fonctionne pas correctement.",
+      "Retirez l'équipement cassé et informez l'équipe.",
+      "Ne rentrez pas chez vous avant d'avoir garanti que tout est propre et prêt. Pas assez de temps ? Planifiez à l'avance et travaillez en équipe pour y arriver.",
+      "Assurez-vous d'avoir ce dont vous pourriez avoir besoin avant d'en avoir besoin : détails du patient, personnel supplémentaire, équipement supplémentaire, différentes tailles.",
+      "Rappelez-vous que la fin de l'opération est comme l'atterrissage de l'avion. L'atterrissage est tout aussi complexe et sérieux que le décollage.",
+      "Ne retirez jamais les choses essentielles pendant que le patient est encore sous vos soins. Par exemple : votre observation directe, l'équipement de surveillance, l'équipement de ventilation et l'équipement d'aspiration.",
+      "N'acceptez pas d'excuses telles que : \"il n'y a pas assez de temps\" ou \"il y a trop de travail\".",
+      "N'amenez pas de patients dans la salle avant que la salle ne soit propre et prête.",
+      "Ne fermez pas les yeux sur quelque chose parce que c'est le travail de quelqu'un d'autre.",
+      "Travaillez toujours ensemble et cherchez des moyens de vous améliorer."
+     ]
+    },
+    {
+     "id": "concentrateur",
+     "title": "Le concentrateur d'oxygène : filtre propre, 10 L/min au maximum",
+     "fr": [
+      "« Si nous allons utiliser l'équipement de manière incorrecte ou l'utiliser lorsqu'il est sale, NOUS NE SOMMES PAS PRÊTS »",
+      "Une histoire sur un patient ayant des voies respiratoires difficiles : « Intubation difficile, oxygénation difficile, débitmètre O2 réglé sur le débit maximal, la saturation en oxygène du patient est restée faible... »",
+      "L'analyseur d'O2 s'est allumé et mesurait une concentration d'environ 50 % du concentrateur d'O2...",
+      "Réglage incorrect identifié ! Débitmètre d'oxygène réduit pour le régler correctement à 10LPM.",
+      "Filtre sale identifié ! Puis retiré. L'analyseur d'O2 a ensuite montré le concentrateur O2 % de saut de près de 40 % de plus.",
+      "Et heureusement, l'équipe a pu sécuriser les voies respiratoires et le patient a survécu.",
+      "Rappelez-vous : Le débit maximal sur le débitmètre d'O2 n'est pas égal à 100 % de concentration d'O2 ! (90 % est le maximum SI les filtres sont propres et que le débit est réglé à 10 LPM ou moins.)",
+      "Équipement sale et paramètres incorrects = infections évitables, blessures et décès !",
+      "Fait : Les concentrateurs d'oxygène peuvent fournir des concentrations d'O2 de 90 %... Mais que se passe-t-il lorsque vous tournez le débitmètre au-delà du réglage maximal ? Par Exemple, Au-delà De 10 LPM...",
+      "En environ 30 secondes, la concentration d'O2 commence à baisser. Après 45 secondes supplémentaires, la concentration d'O2 est tombée à seulement 57,5 %.",
+      "N'allez pas au-delà du réglage maximum ! En cas d'urgence, vous avez besoin d'une concentration maximale d'O2 !"
+     ]
+    },
+    {
+     "id": "pppp",
+     "title": "Les 4 P et le travail d'équipe",
+     "fr": [
+      "Les 4 P (PPPP) : “Planning prevents poor performance”. (« La planification empêche les mauvaises performances »)",
+      "Évaluez votre patient afin de savoir quel outil utiliser.",
+      "Planifiez ce que vous faites et les outils dont vous avez besoin.",
+      "Communiquez le plan à l'équipe afin qu'elle puisse vous aider.",
+      "Préparez tous vos outils avant d’en avoir besoin.",
+      "«Travailler ensemble et le travail sera plus facile.» Demandez toujours de l'aide et offrez toujours de l'aide.",
+      "N'attendez pas qu'on vous dise d’aider. Anticipez ce qui va se passer et utilisez votre initiative. Exemples :",
+      "Observez et signalez les signes vitaux du patient.",
+      "Proposer d'aider à optimiser la position : BURP, Élévation de la tête, Ventilation afin que l'opérateur puisse tenir le masque avec 2 mains.",
+      "Gardez l’équipement à portée de main : bougie, guedels, tubes, aspiration...",
+      "Gardez une trace du temps et le nombre de tentatives effectuées pour sécuriser les voies respiratoires.",
+      "Obtenez plus d'aide."
+     ]
+    },
+    {
+     "id": "position",
+     "title": "Position, position, position",
+     "fr": [
+      "Donnez à votre patient la meilleure chance d’être bien oxygéné : «Ouvrez la voie aérienne !»",
+      "Donnez à votre première tentative de sécuriser les voies respiratoires la meilleure chance de succès en positionnant correctement le patient pour intubation.",
+      "Au lieu de faire plusieurs tentatives d’intubation, envisagez de repositionner le patient.",
+      "Retirez tout l’équipement inutile de la zone.",
+      "Gardez l'équipement essentiel à portée de main."
+     ]
+    },
+    {
+     "id": "preoxygenation",
+     "title": "Pré-oxygénation",
+     "fr": [
+      "« La pré-oxygénation est l'administration d'oxygène à un patient avant l'intubation pour prolonger « le temps d'apnée en toute sécurité ». »",
+      "Aucune fuite. 10LPM de 100 % d'oxygène. Min 3 minutes 20 secondes de bonne ventilation.",
+      "Rappelez-vous que la saturation en oxygène à 100 % ne signifie pas que le patient est suffisamment pré-oxygéné.",
+      "L’objectif est d’augmenter les réserves d’oxygène dans les poumons en éliminant l’nitrogène gazeux.",
+      "Préoxygénez chaque patient à chaque fois. Au début, les voies respiratoires peuvent sembler faciles, mais elles sont en fait très difficiles.",
+      "Pré-oxygéner le patient pour la bonne période de temps avec le bon volume de respiration avant la sédation si possible.",
+      "Tout au long de la période de pré-oxygénation, assurez-vous que les voies respiratoires ne sont pas du tout obstruées et que vous avez un joint de masque efficace (c'est-à-dire pas de fuite !).",
+      "La pré-oxygénation optimale est obtenue lorsque ETO2 = 90 %, (Mais nous n'avons pas l'équipement pour mesurer cela ici... Nous devons imaginer que les réserves augmentent tout en suivant le temps et une bonne technique de ventilation.).",
+      "La pré-oxygénation optimale est généralement obtenue après un minimum de 3 minutes de ventilation de bonne qualité avec un débit d'au moins 10 LPM de 100 % d'O2. Mais, nous ne pouvons fournir qu'un maximum de 90 % d'O2 à nos patients avec nos concentrateurs d'O2...",
+      "Par conséquent, nous avons logiquement besoin d'au moins 10 % de temps en plus pour atteindre des niveaux de pré-oxygénation sûrs en raison de la concentration plus faible d'oxygène qui pénètre dans le patient. Ainsi, un minimum de 3 minutes se transforme en un minimum de 3 minutes 20 secondes.",
+      "Problèmes de pré-oxygénation... Fuite de masque... Sans joint parfait, les patients aspireront un mélange d'air ambiant et donc un o2 % inspiratoire inférieur.",
+      "Tous nos patients reçoivent moins de 100 % d'O2 avec nos concentrateurs d'oxygène (au mieux, ils ne produisent que 90 % d'O2).",
+      "Si le filtre est sale ou si l'opérateur tourne le débitmètre O2 au-delà de 10LPM, la concentration d'O2 diminuera considérablement !",
+      "Les patients malades se désaturent plus rapidement.",
+      "Les patients obèses et pédiatriques se désaturent le plus rapidement."
+     ]
+    },
+    {
+     "id": "aide",
+     "title": "Appel à l'aide tôt",
+     "fr": [
+      "Le meilleur moment pour trouver quelqu'un pour vous aider est avant d'en avoir besoin. Demandez-vous « aurai-je besoin d'aide ? » Puis allez le chercher avant de commencer.",
+      "Ne commencez jamais sans quelqu'un d'autre dans la salle prêt à vous aider.",
+      "Il est beaucoup mieux d’avoir de l’aide et de ne pas en avoir besoin, que d’avoir besoin d’aide et de ne pas l’avoir!",
+      "L'alarme bruyante est de la musique aux oreilles de vos patients. N'attendez pas que votre patient soit en train de mourir ! Demandez à quelqu'un de l'activer si vous êtes inquiet, si votre patient se détériore ou si vous avez besoin de plus d'aide rapidement.",
+      "L'alarme est bien meilleure que de simplement crier à «Quelqu’un !» pour obtenir de l'aide. Quelqu'un qui n'arrivera peut-être jamais...",
+      "L'alarme est bien meilleure que de se promener en essayant de trouver quelqu'un en cas d'urgence. Vous êtes nécessaire, alors ne supprimez pas vos compétences en quittant la salle.",
+      "Ne vous sentez jamais honte ou gêné d'activer une alarme. C'est le meilleur moyen d'obtenir de l'aide tôt.",
+      "Testez-le régulièrement et entraînez-vous à l'activer."
+     ]
+    },
+    {
+     "id": "tentatives",
+     "title": "Ne continuez pas à essayer la même chose !",
+     "fr": [
+      "Si vous pouvez oxygéner mais que vous n'avez pas réussi à intuber : ARRÊTEZ ! Prenez le temps d'évaluer la situation, puis d'élaborer le meilleur plan, puis de bien préparer l'équipe avant de continuer.",
+      "Plus de tentatives = plus de traumatisme = Pire la vue ! Mauvais conseil: «Allez! Essayez un autre fois !»",
+      "Lorsque la laryngoscopie standard a échoué... Utilisez d'autres outils d'intubation tôt (par exemple, le laryngoscope vidéo).",
+      "Suivez cette règle : un maximum de 3 tentatives au total ! (+ une seule tentative de plus d'un expert si l'expert arrive plus tard.)",
+      "Demandez : Pouvons-nous reporter l'opération ? Est-ce que le risque est justifié?",
+      "Rappelez-vous : Même si vous avez pu ventiler le patient avec le masque après avoir tenté l’intubation, cela ne signifie pas que vous serez toujours en mesure de le faire… Finalement, la technique du masque ne sera pas possible parce que vous avez endommagé les voies respiratoires et le patient peut mourir."
+     ]
+    },
+    {
+     "id": "pratique",
+     "title": "« La pratique rend parfait »",
+     "fr": [
+      "Le moment de commencer à utiliser un nouvel outil n'est pas en cas d'urgence. C'est en ce moment.",
+      "Il ne suffit pas de le lire ou de le voir. Vous devez le faire pour l'apprendre complètement.",
+      "Utilisez TOUS vos outils avant d'avoir besoin de tous vos outils : Différentes lames et poignées de laryngoscope, Laryngoscopes vidéo, Bougies, Unités d'aspiration, Masques laryngés, Moniteurs, Oreillers, Mécanique de lit.",
+      "Entraînez-vous à aider avec des outils en dehors de votre champ de pratique... Vous n’avez pas besoin de savoir comment utiliser tous nos outils, mais vous devez savoir comment aider quelqu’un qui est formé pour les utiliser. Par exemple : Intubation par fibre optique, trachéotomie avec bistouri et bougie, cathéters d’échange de tube endotrachéal."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "inotropes",
+   "title": "Inotropes et vasopresseurs (HDU)",
+   "source": "HVMM, « Tutorial HDU HVMM – Cardiaque » (et « Anaesthesia (II) PAACS », oct. 22, diapositive sur les doses fortes)",
+   "translated": false,
+   "fixes": [
+    "Les schémas et photos des diapositives ne sont pas repris ; seuls les mots des diapositives sont gardés.",
+    "Diapositive « Traitement d’urgence » : « Ephedrine bolus 1mg dans 10ml » corrigé en 30 mg dans 10 ml (confirmé ; c’est la dilution du protocole de réanimation)."
+   ],
+   "sections": [
+    {
+     "id": "principes",
+     "title": "Le cœur et les vaisseaux",
+     "fr": [
+      "Cœur = pompe ; vasculaire périphérique = tuyaux / conduit.",
+      "Précharge → le cœur → postcharge.",
+      "Choc cardiogénique · Choc septique / anaphylactique · Choc hémorragique.",
+      "Principes aux Soins Intensifs : Reconnaître · Alerter · Agir."
+     ]
+    },
+    {
+     "id": "precharge",
+     "title": "Précharge = liquide",
+     "fr": [
+      "RL ou Salé. PAS dextrose.",
+      "Isotonique / hypotonique. Débit. Transfusion."
+     ]
+    },
+    {
+     "id": "coeur",
+     "title": "Le cœur et la postcharge",
+     "fr": [
+      "Le cœur : rythme, contractilité → inotrope.",
+      "Postcharge → vasopresseur.",
+      "Récepteurs β1 (cœur), α1 (vaisseaux), β2."
+     ]
+    },
+    {
+     "id": "recepteurs",
+     "title": "Dopamine, adrénaline, noradrénaline",
+     "fr": [
+      "DOPAMINE : β1 → → → α1 (dose faible → dose forte).",
+      "ADRÉNALINE : β1 → → → α1 + β2 (dose faible → dose forte).",
+      "NORADRÉNALINE : α1 + β1.",
+      "Adrénaline > 0.2 mcg/kg/min – plus de α. Dopamine > 10 mcg/kg/min – plus de α.",
+      "DOPAMINE / ADRÉNALINE (β1) – TACHYCARDIE. NORADRÉNALINE (α1) – BRADYCARDIE."
+     ]
+    },
+    {
+     "id": "resume",
+     "title": "Résumé",
+     "fr": [
+      "RÉSUMÉ (1) – théorie : SEPSIS → 1. NORAD, 2. DOPA/ADR. CARDIOGÉNIQUE → 1. DOPA/ADR, 2. NORAD.",
+      "RÉSUMÉ (2) – recherche et protocoles internationaux : SEPSIS → 1. NORAD, 2. DOPA/ADR. CARDIOGÉNIQUE → DOPA/ADR, NORAD / DOBUTAMINE. ANAPHYLAXIE → ADR.",
+      "RÉSUMÉ (3) – en pratique : pathologie mixte. L’action des inotropes/vasopresseurs est mixte. Les doses fortes DOPA et ADR ont tendance à agir sur les récepteurs α1. Nécessite mesure invasive.",
+      "RÉSUMÉ (final) – COMBINER : SEPSIS → NORAD (limiter les doses) + DOPA/ADR. CARDIOGÉNIQUE → DOPA/ADR (les doses faibles) + NORAD. EN RÉALITÉ → SERA TROP MALADE POUR SURVIVRE SANS SOINS INTENSIFS."
+     ]
+    },
+    {
+     "id": "doses",
+     "title": "Doses et administration",
+     "fr": [
+      "Noradrénaline / Adrénaline : 0,05 – 0,5 mcg/kg/min. Dopamine / Dobutamine : 5-20 mcg/kg/min. (Débits en ml/h : voir Calculs – médicaments.)",
+      "Système d’administration : PSE ou kit perfusion.",
+      "VOIE VEINEUSE UNIQUE. SURVEILLANCE RÉGULIÈRE DU SITE IV. SURVEILLANCE RÉGULIÈRE DE LA TENSION ARTÉRIELLE."
+     ]
+    },
+    {
+     "id": "urgence",
+     "title": "Traitement d’urgence",
+     "fr": [
+      "Éphédrine bolus : 30 mg dans 10 ml. Donner 2-3 ml.",
+      "Adrénaline bolus : 1 mg dans 10 ml. Donner 1 ml."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "analgesie-reveil",
+   "title": "Salle de réveil : douleur, nausées, température",
+   "source": "HVMM, « Anaesthesia (II) PAACS » (oct. 22), diapositives salle de réveil et HDU",
+   "translated": true,
+   "fixes": [
+    "Les graphiques des audits (nausées, douleurs, incidents) ne sont pas repris."
+   ],
+   "sections": [
+    {
+     "id": "nvpo",
+     "title": "Nausées et vomissements (NVPO)",
+     "en_title": "PONV",
+     "en": [
+      "Dexamethasone – Prophylaxis (NNT = 3.7). Dose: 3-6mg IV, early during surgery. Safety – generally safe",
+      "Metoclopramide – Prophylaxis (NNT = 8-10) AND treatment. Dose: 0.1mg/kg or 10mg in adults. IM/IV. Max 0.5mg/kg/day. Watch low weight adults. Safety – Extrapyramidal effects, bowel obstruction",
+      "If concerned about PONV and effects on postop recovery – give prophylaxis and prescribe PRN postop"
+     ],
+     "fr": [
+      "Dexaméthasone – prévention (NNT = 3,7). Dose : 3–6 mg IV, tôt pendant l'opération. Tolérance : en général sans danger",
+      "Métoclopramide – prévention (NNT = 8–10) ET traitement. Dose : 0,1 mg/kg, ou 10 mg chez l'adulte. IM/IV. Maximum 0,5 mg/kg/jour. Attention aux adultes de petit poids. Effets : effets extrapyramidaux, occlusion intestinale",
+      "Si l'on craint des NVPO et leur effet sur la récupération : donner la prévention et prescrire à la demande après l'opération"
+     ]
+    },
+    {
+     "id": "adulte",
+     "title": "Antalgiques chez l'adulte",
+     "en_title": "Analgesia (adults)",
+     "en": [
+      "Paracetamol: PO 1g 4x/day. <40kg – reduce dose. 500mg 4x/day. Liver failure – reduce dose.",
+      "Ibuprofen: PO 400mg 3x/day. Avoid – kidney injury, GI bleed, pregnant, massive haemorrhage, elderly",
+      "Tramadol: PO 50-100mg 4x/day. seizures (very rare), constipation. Caution in breastfeeding. Caution in renal/liver impairment",
+      "Morphine: IM 10mg 4hrly. IM over IV. Reduce in renal failure. Caution in breastfeeding. Consider spinal morphine. Know where naloxone is kept",
+      "Amitriptyline for neuropathic pain 12.5-25mg 1x/night",
+      "Ketamine for acute pain uncontrolled with morphine - 0.3mg/kg",
+      "IM or IV morphine? Similar but IM slower. Possible lower risk of resp depression. Need to know where naloxone is stored"
+     ],
+     "fr": [
+      "Paracétamol : PO 1 g 4x/jour. < 40 kg : réduire la dose, 500 mg 4x/jour. Insuffisance hépatique : réduire la dose.",
+      "Ibuprofène : PO 400 mg 3x/jour. À éviter : atteinte rénale, saignement digestif, grossesse, hémorragie massive, personne âgée",
+      "Tramadol : PO 50–100 mg 4x/jour. Convulsions (très rares), constipation. Prudence pendant l'allaitement. Prudence en cas d'insuffisance rénale ou hépatique",
+      "Morphine : IM 10 mg toutes les 4 h. IM plutôt qu'IV. Réduire en cas d'insuffisance rénale. Prudence pendant l'allaitement. Penser à la morphine en rachianesthésie. Savoir où se trouve la naloxone",
+      "Amitriptyline pour la douleur neuropathique : 12,5–25 mg 1x/soir",
+      "Kétamine pour une douleur aiguë non contrôlée par la morphine : 0,3 mg/kg",
+      "Morphine IM ou IV ? Effet semblable, mais plus lent en IM. Peut-être moins de dépression respiratoire. Il faut savoir où est rangée la naloxone"
+     ]
+    },
+    {
+     "id": "maigres",
+     "title": "Adultes et adolescents de faible poids",
+     "en_title": "What to do with underweight adults/teenagers?",
+     "en": [
+      "Reduce paracetamol dose – 500mg 4x/day",
+      "Same ibuprofen dose",
+      "Reduce tramadol dose – 1-1.5mg/kg – difficult to halve!",
+      "Reduce morphine dose – 0.1-0.2mg/kg"
+     ],
+     "fr": [
+      "Réduire la dose de paracétamol : 500 mg 4x/jour",
+      "Même dose d'ibuprofène",
+      "Réduire la dose de tramadol : 1–1,5 mg/kg (difficile à couper en deux !)",
+      "Réduire la dose de morphine : 0,1–0,2 mg/kg"
+     ]
+    },
+    {
+     "id": "enfants",
+     "title": "Antalgiques chez l'enfant",
+     "en_title": "Paediatrics",
+     "en": [
+      "Paracetamol: PO/PR 15mg/kg 4x/day. Varying max daily dose according to age",
+      "Ibuprofen: PO 5-10mg/kg 3x/day",
+      "Tramadol: PO 1mg/kg 4x/day (>12yrs)",
+      "Morphine: IM 0.1-0.2mg/kg 4hrly"
+     ],
+     "fr": [
+      "Paracétamol : PO/IR 15 mg/kg 4x/jour. Dose maximale par jour selon l'âge",
+      "Ibuprofène : PO 5–10 mg/kg 3x/jour",
+      "Tramadol : PO 1 mg/kg 4x/jour (> 12 ans)",
+      "Morphine : IM 0,1–0,2 mg/kg toutes les 4 h"
+     ]
+    },
+    {
+     "id": "locale",
+     "title": "Anesthésie locale",
+     "en_title": "Local anaesthetic",
+     "en": [
+      "Always give it at the start (esp paeds). Always consider using it",
+      "Always consider blocking nerves -> penile blocks, ilioinguinal blocks, TAP blocks etc",
+      "Lidocaine – rapid onset, short duration (90min). Bupivacaine – slower onset, longer duration (8 hours)",
+      "0.5% = 5mg. 2% = 20mg.",
+      "Safe dose – lidocaine – 3-4.5mg/kg, but 7mg/kg with adrenaline; bupivacaine – 2-2.5mg/kg"
+     ],
+     "fr": [
+      "Toujours la donner au début (surtout chez l'enfant). Toujours penser à l'utiliser",
+      "Toujours penser aux blocs nerveux : bloc pénien, ilio-inguinal, TAP, etc.",
+      "Lidocaïne : action rapide et courte (90 min). Bupivacaïne : action plus lente et plus longue (8 heures)",
+      "0,5 % = 5 mg/ml. 2 % = 20 mg/ml.",
+      "Dose sans danger : lidocaïne 3–4,5 mg/kg, mais 7 mg/kg avec adrénaline ; bupivacaïne 2–2,5 mg/kg"
+     ]
+    },
+    {
+     "id": "hypothermie",
+     "title": "Hypothermie",
+     "en_title": "Hypothermia",
+     "en": [
+      "Esp. exposed bowel",
+      "Air-conditioning regulation. Resuscitaire for neonates. Warmed sheets. Warmed bottles? Warmed air? + warmed IV fluids",
+      "Summary for recovery: Consider pain. Consider PONV. Consider thermoregulation"
+     ],
+     "fr": [
+      "Surtout quand l'intestin est exposé",
+      "Régler la climatisation. Table chauffante pour les nouveau-nés. Draps chauffés. Bouteilles chaudes ? Air chaud ? + perfusions réchauffées",
+      "En résumé, en salle de réveil : penser à la douleur, aux nausées et vomissements, à la température"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "liquides-hdu",
+   "title": "Liquides, rein et potassium (HDU)",
+   "source": "HVMM, « Anaesthesia (II) PAACS » (oct. 22), diapositives salle de réveil et HDU",
+   "translated": true,
+   "fixes": [
+    "Diurèse « < 0.5mg/kg/hr » corrigé en « < 0.5ml/kg/hr » (confirmé).",
+    "« Calcium glucose 10% » corrigé en « Calcium gluconate 10% » (confirmé)."
+   ],
+   "sections": [
+    {
+     "id": "principes",
+     "title": "Liquides : les principes",
+     "en_title": "Fluids",
+     "en": [
+      "Too little is bad. Too much is also bad",
+      "1. Maintenance fluid that contains the right amount of electrolytes/glucose",
+      "2. Fluid boluses -> and assess response. If no improvement in HR/BP/UO -> STOP",
+      "3. Start inotrope/vasopressor early to avoid overloading",
+      "4. When not in acute phase, enteral fluid is always preferred",
+      "Always assess for response. Never give more fluids when there’s no evidence of response",
+      "Assess response: HR, BP, UO, CRT. Passive leg rising",
+      "Watch out when 2 litres given. Younger, very dehydrated can have more, but need care with monitoring",
+      "Inotropes: Start noradrenaline 0.05mcg/kg/min. Aim MAP>65"
+     ],
+     "fr": [
+      "Trop peu, c'est mauvais. Trop, c'est aussi mauvais",
+      "1. Un liquide d'entretien avec la bonne quantité d'électrolytes et de glucose",
+      "2. Des remplissages (bolus), puis évaluer la réponse. Si le pouls, la TA ou la diurèse ne s'améliorent pas → ARRÊTER",
+      "3. Commencer tôt un inotrope/vasopresseur pour éviter la surcharge",
+      "4. En dehors de la phase aiguë, la voie entérale est toujours préférable",
+      "Toujours évaluer la réponse. Ne jamais donner plus de liquide sans signe de réponse",
+      "Évaluer la réponse : pouls, TA, diurèse, TRC. Lever passif des jambes",
+      "Attention après 2 litres. Un patient jeune, très déshydraté peut en recevoir plus, mais avec une surveillance attentive",
+      "Inotropes : commencer la noradrénaline à 0,05 mcg/kg/min. Objectif PAM > 65"
+     ]
+    },
+    {
+     "id": "solutes",
+     "title": "Les solutés de l'hôpital",
+     "en_title": "Fluids (1 litre)",
+     "en": [
+      "Salé: Na 154, Cl 154, iso",
+      "RL: Na 131, Cl 111, Calcium 2, Potassium 5, iso",
+      "DNS (5%D, 0.9%S): Na 154, Cl 154, glucose 50g, iso",
+      "Dextrose 5%: glucose 50g, hypo",
+      "Dextrose 10%: glucose 100g, hypo",
+      "Potassium ampoules – 20%. 2g in 10ml. 27mmol/10ml.",
+      "Daily requirements – 25-30ml/kg/d water, 1mmol/kg/d Na/K/Cl, 50-100g/d glucose",
+      "50kg person per day – 1.5 litres fluid, 50mmol Na, K, Cl, 50g glucose",
+      "DNS solution in HVMM – 5% glucose + 0.9% saline. 1x500ml of DNS contains 25g of glucose. 1-2 litres of DNS per day is sufficient – for those at risk of starvation"
+     ],
+     "fr": [
+      "Salé (pour 1 litre) : Na 154, Cl 154, isotonique",
+      "RL : Na 131, Cl 111, calcium 2, potassium 5, isotonique",
+      "DNS (glucosé 5 % + salé 0,9 %) : Na 154, Cl 154, glucose 50 g, isotonique",
+      "Glucosé 5 % : glucose 50 g, hypotonique",
+      "Glucosé 10 % : glucose 100 g, hypotonique",
+      "Ampoules de potassium : 20 %, 2 g dans 10 ml, 27 mmol/10 ml.",
+      "Besoins par jour : eau 25–30 ml/kg/j, Na/K/Cl 1 mmol/kg/j, glucose 50–100 g/j",
+      "Pour 50 kg par jour : 1,5 litre de liquide, 50 mmol de Na, K, Cl, 50 g de glucose",
+      "Le DNS de l'HVMM : glucosé 5 % + salé 0,9 %. 500 ml de DNS contiennent 25 g de glucose. 1–2 litres de DNS par jour suffisent pour les patients à risque de dénutrition"
+     ]
+    },
+    {
+     "id": "rein",
+     "title": "Le rein",
+     "en_title": "Renal",
+     "en": [
+      "Renal periop: Sepsis. Hypovolaemia. Acute tubulaire necrosis. Undiagnosed schistosomiasis – hydronephrosis. Inadvertent nephrotoxics",
+      "Early recognition",
+      "Ensure well-filled (not under, not over)",
+      "Ensure good perfusion pressure – MAP >65 – 180 (autoregulation)",
+      "Rule out postrenal obstruction",
+      "Be aware of potassium in RL if hyperkalaemic",
+      "Stop nephrotoxics – ibuprofen, captopril/lisinopril",
+      "Adjust drugs influenced by renal elimination: Gentamicin – but ok with low prophylactic doses. Morphine",
+      "Renal urine output monitoring: < 0.5ml/kg/hr > 6 hours"
+     ],
+     "fr": [
+      "Le rein autour de l'opération : sepsis, hypovolémie, nécrose tubulaire aiguë, bilharziose non diagnostiquée (hydronéphrose), médicaments néphrotoxiques donnés sans y penser",
+      "Reconnaître tôt",
+      "Veiller à un bon remplissage (ni trop peu, ni trop)",
+      "Veiller à une bonne pression de perfusion : PAM > 65 (autorégulation jusqu'à 180)",
+      "Éliminer un obstacle (cause post-rénale)",
+      "Attention au potassium du RL en cas d'hyperkaliémie",
+      "Arrêter les néphrotoxiques : ibuprofène, captopril/lisinopril",
+      "Adapter les médicaments éliminés par le rein : gentamicine (mais les faibles doses de prophylaxie vont), morphine",
+      "Surveiller la diurèse : < 0,5 ml/kg/h pendant > 6 heures"
+     ]
+    },
+    {
+     "id": "hyperkaliemie",
+     "title": "Hyperkaliémie",
+     "en_title": "Hyperkalemia",
+     "en": [
+      "Risk of fatal arrhythmia",
+      "Diagnose – potassium, and 3 lead ECG on HDU – widening QRS",
+      "Treatment – Treat the cause – postrenal – relieve obstruction, nephrostomy etc",
+      "Calcium gluconate 10% over 5 minutes to stabilise heart (duration 1h)",
+      "Insulin/glucose – 10 units of insulin in 500ml of 10% glucose over 30min (duration 6h)",
+      "Nebulised salbutamol – 10mg",
+      "Furosemide IV",
+      "Normal saline only. Not RL."
+     ],
+     "fr": [
+      "Risque de trouble du rythme mortel",
+      "Diagnostic : kaliémie, et ECG 3 dérivations en HDU (QRS qui s'élargit)",
+      "Traitement : traiter la cause ; post-rénale → lever l'obstacle, néphrostomie, etc.",
+      "Gluconate de calcium 10 % en 5 minutes pour protéger le cœur (effet 1 h)",
+      "Insuline/glucose : 10 unités d'insuline dans 500 ml de glucosé 10 % en 30 min (effet 6 h)",
+      "Salbutamol en nébulisation : 10 mg",
+      "Furosémide IV",
+      "Sérum salé seulement. Pas de RL."
+     ]
+    },
+    {
+     "id": "resume",
+     "title": "Résumé HDU",
+     "en_title": "Summary",
+     "en": [
+      "CVS – Monitor fluids closely, start inotropes early if no response",
+      "RS – Basics of position, coughing and deep breathing prevent worsening. Escalate with the tools we have",
+      "GI – malnutrition is a problem. Check glucose in at risk group. Commence enteral feeding as soon as possible. Via NG if needed.",
+      "GU – monitor. Detect problems early. Furosemide doesn’t kill kidneys.",
+      "Micro – low temp with sepsis – worry more."
+     ],
+     "fr": [
+      "Cardio : surveiller de près les liquides, commencer tôt les inotropes s'il n'y a pas de réponse",
+      "Respiratoire : la position, la toux et la respiration profonde évitent l'aggravation. Passer aux moyens dont on dispose si besoin",
+      "Digestif : la dénutrition est un problème. Contrôler la glycémie chez les patients à risque. Commencer l'alimentation entérale dès que possible, par sonde nasogastrique si besoin.",
+      "Urinaire : surveiller. Détecter tôt les problèmes. Le furosémide ne tue pas les reins.",
+      "Infection : une température basse avec un sepsis doit inquiéter davantage."
+     ]
+    }
+   ]
   }
  ]
 }

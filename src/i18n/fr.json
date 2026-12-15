@@ -341,5 +341,8 @@
   "learn.wrong": "Non : la bonne réponse est {a}.",
   "learn.match.none": "{p} : pas encore de poche.",
   "learn.match.bad": "{p} ({g}) ne peut pas recevoir {d} ({dg}).",
-  "learn.match.twice": "Une poche est utilisée deux fois."
+  "learn.match.twice": "Une poche est utilisée deux fois.",
+  "learn.show": "Montrer la réponse",
+  "learn.had": "Je l'avais",
+  "learn.hadNot": "Je ne l'avais pas"
 }

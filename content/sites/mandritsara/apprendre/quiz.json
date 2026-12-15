@@ -311,6 +311,111 @@
     "Doubles espaces retirés. Les fautes du texte d’origine sont gardées.",
     "Question 22 : « O pos » écrit « O Pos » ; « Tous les groupes sanguins » détaillé en 8 groupes pour la correction."
    ]
+  },
+  {
+   "id": "voies-aeriennes-revision",
+   "title": "Urgences des voies aériennes – quiz de révision",
+   "updated": "avril 2024",
+   "source": "HVMM, « Airway Emergencies » (JA, avril 2024 ; version longue, en français), « Quiz de révision »",
+   "note": "Les questions de révision de la formation. Pour les questions à compléter, réfléchissez, puis montrez la réponse et dites si vous l'aviez.",
+   "questions": [
+    {
+     "type": "reveal",
+     "text": "Rouge. Dans chaque salle d'opération. Musique aux oreilles du patient. Qu'est-ce que je suis ?",
+     "reveal": "Bouton d'urgence"
+    },
+    {
+     "type": "reveal",
+     "text": "Si nous nous laissons distraire, nous ne serons pas en mesure de...",
+     "reveal": "Identifier un problème !"
+    },
+    {
+     "type": "reveal",
+     "text": "Même si nous identifions quelque chose, nous ne le comprendrons pas si nous n'en avons pas assez ..... et …….",
+     "reveal": "Expérience et formation"
+    },
+    {
+     "type": "reveal",
+     "text": "Si nous n'avons pas pratiqué de scénarios, nous ne serons pas en mesure de \"......\" ce qui est à venir et de mettre en œuvre \"... .... ......\" pour le gérer.",
+     "reveal": "« Prédire » ce qui est à venir et de mettre en œuvre « un plan » pour le gérer."
+    },
+    {
+     "type": "reveal",
+     "text": "Si j'écoute bien et que je communique calmement et clairement, je serai meilleur à « ...... »",
+     "reveal": "Leadership"
+    },
+    {
+     "type": "reveal",
+     "text": "Les gens ne peuvent pas lire dans nos pensées. Nous ne communiquerons pas si nous « … ».",
+     "reveal": "Arrête de parler"
+    },
+    {
+     "type": "reveal",
+     "text": "« Il y a trop de travail » est une excuse inacceptable pour ne pas faire le quotidien « ......... »",
+     "reveal": "Contrôles de sécurité"
+    },
+    {
+     "type": "reveal",
+     "text": "Il y aura un bien meilleur résultat si je me souviens de faire un plan et « ........... »",
+     "reveal": "COMMUNIQUEZ ce plan à l'équipe qui peut m'aider."
+    },
+    {
+     "type": "reveal",
+     "text": "Travaillez ensemble et le travail sera plus «……»",
+     "reveal": "Facile"
+    },
+    {
+     "type": "reveal",
+     "text": "Pour donner à la première tentative de sécuriser les voies respiratoires le meilleur succès...",
+     "reveal": "Positionnez correctement le patient."
+    },
+    {
+     "text": "Vrai ou faux : « Un patient est normalement préoxygéné lorsque nous pouvons voir 100 % de saturations d'O2 sur le moniteur ».",
+     "options": [
+      "Vrai",
+      "Faux"
+     ],
+     "answer": 1,
+     "explain": "FAUX ! Bonne ventilation sans fuite, à 10LPM 100 % O2, pendant un minimum de 3 minutes. Mais n'oubliez jamais que nous devons attendre plus longtemps : environ 3 min 20 secondes. Il est impossible de donner 100 % d'oxygène avec un concentrateur d'oxygène !"
+    },
+    {
+     "type": "reveal",
+     "text": "Le meilleur moment pour chercher de l'aide est :",
+     "reveal": "Avant de commencer la procédure."
+    },
+    {
+     "text": "Vrai ou faux : j'obtiendrai une concentration maximale d'oxygène si je monte le débitmètre d'oxygène aussi haut que possible...",
+     "options": [
+      "Vrai",
+      "Faux"
+     ],
+     "answer": 1,
+     "explain": "FAUX ! Vous obtiendrez en fait 32,5 % de concentration d'O2 en moins que possible !"
+    },
+    {
+     "text": "Vrai ou faux : Il est sûr de continuer à essayer d'intuber parce que nous pouvons toujours revenir à la ventilation avec le masque.",
+     "options": [
+      "Vrai",
+      "Faux"
+     ],
+     "answer": 1,
+     "explain": "FAUX ! « Après trop de tentatives, vous ne pourrez pas ventiler avec le masque parce que VOUS avez endommagé les voies respiratoires... »"
+    },
+    {
+     "type": "reveal",
+     "text": "La règle d’or pour les tentatives d’intubation est la suivante : un maximum de « …..» tentatives et seulement « …» de plus si l’aide d’expert arrive plus tard.",
+     "reveal": "Un maximum de TROIS tentatives et seulement UNE de plus si l’aide d’expert arrive plus tard. 3 (+1) MAX !"
+    },
+    {
+     "type": "reveal",
+     "text": "Presque toujours la cause des accidents d'avion. Presque toujours la même cause de complications pendant les urgences respiratoires. Qu'est-ce que je suis ?",
+     "reveal": "Erreur humaine"
+    }
+   ],
+   "fixes": [
+    "« 3 (?+1) MAX » écrit « 3 (+1) MAX ».",
+    "Les réponses à compléter sont montrées à la demande ; la personne dit elle-même si elle avait la bonne réponse."
+   ]
   }
  ]
 }

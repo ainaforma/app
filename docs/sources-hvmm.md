@@ -24,7 +24,7 @@ Mandritsara, Claude writes no dose or threshold: it comes from these sheets, and
 | Awake fibreoptic intubation | topical lidocaine technique and maximum | D1 lesson (done: `apprendre/lecons.json`) |
 | Transfusion competency assessment, Dossier de compétences (Jan 2024) | competency questions and sign-off grid | D2 quiz (done: `apprendre/quiz.json`), D3 logbook (not built: blank grid only) |
 | Tatitra (audit), consent form malagasy | post-op recall audit, consent in Malagasy | E2, G |
-| PAACS and HDU tutorials (pptx) | teaching slides | D1 |
+| PAACS and HDU tutorials (pptx) | teaching slides | D1 (done: airway emergencies, inotropes, recovery, fluids/renal in `apprendre/lecons.json`) |
 | Endoscope reprocessing, autoclave, distiller manuals | not anaesthesia | none |
 
 The ICU ventilation protocol (5/12/23, `sources/hvmm-icu/`) also gives the intubation drugs (p.3) and the sedation options (p.11): transcribed with a French translation in `medicaments/reanimation.json` (B1).
