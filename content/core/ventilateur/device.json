@@ -64,22 +64,25 @@
   "circuits": [
     {
       "id": "leak",
-      "label": "Fuite",
-      "long": "Circuit à fuite (masque, VNI/CPAP)"
+      "label": "Leakage",
+      "long": "Circuit à fuite (masque, VNI/CPAP)",
+      "fr": "Circuit à fuite (masque, VNI/CPAP)"
     },
     {
       "id": "valve",
-      "label": "Valve exp.",
-      "long": "Circuit à valve expiratoire active (trachéotomie)"
+      "label": "Exhalation Valve",
+      "long": "Circuit à valve expiratoire active (trachéotomie)",
+      "fr": "Circuit à valve expiratoire active (trachéotomie)"
     }
   ],
   "settings": {
     "pinsp": {
-      "label": "P insp",
+      "label": "Insp Pressure",
       "unit": "cmH2O",
       "min": 4,
       "max": 50,
-      "step": 1
+      "step": 1,
+      "fr": "P insp"
     },
     "peep": {
       "label": "PEEP",
@@ -89,63 +92,71 @@
       "step": 1,
       "offCircuits": [
         "valve"
-      ]
+      ],
+      "fr": "PEEP"
     },
     "cpap": {
       "label": "CPAP",
       "unit": "cmH2O",
       "min": 4,
       "max": 20,
-      "step": 1
+      "step": 1,
+      "fr": "CPAP"
     },
     "rate": {
-      "label": "Fréquence",
+      "label": "Breath Rate",
       "unit": "/min",
       "min": 4,
       "max": 40,
-      "step": 1
+      "step": 1,
+      "fr": "Fréquence"
     },
     "backupRate": {
-      "label": "Fréq. secours",
+      "label": "Backup Rate",
       "unit": "/min",
       "min": 4,
       "max": 40,
-      "step": 1
+      "step": 1,
+      "fr": "Fréq. secours"
     },
     "ti": {
-      "label": "Ti",
+      "label": "Insp Time",
       "unit": "s",
       "min": 0.3,
       "max": 5,
-      "step": 0.1
+      "step": 0.1,
+      "fr": "Ti"
     },
     "backupTi": {
-      "label": "Ti secours",
+      "label": "Backup Insp Time",
       "unit": "s",
       "min": 0.3,
       "max": 5,
-      "step": 0.1
+      "step": 0.1,
+      "fr": "Ti secours"
     },
     "rise": {
-      "label": "Montée",
+      "label": "Rise Time",
       "unit": "",
       "min": 1,
       "max": 9,
       "step": 1,
-      "source": "Manual p.66: a low setting gives a faster rise."
+      "source": "Manual p.66: a low setting gives a faster rise.",
+      "fr": "Montée"
     },
     "riseVcv": {
-      "label": "Montée",
+      "label": "Rise Time",
       "unit": "%",
       "min": 50,
       "max": 90,
       "step": 10,
       "off": true,
       "simulated": true,
-      "source": "Manual p.66: % of the inspiration time (min 0.3 s) over which the volume is delivered; Off = 100 %."
+      "source": "Manual p.66: % of the inspiration time (min 0.3 s) over which the volume is delivered; Off = 100 %.",
+      "fr": "Montée"
     },
     "trigIn": {
-      "label": "Trigger insp",
+      "label": "Insp Trigger",
       "unit": "",
       "min": 1,
       "max": 9,
@@ -154,51 +165,59 @@
         "PCV(A)",
         "VCV(A)"
       ],
-      "source": "Manual p.68: 1 most sensitive, 9 least sensitive; Off only in PCV and VCV."
+      "source": "Manual p.68: 1 most sensitive, 9 least sensitive; Off only in PCV and VCV.",
+      "fr": "Trigger insp"
     },
     "trigEx": {
-      "label": "Trigger exp",
+      "label": "Exp Trigger",
       "unit": "",
       "min": 1,
       "max": 9,
       "step": 1,
-      "source": "Manual p.70: 1 = 10 % decrease of peak flow … 9 = 90 % decrease (1 most sensitive)."
+      "source": "Manual p.70: 1 = 10 % decrease of peak flow … 9 = 90 % decrease (1 most sensitive).",
+      "fr": "Trigger exp"
     },
     "minTi": {
-      "label": "Ti min",
+      "label": "Min Insp Time",
       "unit": "s",
       "min": 0.3,
       "max": 3,
       "step": 0.1,
-      "off": true
+      "off": true,
+      "fr": "Ti min"
     },
     "maxTi": {
-      "label": "Ti max",
+      "label": "Max Insp Time",
       "unit": "s",
       "min": 0.3,
       "max": 3,
       "step": 0.1,
-      "off": true
+      "off": true,
+      "fr": "Ti max"
     },
     "vt": {
-      "label": "Vt",
+      "label": "Tidal Volume",
       "unit": "ml",
       "min": 100,
       "max": 2500,
-      "step": 10
+      "step": 10,
+      "fr": "Vt"
     },
     "flowPattern": {
-      "label": "Débit",
+      "label": "Flow Pattern",
       "options": [
         {
           "id": "square",
-          "label": "Carré"
+          "label": "Square",
+          "fr": "Carré"
         },
         {
           "id": "decel",
-          "label": "Décélérant"
+          "label": "Decelerating",
+          "fr": "Décélérant"
         }
-      ]
+      ],
+      "fr": "Débit"
     }
   },
   "modeSettings": {
@@ -277,49 +296,57 @@
     "verify": true,
     "_note": "Conditions, ranges and priorities from the manual where a page is given; the rest (marked \"verify\") written by Claude. Texts on screen are French translations by Claude, to check against the firmware's French.",
     "highP": {
-      "label": "P haute",
+      "label": "High Pressure",
       "unit": "cmH2O",
       "min": 5,
       "max": 60,
       "step": 1,
       "default": 30,
       "priority": "high",
-      "text": "Pression haute",
+      "text": "High Pressure",
       "breaths": 3,
-      "source": "p.112: limit reached for 3 consecutive breaths; the breath is ended at the limit"
+      "source": "p.112: limit reached for 3 consecutive breaths; the breath is ended at the limit",
+      "fr": "Pression haute",
+      "fr_label": "P haute"
     },
     "lowP": {
-      "label": "P basse",
+      "label": "Low Pressure",
       "unit": "cmH2O",
       "min": 1,
       "max": 50,
       "step": 1,
       "default": 3,
       "priority": "high",
-      "text": "Pression basse",
+      "text": "Low Pressure",
       "delayS": 15,
-      "source": "p.114: pressure fails to reach the limit for 15 s (disconnection is a cause)"
+      "source": "p.114: pressure fails to reach the limit for 15 s (disconnection is a cause)",
+      "fr": "Pression basse",
+      "fr_label": "P basse"
     },
     "highPEEP": {
-      "label": "PEEP haute",
+      "label": "High PEEP",
       "onOff": true,
       "default": true,
       "priority": "medium",
-      "text": "PEEP haute",
+      "text": "High PEEP",
       "delayS": 15,
-      "source": "p.116: 30 % or 2 cmH2O above the set PEEP for 15 s"
+      "source": "p.116: 30 % or 2 cmH2O above the set PEEP for 15 s",
+      "fr": "PEEP haute",
+      "fr_label": "PEEP haute"
     },
     "lowPEEP": {
-      "label": "PEEP basse",
+      "label": "Low PEEP",
       "onOff": true,
       "default": true,
       "priority": "medium",
-      "text": "PEEP basse",
+      "text": "Low PEEP",
       "delayS": 60,
-      "source": "p.117: 30 % below the set PEEP for 60 s"
+      "source": "p.117: 30 % below the set PEEP for 60 s",
+      "fr": "PEEP basse",
+      "fr_label": "PEEP basse"
     },
     "highVt": {
-      "label": "Vt haut",
+      "label": "High Vt",
       "unit": "ml",
       "min": 100,
       "max": 3000,
@@ -327,13 +354,15 @@
       "default": 1000,
       "off": true,
       "priority": "medium",
-      "text": "Vt haut",
+      "text": "High Vt",
       "delayS": 15,
       "source": "p.118–119",
-      "verifyDefault": true
+      "verifyDefault": true,
+      "fr": "Vt haut",
+      "fr_label": "Vt haut"
     },
     "lowVt": {
-      "label": "Vt bas",
+      "label": "Low Vt",
       "unit": "ml",
       "min": 50,
       "max": 2000,
@@ -341,13 +370,15 @@
       "default": 200,
       "off": true,
       "priority": "high",
-      "text": "Vt bas",
+      "text": "Low Vt",
       "delayS": 15,
       "source": "p.120–121",
-      "verifyDefault": true
+      "verifyDefault": true,
+      "fr": "Vt bas",
+      "fr_label": "Vt bas"
     },
     "highMV": {
-      "label": "VM haut",
+      "label": "High MV",
       "unit": "L/min",
       "min": 1,
       "max": 40,
@@ -355,13 +386,15 @@
       "default": 15,
       "off": true,
       "priority": "medium",
-      "text": "Volume minute haut",
+      "text": "High MV",
       "delayS": 15,
       "source": "p.122–123",
-      "verifyDefault": true
+      "verifyDefault": true,
+      "fr": "Volume minute haut",
+      "fr_label": "VM haut"
     },
     "lowMV": {
-      "label": "VM bas",
+      "label": "Low MV",
       "unit": "L/min",
       "min": 0.5,
       "max": 30,
@@ -369,12 +402,14 @@
       "default": 3,
       "off": true,
       "priority": "medium",
-      "text": "Volume minute bas",
+      "text": "Low MV",
       "delayS": 15,
-      "verify": true
+      "verify": true,
+      "fr": "Volume minute bas",
+      "fr_label": "VM bas"
     },
     "highRate": {
-      "label": "FR haute",
+      "label": "High Breath Rate",
       "unit": "/min",
       "min": 10,
       "max": 70,
@@ -382,12 +417,14 @@
       "default": 35,
       "off": true,
       "priority": "medium",
-      "text": "Fréquence haute",
+      "text": "High Breath Rate",
       "delayS": 15,
-      "verify": true
+      "verify": true,
+      "fr": "Fréquence haute",
+      "fr_label": "FR haute"
     },
     "apnoea": {
-      "label": "Apnée",
+      "label": "Apnea",
       "unit": "s",
       "min": 5,
       "max": 60,
@@ -395,15 +432,17 @@
       "default": 15,
       "off": true,
       "priority": "high",
-      "text": "Apnée",
+      "text": "Apnea",
       "modes": [
         "PSV",
         "CPAP"
       ],
-      "verify": true
+      "verify": true,
+      "fr": "Apnée",
+      "fr_label": "Apnée"
     },
     "highLeak": {
-      "label": "Fuite",
+      "label": "High Leakage",
       "unit": "L/min",
       "min": 10,
       "max": 120,
@@ -411,15 +450,17 @@
       "default": 60,
       "off": true,
       "priority": "info",
-      "text": "Fuite importante",
+      "text": "High Leakage",
       "delayS": 15,
-      "verify": true
+      "verify": true,
+      "fr": "Fuite importante",
+      "fr_label": "Fuite"
     }
   },
   "monitor": {
     "_note": "Names from the manual p.54–58. With a leak circuit the volumes are expired (Vte, MVe); with an exhalation valve circuit inspired (Vti, MVi). No SpO2, pulse, FiO2 or CO2: those need accessories (iOxy, FiO2 sensor, CO2 module) that HVMM does not have.",
     "ppeak": {
-      "label": "Ppic",
+      "label": "Ppeak",
       "unit": "cmH2O"
     },
     "peep": {
@@ -427,7 +468,7 @@
       "unit": "cmH2O"
     },
     "pmean": {
-      "label": "Pmoy",
+      "label": "Pmean",
       "unit": "cmH2O"
     },
     "vt": {
@@ -437,21 +478,21 @@
       "valve": "Vti"
     },
     "mv": {
-      "label": "VM",
-      "unit": "L/min",
-      "leak": "VMe",
-      "valve": "VMi"
+      "label": "MV",
+      "unit": "l",
+      "leak": "MVe",
+      "valve": "MVi"
     },
     "rate": {
-      "label": "FR tot",
-      "unit": "/min"
+      "label": "Total Rate",
+      "unit": "bpm"
     },
     "spontRate": {
-      "label": "FR spont",
-      "unit": "/min"
+      "label": "Spont Rate",
+      "unit": "bpm"
     },
     "spontPct": {
-      "label": "% spont",
+      "label": "% Spont",
       "unit": "%"
     },
     "ie": {
@@ -459,27 +500,23 @@
       "unit": ""
     },
     "ti": {
-      "label": "Ti",
+      "label": "Insp Time",
       "unit": "s"
     },
     "rise": {
-      "label": "Montée",
+      "label": "Rise Time",
       "unit": ""
     },
     "leak": {
-      "label": "Fuite",
-      "unit": "L/min"
+      "label": "Leakage",
+      "unit": "l/min"
     }
   },
   "field": [
-    "ppeak",
-    "peep",
-    "vt",
-    "mv",
     "rate",
-    "leak",
-    "ie",
-    "ti"
+    "spontPct",
+    "mv",
+    "ie"
   ],
   "menu": {
     "verify": true,
@@ -491,75 +528,90 @@
         "pages": [
           {
             "id": "mode",
-            "title": "Mode"
+            "title": "Mode",
+            "fr": "Mode"
           }
-        ]
+        ],
+        "fr": "Mode"
       },
       {
         "id": "setup",
-        "label": "Réglages",
+        "label": "Setup",
         "pages": [
           {
             "id": "setup1",
-            "title": "Réglages 1"
+            "title": "Setup",
+            "fr": "Réglages 1"
           },
           {
             "id": "setup2",
-            "title": "Réglages 2"
+            "title": "Setup",
+            "fr": "Réglages 2"
           }
-        ]
+        ],
+        "fr": "Réglages"
       },
       {
         "id": "alarm",
-        "label": "Alarmes",
+        "label": "Alarm",
         "pages": [
           {
             "id": "alarm1",
-            "title": "Alarmes 1"
+            "title": "Alarm Settings",
+            "fr": "Alarmes 1"
           },
           {
             "id": "alarm2",
-            "title": "Alarmes 2"
+            "title": "Alarm Settings",
+            "fr": "Alarmes 2"
           },
           {
             "id": "history",
-            "title": "Historique alarmes / événements"
+            "title": "Alarm/Event History",
+            "fr": "Historique alarmes / événements"
           }
-        ]
+        ],
+        "fr": "Alarmes"
       },
       {
         "id": "monitor",
-        "label": "Moniteur",
+        "label": "Monitor",
         "pages": [
           {
             "id": "monitor",
-            "title": "Moniteur"
+            "title": "Monitor",
+            "fr": "Moniteur"
           },
           {
             "id": "curves",
-            "title": "Courbes"
+            "title": "Curves",
+            "fr": "Courbes"
           },
           {
             "id": "trends",
-            "title": "Tendances"
+            "title": "Trends",
+            "fr": "Tendances"
           }
-        ]
+        ],
+        "fr": "Moniteur"
       },
       {
         "id": "others",
-        "label": "Autres",
+        "label": "Others",
         "pages": [
           {
             "id": "others",
-            "title": "Autres"
+            "title": "Others",
+            "fr": "Autres"
           }
-        ]
+        ],
+        "fr": "Autres"
       }
     ],
     "ventilation": [
       {
         "id": "pressure",
-        "label": "Pression",
+        "label": "Pressure",
         "modes": [
           "PSV",
           "PSV(TgV)",
@@ -569,7 +621,8 @@
           "PCV(A+TgV)",
           "PCV-SIMV",
           "PCV-MPV"
-        ]
+        ],
+        "fr": "Pression"
       },
       {
         "id": "volume",
@@ -579,14 +632,16 @@
           "VCV(A)",
           "VCV-SIMV",
           "VCV-MPV"
-        ]
+        ],
+        "fr": "Volume"
       },
       {
         "id": "cpap",
         "label": "CPAP",
         "modes": [
           "CPAP"
-        ]
+        ],
+        "fr": "CPAP"
       }
     ],
     "itemsPerPage": 6,
@@ -596,7 +651,40 @@
     "audioPauseS": 60,
     "_audioPauseS": "from the NHS patient leaflet; not found in the manual",
     "stopConfirmS": 10,
-    "_stopConfirmS": "manual p.39: press the side On/Off button within 10 s"
+    "_stopConfirmS": "manual p.39: press the side On/Off button within 10 s",
+    "breathModes": [
+      {
+        "id": "support",
+        "label": "Support"
+      },
+      {
+        "id": "mpv",
+        "label": "MPV"
+      },
+      {
+        "id": "ac",
+        "label": "Assist/Control"
+      },
+      {
+        "id": "simv",
+        "label": "SIMV"
+      }
+    ],
+    "modeOf": {
+      "pressure": {
+        "support": "PSV",
+        "ac": "PCV(A)",
+        "simv": "PCV-SIMV",
+        "mpv": "PCV-MPV"
+      },
+      "volume": {
+        "ac": "VCV(A)",
+        "simv": "VCV-SIMV",
+        "mpv": "VCV-MPV"
+      },
+      "cpap": {}
+    },
+    "_modeNote": "Mode page as on HVMM's Vivo 50 (photo): rows Ventilation Mode [Pressure | Volume | CPAP], Breath Mode [Support | MPV | Assist/Control | SIMV], Device Mode [Clinical | Home], Reset to Basic Settings. The title (e.g. VCV(A)) follows from ventilation + breath mode."
   },
   "model": {
     "verify": true,
@@ -664,7 +752,7 @@
         "unit": "%"
       },
       "tgv": {
-        "label": "% en TgV",
+        "label": "% in TgV",
         "unit": "%"
       },
       "spo2": {
@@ -672,15 +760,15 @@
         "unit": "%"
       },
       "pulse": {
-        "label": "Pouls",
-        "unit": "/min"
+        "label": "Pulse Rate",
+        "unit": "bpm"
       },
       "etco2": {
         "label": "EtCO2",
         "unit": "mmHg"
       },
       "inspco2": {
-        "label": "CO2 insp",
+        "label": "InspCO2",
         "unit": "mmHg"
       }
     }
@@ -691,5 +779,30 @@
     "pressureTick": 10,
     "volumeMax": 3000,
     "volumeTick": 1000
+  },
+  "_fieldNote": "Monitoring box beside a menu page: 4 values, as on HVMM's own Vivo 50 (photo, Dec 2026: Total Rate, % Spont, MVi, I:E).",
+  "screen": {
+    "_note": "English words shown on the simulated display, as on HVMM's units (English firmware). Those not seen on a photo are marked verify in REVIEW.md.",
+    "verify": [
+      "standby?",
+      "others items",
+      "yes/no"
+    ],
+    "standby": "VENTILATOR STANDBY",
+    "monitoring": "Monitoring",
+    "pressureBar": "Pressure (cmH2O)",
+    "volumeBar": "Volume (ml)",
+    "ventilationMode": "Ventilation Mode",
+    "breathMode": "Breath Mode",
+    "deviceMode": "Device Mode",
+    "clinical": "Clinical",
+    "home": "Home",
+    "reset": "Reset to Basic Settings",
+    "circuit": "Patient Circuit",
+    "pretest": "Pre-use Test",
+    "yes": "Yes",
+    "no": "No",
+    "curvesHint": "Press Monitor for Curves",
+    "noHistory": "—"
   }
 }

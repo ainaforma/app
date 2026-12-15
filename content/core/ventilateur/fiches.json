@@ -23,8 +23,8 @@
       "steps": [
         "Appuyer sur le bouton latéral : l'appareil s'allume en veille.",
         "Sur un vrai appareil : faire le test avant utilisation (non simulé ici).",
-        "Vérifier le circuit (Autres), le mode (Mode) et les réglages (Réglages) selon la prescription.",
-        "Régler les alarmes (Alarmes).",
+        "Vérifier le circuit (« Others » → « Patient Circuit »), le mode (« Mode ») et les réglages (« Setup ») selon la prescription.",
+        "Régler les alarmes (« Alarm »).",
         "Brancher le patient, puis maintenir Start/Stop jusqu'à ce que la barre soit pleine."
       ],
       "mistakes": [
@@ -52,7 +52,7 @@
       "title": "Mode domicile",
       "what": "En mode domicile, les réglages sont verrouillés : le patient ou la famille ne peut pas les changer par erreur.",
       "steps": [
-        "Mode → Mode appareil → Domicile, puis confirmer avec « Oui ».",
+        "« Mode » → « Device Mode » → « Home », puis confirmer avec le bouton « Yes ».",
         "Pour revenir en mode clinique : maintenir − et + ensemble jusqu'à ce que la barre soit pleine."
       ],
       "mistakes": [
@@ -65,7 +65,7 @@
       "title": "Type de circuit",
       "what": "Circuit à fuite : masque, VNI et CPAP, avec un orifice de fuite. Circuit à valve expiratoire : trachéotomie, ventilation invasive.",
       "steps": [
-        "Autres → Circuit. Le changement n'est possible qu'en veille.",
+        "« Others » → « Patient Circuit » : « Leakage » (circuit à fuite) ou « Exhalation Valve » (valve expiratoire). Le changement n'est possible qu'en veille.",
         "Le circuit choisi doit être celui monté sur l'appareil."
       ],
       "mistakes": [
@@ -76,7 +76,7 @@
       "id": "pause-audio",
       "kind": "geste",
       "title": "Pause audio des alarmes",
-      "what": "Le bouton de pause coupe le son des alarmes pendant 60 secondes. L'alarme reste affichée.",
+      "what": "Le bouton de pause audio (cloche barrée) coupe le son des alarmes pendant 60 secondes. L'alarme reste affichée.",
       "steps": [
         "Appuyer sur la pause pour travailler au calme.",
         "Regarder le patient, corriger la cause.",
@@ -99,7 +99,8 @@
       ],
       "keys": [
         "cpap"
-      ]
+      ],
+      "screen": "« Mode » → « CPAP », puis « Setup » → « CPAP »"
     },
     {
       "id": "pinsp",
@@ -113,7 +114,8 @@
       ],
       "keys": [
         "pinsp"
-      ]
+      ],
+      "screen": "PSV : « Mode » → « Pressure » + « Support »"
     },
     {
       "id": "peep",
@@ -202,7 +204,8 @@
       "keys": [
         "rate",
         "ti"
-      ]
+      ],
+      "screen": "« Mode » → « Pressure » + « Assist/Control » = PCV(A)"
     },
     {
       "id": "vcv",
@@ -217,7 +220,8 @@
         "vt",
         "riseVcv",
         "flowPattern"
-      ]
+      ],
+      "screen": "« Mode » → « Volume » + « Assist/Control » = VCV(A)"
     },
     {
       "id": "alarme-highP",

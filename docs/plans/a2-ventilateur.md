@@ -66,6 +66,18 @@ rate, Spont rate, % Spont, SpO2, Pulse rate / I:E, Insp time, Rise time, EtCO2, 
 and empty (Leakage greyed on a valve circuit), "Press Monitor for Curves"; ▲ − + ▼ as a cross beside the screen,
 five round buttons under it, Start/Stop below. Standby screen reads "VENTILATOR STANDBY".
 
+**From HVMM's own units** (Joel's photos, Dec 2026, kept private in sources/photos/): English firmware. Vivo 50:
+LEDs down the left (Ti, mains, DC, batteries, alarm, audio paused); screen in two halves: left = mode title (VCV(A)),
+pressure and volume bargraphs, "Monitoring" box with battery and circuit icons and 4 values (Total Rate, % Spont,
+MVi, I:E); right = the section page with the time. Mode page: rows of choices, the current one boxed: Ventilation
+Mode [Pressure | Volume | CPAP], Breath Mode [Support | MPV | Assist/Control | SIMV], Device Mode [Clinical | Home],
+Reset to Basic Settings. Vivo 65 (also at HVMM): same layout plus Patient Mode [Adult | Paediatric], title
+"PCV(A)-Adult", ◀ ▶ instead of − +, VENTILATOR STANDBY in the bargraph area.
+
+**Language (Joel):** the display shows the device's English words, because the nurses must recognise them to make
+changes; everything around it (hints under the screen, help, patient panel, Fiches) is French. Each Fiche gives the
+English words to look for ("À l'écran"). English words not seen on a photo are listed in REVIEW.md to check.
+
 **Still open**
 - Not found in the manual pages read: low MV, high rate, apnoea, high leak alarms; L/min per trigger step; ms per rise
   step; default settings; audio pause duration (60 s from the NHS leaflet); French wording on the firmware.
