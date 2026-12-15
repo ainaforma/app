@@ -16,12 +16,13 @@ import { enfantPage } from './views/enfant.js';
 import { checklistsIndex, checklistPage, mountChecklist } from './views/checklists.js';
 import { reveilIndex, vitalPage, mountVital, admissionPage } from './views/reveil.js';
 import { preopPage } from './views/preop.js';
+import { apprendreIndex, lessonPage, mountLesson, quizPage, mountQuiz } from './views/apprendre.js';
 import { ventIndex, ventPatients, mountVent, ventFiches, ventFiche, ventProtocole } from './views/vent.js';
 
 const app = document.getElementById('app');
 let cleanup = () => {};
 
-// Routes: #/ · #/profil · #/ventilateur[/libre[/<patient>] | /fiches[/<id>]] · #/simulations · #/sim/<id> · #/algorithmes · #/algo/<id>?kg=18 · #/calculs · #/enfant?p=<kg> · #/checklists[/<id>] · #/reveil[/vital|/admission] · #/preop · #/apropos · #/role/<id>
+// Routes: #/ · #/profil · #/ventilateur[/libre[/<patient>] | /fiches[/<id>]] · #/simulations · #/sim/<id> · #/algorithmes · #/algo/<id>?kg=18 · #/calculs · #/enfant?p=<kg> · #/checklists[/<id>] · #/reveil[/vital|/admission] · #/preop · #/apprendre[/<lesson>] · #/quiz/<id> · #/apropos · #/role/<id>
 function route() {
   cleanup(); cleanup = () => {};
   const [path, query] = (location.hash.slice(1) || '/').split('?');
@@ -61,6 +62,14 @@ function route() {
     window.scrollTo(0, 0);
     return;
   }
+  else if ((parts[0] === 'apprendre' || parts[0] === 'quiz') && parts[1]) {
+    const isQuiz = parts[0] === 'quiz';
+    app.innerHTML = back('#/apprendre') + (isQuiz ? quizPage(parts[1]) : lessonPage(parts[1]));
+    cleanup = isQuiz ? mountQuiz(app, parts[1]) : mountLesson(app, parts[1]);
+    window.scrollTo(0, 0);
+    return;
+  }
+  else if (parts[0] === 'apprendre' || parts[0] === 'quiz') html = back('#/') + apprendreIndex();
   else if (parts[0] === 'preop') html = back('#/') + preopPage();
   else if (parts[0] === 'reveil' && parts[1] === 'vital') {
     app.innerHTML = back('#/reveil') + vitalPage();

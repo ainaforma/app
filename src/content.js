@@ -16,7 +16,8 @@ export const medicaments = edition.medicaments;
 export const enfant = edition.enfant;
 export const checklists = edition.checklists;
 export const reveil = edition.reveil;
-export const preop = edition.preop;               // the site's pre-op chart headings (B4), or null             // the site's recovery cards (C1), or null     // the site's checklists (B3), or null             // the site's paediatric sheet (B2), or null   // { perfusions, reanimation, fentanyl } from the site's sheets, or null   // { device, patients } or null (no Vivo 50 type ventilator)
+export const preop = edition.preop;
+export const apprendre = edition.apprendre;       // the site's lessons and quizzes (D1, D2), or null               // the site's pre-op chart headings (B4), or null             // the site's recovery cards (C1), or null     // the site's checklists (B3), or null             // the site's paediatric sheet (B2), or null   // { perfusions, reanimation, fentanyl } from the site's sheets, or null   // { device, patients } or null (no Vivo 50 type ventilator)
 
 export function algorithm(id) { return algorithms.find((a) => a.id === id); }
 export function scenario(id) { return scenarios.find((s) => s.id === id); }

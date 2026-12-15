@@ -3,6 +3,13 @@
 The newest entry appears in the app: version, date, and the "Quoi de neuf" bullets (in French, for the nurses).
 Add a new entry at the top for every release. "Notes" is for us only.
 
+## 0.13.0 – 2026-12-15
+### Quoi de neuf
+- Nouveau : Apprendre. Les fiches de l'hôpital « Intubation éveillée » (avec la dose maximale de lidocaïne selon le poids) et « La meilleure position pour l'intubation » (adulte, enfant, bébé).
+- Quiz : l'évaluation de compétence en transfusion sanguine (22 questions), avec correction. Le meilleur score est gardé sur le téléphone.
+### Notes
+- D1/D2 from the HVMM training and competency files; answers are the ones highlighted in the answer document. D3 logbook not built (no skills list in the sources).
+
 ## 0.12.0 – 2026-12-15
 ### Quoi de neuf
 - Nouveau : Consultation préanesthésique. Les rubriques de la fiche de l'hôpital (antécédents, examen, labo, intubation, ASA, jeûne, plan), pour ne rien oublier pendant la visite.

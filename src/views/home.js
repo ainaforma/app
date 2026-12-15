@@ -1,6 +1,6 @@
 import { t } from '../i18n.js';
 import { esc } from '../util.js';
-import { site, sections, scenarios, algorithms, algorithm, ventilateur, medicaments, enfant, checklists, reveil, preop } from '../content.js';
+import { site, sections, scenarios, algorithms, algorithm, ventilateur, medicaments, enfant, checklists, reveil, preop, apprendre } from '../content.js';
 import { release } from '../release.js';
 import { load } from '../store.js';
 import { orderSections } from '../role.js';
@@ -34,6 +34,13 @@ const SECTIONS = {
     if (!medicaments && !enfant) return null;           // only where the site has its own drug sheets
     const row = (href, title, desc) => `<a class="idx" href="${href}"><span class="idx-t"><b>${esc(title)}</b><small>${esc(desc)}</small></span><span class="idx-s">${esc(t('vent.open'))}</span></a>`;
     return { count: t('meds.count'), rows: (enfant ? row('#/enfant', t('enfant.title'), t('enfant.desc')) : '') + (medicaments ? row('#/calculs', t('meds.title'), t('meds.desc')) : '') };
+  },
+  apprendre() {
+    if (!apprendre) return null;                        // only where the site has its own teaching sheets
+    const row = (href, title, desc) => `<a class="idx" href="${href}"><span class="idx-t"><b>${esc(title)}</b><small>${esc(desc)}</small></span><span class="idx-s">${esc(t('vent.open'))}</span></a>`;
+    return { count: t('learn.count', { n: apprendre.lessons.length + apprendre.quizzes.length }),
+      rows: [...apprendre.lessons.map((l) => row(`#/apprendre/${l.id}`, l.title, l.sections.map((s) => s.title).join(' · '))),
+        ...apprendre.quizzes.map((q) => row(`#/quiz/${q.id}`, q.title, t('learn.nq', { n: q.questions.length + (q.matching ? 1 : 0) })))].join('') };
   },
   reveil() {
     if (!reveil) return null;                           // only where the site has its own recovery sheets

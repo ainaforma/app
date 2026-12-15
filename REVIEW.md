@@ -705,6 +705,72 @@ Check against the operating manual (doc. 004970/005003) or a real device. Ranges
 - [ ] **Fuite importante** (alarme): La fuite non intentionnelle est au-dessus de la limite. Étapes : Regarder d'abord le patient : conscience, couleur, mouvements du thorax, SpO2 sur le moniteur patient. / Masque mal posé ou mal serré : repositionner. / Bouche ouverte sous masque nasal. / Circuit percé ou mal branché. / Si vous ne trouvez pas la cause ou si le patient va mal : ventiler au ballon avec de l'oxygène et appeler le médecin responsable du patient. Erreurs : Serrer très fort le masque : blessure du nez, inconfort.
 - [ ] **Réinhalation** (alarme): Le circuit est réglé sur « Leakage » mais l'appareil ne mesure presque pas de fuite : l'air expiré ne sort peut-être pas, et le patient réinhale son CO2. Étapes : Regarder le patient d'abord : conscience, respiration, SpO2. / Chercher la sortie de l'air expiré : la valve de fuite du circuit est-elle là et libre ? Si le circuit n'a pas de valve, le masque est-il ventilé ? / Vérifier le réglage « Patient Circuit » : il doit être celui du circuit monté (faire le test avant utilisation en veille). / Si le patient est somnolent, épuisé ou désature : appeler le médecin responsable du patient. Erreurs : Couper le son et repartir sans chercher la cause. / Boucher la valve de fuite ou les orifices du masque pour « réduire la fuite ».
 
+### Apprendre (D1 lessons, D2 quiz): `content/sites/mandritsara/apprendre/lecons.json`, `content/sites/mandritsara/apprendre/quiz.json`
+
+#### Intubation éveillée (fibroscopie) (HVMM, « Awake fibreoptic intubation HVMM »): French translation by Claude
+
+- [ ] **Fixes:** « Con rm », « e cacy » : lettres « fi », « ffi » perdues dans le PDF, rétablies (« Confirm », « efficacy »). « max ow » lu comme « max flow ».
+- [ ] **Intubation éveillée : 7 règles** (Awake Intubation):
+  - 1. Prepare EVERYTHING before patient enters.
+    → 1. Tout préparer AVANT que le patient entre.
+  - 2. Stay calm, quiet & patient.
+    → 2. Rester calme, silencieux et patient.
+  - 3. Educate team and the patient.
+    → 3. Expliquer à l'équipe et au patient.
+  - 4. Maintain oxygen throughout procedure. (i.e Nasal prongs max flow)
+    → 4. Garder l'oxygène pendant toute la procédure (par ex. lunettes nasales, débit maximal).
+  - 5. Take time for Local anaesthetic to work. (Repeat as needed).
+    → 5. Laisser à l'anesthésique local le temps d'agir (recommencer si besoin).
+  - 6. Be ready and willing to postpone procedure.
+    → 6. Être prêt à reporter la procédure, et accepter de le faire.
+  - 7. Confirm placement BEFORE General anaesthetic. (Carina + ETCO₂)
+    → 7. Confirmer la position de la sonde AVANT l'anesthésie générale (carène + EtCO₂).
+- [ ] **Anesthésie topique : lidocaïne** (Topicalisation):
+  - Lignocaine (1-10%)
+    → Lidocaïne (1–10 %)
+  - Onset: 5 min
+    → Délai d'action : 5 min
+  - Peak plasma concentration in 20-30 mins
+    → Concentration plasmatique maximale en 20–30 min
+  - Duration of action: 30-60 min
+    → Durée d'action : 30–60 min
+  - Terminal elimination half-life: 1.5 - 2 h
+    → Demi-vie d'élimination : 1,5–2 h
+  - Total Dose MUST NOT exceed 9mg/kg
+    → La dose totale NE DOIT PAS dépasser 9 mg/kg
+  - E.g. 60KG = 540mg total:
+    → Par ex. 60 kg = 540 mg au total :
+  - Nebuliser: 10mL 2% lignocaine (200mg) (note some will be lost in vapour)
+    → Nébuliseur : 10 ml de lidocaïne 2 % (200 mg) (une partie se perd dans la vapeur)
+  - McKenzie technique to nose: 5mL 2% lignocaine (100mg)
+    → Technique de McKenzie, nez : 5 ml de lidocaïne 2 % (100 mg)
+  - McKenzie technique to mouth/throat: 5mL 2% lignocaine (100mg)
+    → Technique de McKenzie, bouche/gorge : 5 ml de lidocaïne 2 % (100 mg)
+  - McKenzie technique spray as you go: 5mL 2% lignocaine (100mg)
+    → Technique de McKenzie, « spray as you go » : 5 ml de lidocaïne 2 % (100 mg)
+  - Use Atomisers! “Increased tolerance and efficacy (surface area of local anaesthetic is increased).”
+    → Utilisez des atomiseurs ! « Meilleure tolérance et meilleure efficacité (la surface couverte par l'anesthésique local est plus grande). »
+- [ ] **Nébuliseur, McKenzie, « spray as you go »** (Nebuliser · McKenzie technique · Spray as you go):
+  - Nebuliser: The patient is instructed to breathe in through the nose.
+    → Nébuliseur : on demande au patient d'inspirer par le nez.
+  - McKenzie technique: Oxygen hose 4 L/min. 3-way tap. Syringe. Catheter (20-gauge). Local 1-2 mL doses.
+    → Technique de McKenzie : tuyau d'oxygène à 4 L/min, robinet à 3 voies, seringue, cathéter (20 G). Anesthésique local par doses de 1–2 ml.
+  - Spray as you go: (Local tap off when not injecting + No suction when injecting)
+    → « Spray as you go » : (robinet de l'anesthésique local fermé quand on n'injecte pas + pas d'aspiration pendant l'injection)
+- [ ] **Calculated with the weight:** Dose totale maximale de lidocaïne 9 mg/kg × kg, and in ml of lidocaïne 2 % (20 mg/ml).
+#### La meilleure position pour l'intubation (HVMM, « La meilleure position pour l'intubation » (adulte, enfant, bébé)): the sheet's own French
+
+- [ ] **Fixes:** « reni ement » : lettres « ffl » perdues dans le PDF, rétablies (« reniflement »). / Les photos des fiches ne sont pas reprises.
+- [ ] **Adulte:** Élévation de la tête + Extension du cou / La tête sur lit + Extension du cou
+- [ ] **Enfant:** « Position de reniflement » / Légère élévation de la tête + extension du cou.
+- [ ] **Bébé:** « Position de reniflement » / Serviette pliée sous les épaules + légère extension du cou.
+#### Transfusion sanguine - Évaluation de compétence (HVMM, « Évaluation de compétence en transfusion sanguine (Évaluation Numéro 001) » et ses réponses (mis à jour en janvier 2024))
+
+- [ ] **Answers (the highlighted ones in the answer document):** 1 Oui, 2 C, 3 Oui, 4 Oui, 5 A, 6 C, 7 Vrai, 8 Oui, 9 B, 10 D, 11 Faux, 12 D, 13 Oui, 14 B, 15 D, 16 B, 17 C, 18 D, 19 Vrai, 20 Oui, 21 C; 22: Mr Tsara A Pos ← A Pos/A Neg/O Neg/O Pos, Mme Vary O Pos ← O Pos/O Neg, Mr Didy O Neg ← O Neg, Mme Kely A Neg ← A Neg/O Neg, Mr Hely AB Pos ← A Pos/A Neg/B Pos/B Neg/AB Pos/AB Neg/O Pos/O Neg, Mme Tongasoa B Neg ← B Neg/O Neg, Mr Vitsyvitsy AB Neg ← AB Neg/A Neg/B Neg/O Neg, Mme chief de service B Pos ← B Pos/B Neg/O Pos/O Neg
+- [ ] **Fixes:** Doubles espaces retirés. Les fautes du texte d’origine sont gardées. / Question 22 : « O pos » écrit « O Pos » ; « Tous les groupes sanguins » détaillé en 8 groupes pour la correction.
+- [ ] **Question 18:** the highlighted answer is "every 5 minutes for 15 minutes, then every hour for 4 more hours". Please confirm this is the intended answer.
+- [ ] **Not built:** D3 skills logbook (the "Dossier de compétences" is only a blank sign-off grid; a skills list per role would have to be written); the PAACS/HDU/airway slides (pptx/key); the NYSORA article on regional anaesthesia for awake intubation (third-party publication).
+
 ### Consultation préanesthésique (B4): `content/sites/mandritsara/preop/preop.json` (HVMM, « preop anaes chart 17oct22 » (V3 10/22))
 
 - [ ] **Headings:** Antécédents: Problème d’anesthésie, Chirurgicaux, Cardio-vasculaire, Pulmonaire, Allergique, Métabolique/Diabète, Neurologique, Tabagisme, Alcool, Autres · Pédiatrique: Aucun, Prématuré, IVRS, MUAC (pour les enfants de 6 mois à 5 ans) : rouge / jaune / vert, Autres · Obstétricaux: Aucune, Prééclampsie/éclampsie, Hémorragie, Autres · Traitement(s) · Examen Clinique: Temp (⁰C), Poids (kg), TA, Pouls (b/min), Sp02 (%), Cardiovasculaire : Normale / Souffle / Œdème, Pulmonaire : Libre / Crépitations / Sifflante, Neurologique : Conscient / Non-coopérant / Inconscient, Coloration : Coloré / Pâleur / Cyanosé · Labo: GB, Hb, Pl, K+, Cr, Gly, Temps de saignement · Evaluation des conditions d’intubation: Mallampati, Dents : Manquantes / Bougent / Prothèses · Circonstances: Programmée, Urgence · Technique d’Anesthésie: AG : Avec IOT / Sans IOT / sédation, Locorégional : RA / Bloc périphériques · Complication attendue: intubation difficile, cardiopathie, hémorragie, diabète, autres · Plan: Avis favorable pour anesthésie, Discuter avec Chirurgien(ne), Consentement du patient : oui / non

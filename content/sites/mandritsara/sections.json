@@ -7,7 +7,7 @@
     {"id": "materiel", "visible": false},
     {"id": "calculs", "visible": true},
     {"id": "checklists", "visible": true},
-    {"id": "apprendre", "visible": false},
+    {"id": "apprendre", "visible": true},
     {"id": "quiz", "visible": false},
     {"id": "protocoles", "visible": false}
   ]

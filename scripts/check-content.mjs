@@ -118,6 +118,22 @@ function checkEdition(id) {
       else if (x.en.length !== x.fr.length) err(`${e.files.ventProtocole}: section ${x.id}: ${x.en.length} lines in en but ${x.fr.length} in fr`);
     }
   }
+  // D1 lessons, D2 quizzes: translations line for line, every answer index exists, matching solvable.
+  if (e.apprendre) {
+    for (const l of e.apprendre.lessons) for (const s of l.sections) {
+      if (!s.id || !s.title || !Array.isArray(s.fr)) err(`${e.files.lecons}: ${l.id}/${s.id || '?'} needs id, title and fr`);
+      if (s.en && s.en.length !== s.fr.length) err(`${e.files.lecons}: ${l.id}/${s.id}: ${s.en.length} lines in en but ${s.fr.length} in fr`);
+    }
+    for (const q of e.apprendre.quizzes) {
+      q.questions.forEach((x, i) => { if (!(x.answer >= 0 && x.answer < x.options.length)) err(`${e.files.quiz}: ${q.id} question ${i + 1}: answer ${x.answer} is not an option`); });
+      const M = q.matching;
+      if (M) {
+        // Is there a way to give every patient a different compatible donor? (small: try all orders)
+        const fit = (i, used) => i === M.patients.length || M.donors.some((d, j) => !used.has(j) && M.patients[i].compatible.includes(d.group) && fit(i + 1, new Set([...used, j])));
+        if (!fit(0, new Set())) err(`${e.files.quiz}: ${q.id} matching question has no solution`);
+      }
+    }
+  }
   // B4 pre-op chart headings.
   if (e.preop && (!e.preop.groups.length || !e.preop.asa.length || !e.preop.fasting.items.length)) err(`${e.files.preop}: needs groups, asa and fasting`);
   // C1 recovery: every VITAL letter has scores 2, 1, 0 and the pulse is given for every age band.
@@ -171,7 +187,7 @@ function checkEdition(id) {
       }
     }
   }
-  return { errors, summary: `[${id}] ${e.algorithms.length} algorithms, ${e.scenarios.length} scenarios${e.ventilateur ? `, ventilator (${e.ventilateur.fiches.length} fiches)` : ''}${e.medicaments ? ', drug sheets' : ''}${e.enfant ? ', children\'s card' : ''}${e.checklists ? `, ${e.checklists.lists.length} checklists` : ''}${e.reveil ? ', recovery cards' : ''}${e.preop ? ', pre-op chart' : ''}` };
+  return { errors, summary: `[${id}] ${e.algorithms.length} algorithms, ${e.scenarios.length} scenarios${e.ventilateur ? `, ventilator (${e.ventilateur.fiches.length} fiches)` : ''}${e.medicaments ? ', drug sheets' : ''}${e.enfant ? ', children\'s card' : ''}${e.checklists ? `, ${e.checklists.lists.length} checklists` : ''}${e.reveil ? ', recovery cards' : ''}${e.preop ? ', pre-op chart' : ''}${e.apprendre ? `, ${e.apprendre.lessons.length} lessons, ${e.apprendre.quizzes.length} quiz` : ''}` };
 }
 
 const ids = process.env.SITE ? [process.env.SITE] : siteIds();

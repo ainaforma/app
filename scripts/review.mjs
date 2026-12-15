@@ -56,6 +56,22 @@ if (vent) {
   }
   for (const x of vent.fiches) out += `- [ ] **${x.title}** (${x.kind}): ${escal(x.what)}${x.start ? ' Départ : ' + escal(x.start) : ''}${x.steps ? ' Étapes : ' + x.steps.map(escal).join(' / ') : ''}${x.mistakes ? ' Erreurs : ' + x.mistakes.join(' / ') : ''}\n`;
 }
+// D1 lessons, D2 quiz.
+const ap = edition().apprendre;
+if (ap) {
+  out += `\n### Apprendre (D1 lessons, D2 quiz): \`${edition().files.lecons}\`, \`${edition().files.quiz}\`\n\n`;
+  for (const l of ap.lessons) {
+    out += `#### ${l.title} (${l.source}): ${l.translated ? 'French translation by Claude' : "the sheet's own French"}\n\n- [ ] **Fixes:** ${(l.fixes || []).join(' / ')}\n`;
+    for (const s of l.sections) out += s.en ? `- [ ] **${s.title}** (${s.en_title}):\n${s.en.map((x, i) => `  - ${x}\n    → ${s.fr[i]}`).join('\n')}\n` : `- [ ] **${s.title}:** ${s.fr.join(' / ')}\n`;
+    if (l.calc) out += `- [ ] **Calculated with the weight:** ${l.calc.label} ${l.calc.perKg} ${l.calc.unit}/kg × kg, and in ml of ${l.calc.conc.map((c) => `${c.label} (${c.perMl} mg/ml)`).join(', ')}.\n`;
+  }
+  for (const q of ap.quizzes) {
+    out += `#### ${q.title} (${q.source})\n\n- [ ] **Answers (the highlighted ones in the answer document):** ${q.questions.map((x, i) => `${i + 1} ${x.options.length > 2 ? 'ABCD'[x.answer] : x.options[x.answer]}`).join(', ')}${q.matching ? '; 22: ' + q.matching.patients.map((p) => `${p.name} ${p.group} ← ${p.compatible.join('/')}`).join(', ') : ''}\n`;
+    out += `- [ ] **Fixes:** ${q.fixes.join(' / ')}\n`;
+    out += `- [ ] **Question 18:** the highlighted answer is "every 5 minutes for 15 minutes, then every hour for 4 more hours". Please confirm this is the intended answer.\n`;
+  }
+  out += `- [ ] **Not built:** D3 skills logbook (the "Dossier de compétences" is only a blank sign-off grid; a skills list per role would have to be written); the PAACS/HDU/airway slides (pptx/key); the NYSORA article on regional anaesthesia for awake intubation (third-party publication).\n`;
+}
 // B4 pre-op chart.
 const pre = edition().preop;
 if (pre) out += `\n### Consultation préanesthésique (B4): \`${edition().files.preop}\` (${pre.source})\n\n- [ ] **Headings:** ${pre.groups.map((g) => `${g.title}${g.items.length ? ': ' + g.items.join(', ') : ''}`).join(' · ')}\n- [ ] **ASA:** ${pre.asa.map((a) => `${a.class} ${a.text}`).join(' / ')}. **Fasting:** ${pre.fasting.items.join(' / ')}\n- [ ] **Not included:** ${pre.notIncluded.join(' / ')}\n`;

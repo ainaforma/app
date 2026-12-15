@@ -74,7 +74,7 @@
   "section.materiel": "Matériel",
   "section.materiel.desc": "Le matériel et son utilisation (bientôt).",
   "section.apprendre": "Apprendre",
-  "section.apprendre.desc": "Notions de base (bientôt).",
+  "section.apprendre.desc": "Les fiches de formation et l'évaluation de compétence de l'hôpital.",
   "role.question": "Je suis :",
   "role.anesthesiste": "Infirmier(ère) anesthésiste",
   "role.reveil": "Infirmier(ère) de réveil / réanimation",
@@ -328,5 +328,18 @@
   "reveil.total": "Total",
   "reveil.left": "Encore {n} lettre(s) à coter.",
   "reveil.reset": "Nouveau patient",
-  "preop.desc": "Les rubriques de la fiche préanesthésique de l'hôpital : antécédents, examen, labo, intubation, ASA, jeûne, plan."
+  "preop.desc": "Les rubriques de la fiche préanesthésique de l'hôpital : antécédents, examen, labo, intubation, ASA, jeûne, plan.",
+  "learn.lessons": "Fiches",
+  "learn.count": "{n} fiches et quiz",
+  "learn.nq": "{n} questions",
+  "learn.start": "Commencer",
+  "learn.check": "Vérifier",
+  "learn.again": "Recommencer",
+  "learn.left": "Encore {n} question(s).",
+  "learn.done": "Terminé. Le meilleur score est gardé sur ce téléphone.",
+  "learn.right": "Juste.",
+  "learn.wrong": "Non : la bonne réponse est {a}.",
+  "learn.match.none": "{p} : pas encore de poche.",
+  "learn.match.bad": "{p} ({g}) ne peut pas recevoir {d} ({dg}).",
+  "learn.match.twice": "Une poche est utilisée deux fois."
 }
