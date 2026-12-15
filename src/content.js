@@ -12,7 +12,8 @@ export const sections = edition.sections;
 export const monitorSettings = edition.monitor;
 export const catalogue = edition.catalogue;
 export const ventilateur = edition.ventilateur;
-export const medicaments = edition.medicaments;   // { perfusions, reanimation, fentanyl } from the site's sheets, or null   // { device, patients } or null (no Vivo 50 type ventilator)
+export const medicaments = edition.medicaments;
+export const enfant = edition.enfant;             // the site's paediatric sheet (B2), or null   // { perfusions, reanimation, fentanyl } from the site's sheets, or null   // { device, patients } or null (no Vivo 50 type ventilator)
 
 export function algorithm(id) { return algorithms.find((a) => a.id === id); }
 export function scenario(id) { return scenarios.find((s) => s.id === id); }

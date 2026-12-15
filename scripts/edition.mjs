@@ -86,6 +86,7 @@ export function loadEdition(siteId = DEFAULT_SITE) {
   // B1 drug calculator: the hospital's own sheets (dilution tables, protocols). Only editions that have them show it.
   const meds = { perfusions: single(siteId, 'medicaments/perfusions.json'), reanimation: single(siteId, 'medicaments/reanimation.json'),
     fentanyl: single(siteId, 'medicaments/fentanyl.json') };
+  const enfant = single(siteId, 'enfant/carte.json');      // B2 children's card: the site's paediatric sheet
   const hasMeds = Object.values(meds).some(Boolean);
   const vent = { device: single(siteId, 'ventilateur/device.json'), patients: single(siteId, 'ventilateur/patients.json'),
     fiches: single(siteId, 'ventilateur/fiches.json'), protocole: single(siteId, 'ventilateur/protocole.json') };
@@ -103,11 +104,13 @@ export function loadEdition(siteId = DEFAULT_SITE) {
       protocole: vent.protocole ? vent.protocole.data : null,   // the hospital's own ventilation protocol, if it has one
       // Which units the simulator offers: the site's ventilators that device.json describes (vivo50, vivo65).
       models: site.equipment.ventilators.filter((v) => vent.device.data.models && vent.device.data.models[v]) } : null,
+    enfant: enfant ? enfant.data : null,
     medicaments: hasMeds ? Object.fromEntries(Object.entries(meds).map(([k, f]) => [k, f ? f.data : null])) : null,
     catalogue: catalogue ? catalogue.data : { drugGroups: [], ventilators: [], anaesthesiaMachines: [] },
     files: { sections: sections && sections.file, monitor: monitor && monitor.file, catalogue: catalogue && catalogue.file,
       ventDevice: vent.device && vent.device.file, ventPatients: vent.patients && vent.patients.file,
       ventFiches: vent.fiches && vent.fiches.file, ventProtocole: vent.protocole && vent.protocole.file,
+      enfant: enfant && enfant.file,
       meds: Object.fromEntries(Object.entries(meds).map(([k, f]) => [k, f && f.file])) }
   };
 }
@@ -150,6 +153,7 @@ export function editionPlugin(siteId) {
         catalogue: e.catalogue,
         ventilateur: e.ventilateur,
         medicaments: e.medicaments,
+        enfant: e.enfant,
         pdf: hasPdf(siteId) ? pdfName(siteId) : null
       });
     }

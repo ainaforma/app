@@ -3,6 +3,12 @@
 The newest entry appears in the app: version, date, and the "Quoi de neuf" bullets (in French, for the nurses).
 Add a new entry at the top for every release. "Notes" is for us only.
 
+## 0.9.0 – 2026-12-15
+### Quoi de neuf
+- Nouveau : Carte enfant. La feuille « Anesthésie pédiatrique (HVMM) » par poids (2,5 à 40 kg) : doses, voie aérienne, ventilateur, liquides. Une carte à imprimer par poids.
+### Notes
+- B2 transcribed from the Aug 23 xlsx, nothing calculated. REVIEW.md lists 9 cells that differ from dose/kg × weight (propofol 35 kg, ampicilline 2,5 and 30 kg, ceftriaxone and métronidazole caps) and the empty ET depth row.
+
 ## 0.8.0 – 2026-12-15
 ### Quoi de neuf
 - Nouveau : Calculs – médicaments. Entrez le poids du patient : débits en ml/h de noradrénaline, adrénaline et dopamine (pousse-seringue ou perfuseur), d'après les tableaux de l'hôpital, avec le tableau complet.

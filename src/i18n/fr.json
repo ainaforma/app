@@ -296,5 +296,14 @@
   "meds.source": "Source : {source}.",
   "meds.sourceTranslated": "Traduit de : {source}. Le texte anglais d'origine est sous chaque partie. En cas de doute, le protocole papier fait foi.",
   "meds.original": "Texte d'origine (anglais)",
-  "meds.english": "Version anglaise de la feuille"
+  "meds.english": "Version anglaise de la feuille",
+  "enfant.title": "Carte enfant",
+  "enfant.desc": "Anesthésie pédiatrique de l'hôpital, de 2,5 à 40 kg : doses, voie aérienne, ventilateur, liquides. À imprimer.",
+  "enfant.warn": "Les valeurs sont celles de la feuille « Anesthésie pédiatrique (HVMM) », recopiées telles quelles ; rien n'est calculé. Choisissez la colonne de poids. Pour un autre poids, calculez avec la dose par kg et faites vérifier.",
+  "enfant.choose": "Choisissez le poids de l'enfant.",
+  "enfant.weight": "Poids",
+  "enfant.print": "Imprimer cette carte",
+  "enfant.unit": "unités",
+  "enfant.perKg": "dose (/kg)",
+  "enfant.note": "En cas de doute, la feuille papier fait foi."
 }

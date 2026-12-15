@@ -56,6 +56,29 @@ if (vent) {
   }
   for (const x of vent.fiches) out += `- [ ] **${x.title}** (${x.kind}): ${escal(x.what)}${x.start ? ' Départ : ' + escal(x.start) : ''}${x.steps ? ' Étapes : ' + x.steps.map(escal).join(' / ') : ''}${x.mistakes ? ' Erreurs : ' + x.mistakes.join(' / ') : ''}\n`;
 }
+// B2 children's card: transcribed as is; list the cells that differ from "dose per kg × weight".
+const enf = edition().enfant;
+if (enf) {
+  const num = (s) => parseFloat(String(s).replace(',', '.'));
+  const span = (s) => String(s).replace(/(ml|mg)\/kg/, '').trim().split('-').map(num);
+  out += `\n### Carte enfant (B2): \`${edition().files.enfant}\`, transcribed from the sheet, nothing calculated\n\n`;
+  out += `- [ ] **Transcription fixes:** ${enf.fixes.join(' / ')}\n`;
+  const odd = [];
+  for (const g of enf.groups) for (const r of g.rows) {
+    if (!r.perKg || /4-2-1/.test(r.perKg)) continue;
+    const per = span(r.perKg);
+    r.values.forEach((v, i) => {
+      const got = span(v), kg = enf.weights[i];
+      if (got.some(isNaN)) return;
+      const want = per.map((x) => x * kg);
+      const ok = per.length === 2 && got.length === 1 ? got[0] >= want[0] - 1e-9 && got[0] <= want[1] + 1e-9 : got.length === want.length && got.every((x, j) => Math.abs(x - want[j]) < 1e-6);
+      if (!ok) odd.push(`${r.label} at ${kg} kg: sheet ${v} ${r.unit}, ${r.perKg} × ${kg} kg = ${want.map((x) => +x.toFixed(3)).join('-')}`);
+    });
+  }
+  out += `- [ ] **Cells that differ from dose per kg × weight (kept as on the sheet; some may be intended maximums):**\n${odd.map((o) => `  - ${o}`).join('\n')}\n`;
+  out += `- [ ] **Empty row:** "ET tube - profondeur (âge/2 + 12)" has no values on the sheet; shown as —.\n`;
+  out += `- [ ] **Dashes:** éphédrine "-" at 2,5 and 5 kg; kétamine (IM) "-" from 30 kg. Shown as on the sheet.\n`;
+}
 // B1 drug calculator: the hospital's sheets, the listed transcription fixes, the translation, and what the app adds.
 const meds = edition().medicaments;
 if (meds) {
