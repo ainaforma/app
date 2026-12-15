@@ -367,7 +367,7 @@
    "translated": false,
    "fixes": [
     "Les schémas et photos des diapositives ne sont pas repris ; seuls les mots des diapositives sont gardés.",
-    "La diapositive « Traitement d’urgence » (bolus d’éphédrine et d’adrénaline) n’est pas reprise : elle écrit « Ephedrine bolus 1mg dans 10ml », alors que le protocole de réanimation dit 30 mg dans 10 ml. À corriger avant de l’ajouter."
+    "Diapositive « Traitement d’urgence » : « Ephedrine bolus 1mg dans 10ml » corrigé en 30 mg dans 10 ml (confirmé ; c’est la dilution du protocole de réanimation)."
    ],
    "sections": [
     {
@@ -425,6 +425,14 @@
       "Noradrénaline / Adrénaline : 0,05 – 0,5 mcg/kg/min. Dopamine / Dobutamine : 5-20 mcg/kg/min. (Débits en ml/h : voir Calculs – médicaments.)",
       "Système d’administration : PSE ou kit perfusion.",
       "VOIE VEINEUSE UNIQUE. SURVEILLANCE RÉGULIÈRE DU SITE IV. SURVEILLANCE RÉGULIÈRE DE LA TENSION ARTÉRIELLE."
+     ]
+    },
+    {
+     "id": "urgence",
+     "title": "Traitement d’urgence",
+     "fr": [
+      "Éphédrine bolus : 30 mg dans 10 ml. Donner 2-3 ml.",
+      "Adrénaline bolus : 1 mg dans 10 ml. Donner 1 ml."
      ]
     }
    ]

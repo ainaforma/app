@@ -70,7 +70,7 @@ if (ap) {
     out += `- [ ] **Fixes:** ${q.fixes.join(' / ')}\n`;
     if (q.id === 'transfusion-001') out += `- [ ] **Question 18:** the highlighted answer is "every 5 minutes for 15 minutes, then every hour for 4 more hours". Please confirm this is the intended answer.\n`;
   }
-  out += `- [ ] **Not built:** D3 skills logbook (the "Dossier de compétences" is only a blank sign-off grid; a skills list per role would have to be written); the slides that are mostly pictures or lecture commentary (respiratory tutorial, PAACS I, Surgical Critical Care); the "Traitement d’urgence" slide of the HDU cardiac tutorial (ephedrine "1mg dans 10ml" vs 30 mg in 10 ml in the ICU protocol); the NYSORA article on regional anaesthesia for awake intubation (third-party publication).\n`;
+  out += `- [ ] **Not built:** D3 skills logbook (the "Dossier de compétences" is only a blank sign-off grid; a skills list per role would have to be written); the slides that are mostly pictures or lecture commentary (respiratory tutorial, PAACS I, Surgical Critical Care); the NYSORA article on regional anaesthesia for awake intubation (third-party publication).\n`;
 }
 // B4 pre-op chart.
 const pre = edition().preop;
