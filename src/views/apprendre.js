@@ -58,7 +58,11 @@ export function quizPage(id) {
   const M = Q.matching;
   return `<h1 class="page">${esc(Q.title)}</h1><p class="meds-warn">${esc(Q.note)}</p>
     ${Q.questions.map((q, i) => `<section class="quiz-q" data-q="${i}"><p class="quiz-text"><b>${esc(q.text)}</b></p>
-      ${q.options.map((o, j) => `<button type="button" class="opt quiz-opt" data-q="${i}" data-o="${j}">${q.options.length > 2 ? `<b>${LETTERS[j]}.</b> ` : ''}${esc(o)}</button>`).join('')}
+      ${q.type === 'reveal'
+        ? `<button type="button" class="btn quiz-show" data-q="${i}">${esc(t('learn.show'))}</button>
+           <div class="quiz-reveal" hidden><p class="quiz-ans">${esc(q.reveal)}</p>
+             <div class="btns"><button type="button" class="btn quiz-self" data-q="${i}" data-ok="1">${esc(t('learn.had'))}</button><button type="button" class="btn quiz-self" data-q="${i}" data-ok="0">${esc(t('learn.hadNot'))}</button></div></div>`
+        : q.options.map((o, j) => `<button type="button" class="opt quiz-opt" data-q="${i}" data-o="${j}">${q.options.length > 2 ? `<b>${LETTERS[j]}.</b> ` : ''}${esc(o)}</button>`).join('')}
       <p class="quiz-fb" role="status"></p></section>`).join('')}
     ${M ? `<section class="quiz-q" id="quiz-match"><p class="quiz-text"><b>${esc(M.text)}</b></p>
       ${M.patients.map((p, i) => `<label class="quiz-pair"><span>${esc(p.name)} : <b>${esc(p.group)}</b></span>
@@ -93,8 +97,18 @@ export function mountQuiz(root, id) {
       const sec = b.closest('.quiz-q');
       sec.querySelectorAll('.quiz-opt').forEach((x) => { x.disabled = true; if (Number(x.dataset.o) === q.answer) x.classList.add('right'); });
       if (!right) b.classList.add('wrong');
-      sec.querySelector('.quiz-fb').textContent = right ? t('learn.right') : t('learn.wrong', { a: q.options.length > 2 ? LETTERS[q.answer] : q.options[q.answer] });
+      sec.querySelector('.quiz-fb').textContent = (right ? t('learn.right') : t('learn.wrong', { a: q.options.length > 2 ? LETTERS[q.answer] : q.options[q.answer] })) + (q.explain ? ' ' + q.explain : '');
       update();
+      return;
+    }
+    const show = e.target.closest('.quiz-show');
+    if (show) { show.hidden = true; show.closest('.quiz-q').querySelector('.quiz-reveal').hidden = false; return; }
+    const self = e.target.closest('.quiz-self');
+    if (self) {
+      const i = Number(self.dataset.q);
+      if (!(i in answers)) { answers[i] = self.dataset.ok === '1'; update(); }
+      const sec = self.closest('.quiz-q');
+      sec.querySelectorAll('.quiz-self').forEach((x) => { x.disabled = true; x.classList.toggle('primary', x === self); });
       return;
     }
     if (e.target.closest('[data-act="match"]')) {
@@ -117,6 +131,9 @@ export function mountQuiz(root, id) {
       root.querySelectorAll('.quiz-opt').forEach((x) => { x.disabled = false; x.classList.remove('right', 'wrong'); });
       root.querySelectorAll('.quiz-fb').forEach((x) => { x.textContent = ''; });
       root.querySelectorAll('#quiz-match select').forEach((s) => { s.value = ''; });
+      root.querySelectorAll('.quiz-show').forEach((x) => { x.hidden = false; });
+      root.querySelectorAll('.quiz-reveal').forEach((x) => { x.hidden = true; });
+      root.querySelectorAll('.quiz-self').forEach((x) => { x.disabled = false; x.classList.remove('primary'); });
       update(); window.scrollTo(0, 0);
     }
   };

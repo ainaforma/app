@@ -125,7 +125,7 @@ function checkEdition(id) {
       if (s.en && s.en.length !== s.fr.length) err(`${e.files.lecons}: ${l.id}/${s.id}: ${s.en.length} lines in en but ${s.fr.length} in fr`);
     }
     for (const q of e.apprendre.quizzes) {
-      q.questions.forEach((x, i) => { if (!(x.answer >= 0 && x.answer < x.options.length)) err(`${e.files.quiz}: ${q.id} question ${i + 1}: answer ${x.answer} is not an option`); });
+      q.questions.forEach((x, i) => { if (x.type === 'reveal' ? !x.reveal : !(x.answer >= 0 && x.answer < x.options.length)) err(`${e.files.quiz}: ${q.id} question ${i + 1}: answer ${x.answer} is not an option`); });
       const M = q.matching;
       if (M) {
         // Is there a way to give every patient a different compatible donor? (small: try all orders)

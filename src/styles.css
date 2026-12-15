@@ -515,3 +515,4 @@ h1.page{font:700 26px/1.1 var(--cond);text-transform:uppercase;letter-spacing:.0
 .quiz-fb{font-weight:700;margin:4px 0 0}
 .quiz-pair{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--rule)}
 .quiz-pair select{min-height:48px;font:inherit;font-size:15px;max-width:100%}
+.quiz-ans{font-weight:700;padding:8px 0 0 12px;border-left:4px solid var(--green)}
