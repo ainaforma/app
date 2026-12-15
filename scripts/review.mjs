@@ -1,6 +1,7 @@
 // Rewrites the generated part of REVIEW.md: every piece of scenario text that is NOT from the PDF.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { readAll, findStep, edition } from './lib.mjs';
+import { withAppel } from '../src/vent/escalation.js';
 const algos = Object.fromEntries(readAll('algorithms').map(({ data }) => [data.id, data]));
 const monitor = edition().monitor;
 const v = (o) => Object.entries(o || {}).map(([k, x]) => `${k} ${x}`).join(', ') || '(no change)';
@@ -43,7 +44,10 @@ if (vent) {
   out += `- [ ] **Menu (French names, sub-pages by pressing a section button again):** ${d.menu.sections.map((x) => `${x.label} (${x.pages.map((p) => p.title).join(', ')})`).join(' · ')}; hold Start/Stop ${d.menu.holdStartStopMs / 1000} s; hold − and + ${d.menu.holdUnlockMs / 1000} s to leave Home mode; audio pause ${d.menu.audioPauseS} s; side switch must confirm the stop within ${d.menu.stopConfirmS} s.\n`;
   out += `- [ ] **Model constants** (teaching approximations): ${Object.entries(d.model).filter(([k]) => k !== 'verify' && k[0] !== '_').map(([k, v]) => `${k} ${v}`).join(', ')}.\n`;
   out += `- [ ] **Patient presets:**\n`;
-  for (const p of vent.patients) out += `  - ${p.label}: ${p.weightKg} kg, C ${p.C} ml/cmH2O, R ${p.R} cmH2O/L/s, breathes ${p.rate}/min with effort ${p.effort} cmH2O, dead space ${p.deadSpace} ml, PaCO2 ${p.paco2} mmHg, shunt ${p.shunt} (${p.shuntMin} with a mean pressure of ${p.peepOpt} cmH2O), ${p.interface}\n`;
+  for (const p of vent.patients) out += `  - ${p.label}: ${p.weightKg} kg, C ${p.C} ml/cmH2O, R ${p.R} cmH2O/L/s, breathes ${p.rate}/min (effort set by the model so that breathing alone gives the PaCO2), dead space ${p.deadSpace} ml, PaCO2 ${p.paco2} mmHg, shunt ${p.shunt} (${p.shuntMin} with a mean pressure of ${p.peepOpt} cmH2O), ${p.interface}\n`;
+  const escal = (txt) => withAppel(edition().site, txt);
+  out += `\n#### Fiches (\`content/core/ventilateur/fiches.json\`): all text written by Claude\n\n`;
+  for (const x of vent.fiches) out += `- [ ] **${x.title}** (${x.kind}): ${escal(x.what)}${x.start ? ' Départ : ' + escal(x.start) : ''}${x.steps ? ' Étapes : ' + x.steps.map(escal).join(' / ') : ''}${x.mistakes ? ' Erreurs : ' + x.mistakes.join(' / ') : ''}\n`;
 }
 const p = new URL('../REVIEW.md', import.meta.url);
 const md = readFileSync(p, 'utf8');

@@ -348,3 +348,9 @@ h1.page{font:700 26px/1.1 var(--cond);text-transform:uppercase;letter-spacing:.0
 .vpat-svg .secr{fill:#e6dc9a;stroke:#9b8f3c}
 .vpat-svg .leak{stroke:#4d8fb0;stroke-width:2;stroke-linecap:round}
 .vpat-say{min-height:20px;margin:6px 0 0;font-size:14px;color:var(--muted)}
+.fiche-k{margin:0;font:700 12px var(--cond);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.fiche{padding:0 2px}
+.fiche p,.fiche li{font-size:16px;line-height:1.5}
+.fiche-bad li{color:var(--bad)}
+.vpat-prob{margin-top:8px;padding-top:8px;border-top:1px dashed var(--muted)}
+.vpat-prob .k{flex-basis:100%;font:700 11px var(--cond);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}

@@ -104,10 +104,16 @@ function checkEdition(id) {
       if (!['high', 'medium', 'info'].includes(a.priority)) err(`${f}: alarm ${k} priority must be high, medium or info`);
     }
     for (const k of d.field) if (!d.monitor[k]) err(`${f}: field "${k}" is not in monitor`);
-    const need = ['id', 'label', 'weightKg', 'C', 'R', 'rate', 'effort', 'deadSpace', 'paco2', 'shunt', 'shuntMin', 'peepOpt', 'interface'];
+    const need = ['id', 'label', 'weightKg', 'C', 'R', 'rate', 'deadSpace', 'paco2', 'shunt', 'shuntMin', 'peepOpt', 'interface'];
     for (const p of patients) for (const k of need) if (p[k] == null) err(`${e.files.ventPatients}: patient ${p.id || '?'} needs "${k}"`);
+
+    // Fiches: complete, and every setting or alarm they name exists.
+    for (const x of e.ventilateur.fiches) {
+      if (!x.id || !x.title || !x.what || !['reglage', 'alarme', 'geste'].includes(x.kind)) err(`${e.files.ventFiches}: fiche ${x.id || '?'} needs id, title, what and kind reglage/alarme/geste`);
+      for (const k of x.keys || []) if (!d.settings[k] && !d.alarms[k]) err(`${e.files.ventFiches}: fiche ${x.id} key "${k}" is neither a setting nor an alarm`);
+    }
   }
-  return { errors, summary: `[${id}] ${e.algorithms.length} algorithms, ${e.scenarios.length} scenarios${e.ventilateur ? ', ventilator' : ''}` };
+  return { errors, summary: `[${id}] ${e.algorithms.length} algorithms, ${e.scenarios.length} scenarios${e.ventilateur ? `, ventilator (${e.ventilateur.fiches.length} fiches)` : ''}` };
 }
 
 const ids = process.env.SITE ? [process.env.SITE] : siteIds();

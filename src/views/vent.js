@@ -8,11 +8,15 @@ import { ventilateur } from '../content.js';
 import { createSim, step, monitor, DT } from '../vent/lung.js';
 import { createAlarms, evaluate, started, audioPause, paused, audible, top, leds, count } from '../vent/alarms.js';
 import {
-  OFF, isSimulated, defaultsFor, setupItems, alarmItems, defaultLimits, stepValue, format, context, resolve, ventilationOf
+  OFF, isSimulated, setupItems, alarmItems, stepValue, format, context, resolve, ventilationOf, setupDevice
 } from '../vent/settings.js';
+import { withAppel } from '../vent/escalation.js';
+import { site } from '../content.js';
 
 const device = ventilateur && ventilateur.device;
 const banner = () => `<p class="vent-banner">${esc(device.banner)}</p>`;
+const sayAppel = (text) => withAppel(site, text);
+const fiches = () => (ventilateur && ventilateur.fiches) || [];
 
 export function ventIndex() {
   if (!device) return `<p>${esc(t('notFound'))}</p>`;
@@ -20,8 +24,7 @@ export function ventIndex() {
     <p class="note">${esc(t('vent.audience'))}</p>
     <div class="idx-list">
       <a class="idx" href="#/ventilateur/libre"><span class="idx-t"><b>${esc(t('vent.free'))}</b><small>${esc(t('vent.free.desc'))}</small></span><span class="idx-s">${esc(t('vent.open'))}</span></a>
-      <div class="idx off"><span class="idx-t"><b>${esc(t('vent.scenarios'))}</b><small>${esc(t('vent.soon'))}</small></span></div>
-      <div class="idx off"><span class="idx-t"><b>${esc(t('vent.fiches'))}</b><small>${esc(t('vent.soon'))}</small></span></div>
+      <a class="idx" href="#/ventilateur/fiches"><span class="idx-t"><b>${esc(t('vent.fiches'))}</b><small>${esc(t('vent.fiches.desc'))}</small></span><span class="idx-s">${esc(t('vent.open'))}</span></a>
     </div>
     <h2 class="about-h">${esc(t('vent.about'))}</h2>
     ${device.about.map((p) => `<p class="note">${esc(p)}</p>`).join('')}`;
@@ -35,6 +38,27 @@ export function ventPatients() {
       <span class="idx-t"><b>${esc(p.label)}</b><small>${esc(t('vent.patientLine', { kg: p.weightKg, iface: p.interface }))}</small></span></a>`).join('')}</div>`;
 }
 
+// ---------- the Fiches ----------
+
+export function ventFiches() {
+  if (!device) return `<p>${esc(t('notFound'))}</p>`;
+  const group = (kind) => `<h2 class="about-h">${esc(t('vent.fiches.' + kind))}</h2><div class="idx-list">${fiches().filter((f) => f.kind === kind)
+    .map((f) => `<a class="idx" href="#/ventilateur/fiches/${esc(f.id)}"><span class="idx-t"><b>${esc(f.title)}</b></span></a>`).join('')}</div>`;
+  return `<h1 class="page">${esc(t('vent.fiches'))}</h1>${banner()}${['geste', 'alarme', 'reglage'].map(group).join('')}`;
+}
+
+export function ventFiche(id) {
+  const f = fiches().find((x) => x.id === id);
+  if (!f) return `<p>${esc(t('notFound'))}</p>`;
+  const list = (cls, items) => items && items.length ? `<ul class="${cls}">${items.map((x) => `<li>${esc(sayAppel(x))}</li>`).join('')}</ul>` : '';
+  return `<article class="fiche"><p class="fiche-k">${esc(t('vent.fiches.' + f.kind))}</p><h1 class="page">${esc(f.title)}</h1>
+    <p>${esc(sayAppel(f.what))}</p>
+    ${f.start ? `<h2 class="about-h">${esc(t('vent.fiche.start'))}</h2><p>${esc(sayAppel(f.start))}</p>` : ''}
+    ${f.steps ? `<h2 class="about-h">${esc(t(f.kind === 'alarme' ? 'vent.fiche.alarmSteps' : 'vent.fiche.steps'))}</h2>${list('fiche-steps', f.steps)}` : ''}
+    ${f.mistakes ? `<h2 class="about-h">${esc(t('vent.fiche.mistakes'))}</h2>${list('fiche-bad', f.mistakes)}` : ''}
+    ${banner()}</article>`;
+}
+
 // ---------- the device ----------
 
 const KEYS = [
@@ -43,22 +67,18 @@ const KEYS = [
 const chunk = (list, n, i) => list.slice(i * n, i * n + n);
 const hhmm = () => { const d = new Date(); return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
 
+// Mode libre: the chosen patient on a switched-off ventilator, to try anything.
 export function mountVent(root, patientId) {
   const pt = device && ventilateur.patients.find((p) => p.id === patientId);
   if (!pt) { root.innerHTML = `<p>${esc(t('notFound'))}</p>`; return () => {}; }
   const M = device.model, menu = device.menu, SECS = menu.sections, PER = menu.itemsPerPage;
 
-  const dev = {
-    power: 'off', running: false, stopConfirmUntil: -1,
-    mode: 'PSV', modeShown: 'PSV', circuit: pt.interface === 'trachéotomie' ? 'valve' : 'leak', home: false,
-    settings: {}, limits: defaultLimits(device), sec: 3, page: 0, sel: -1, msg: null, confirm: null, help: false, sound: true,
-    patient: { disconnected: false, o2Lmin: 0, maskLeakK: 0 }
-  };
-  for (const m of ['PSV', 'CPAP', 'PCV(A)', 'VCV(A)']) dev.settings[m] = defaultsFor(device, m);
-  if (dev.circuit === 'valve') dev.mode = dev.modeShown = 'PCV(A)';
+  const dev = Object.assign(setupDevice(device, pt), { sec: 3, page: 0, sel: -1, msg: null, confirm: null, help: false, sound: true });
+  if (dev.power === 'on') { dev.sec = 0; dev.sel = 0; }
 
   const sim = createSim(pt, M);
   const alarms = createAlarms();
+  if (dev.running) started(alarms, 0);
   let params = resolve(device, dev);
   let mon = monitor(sim, pt, M);
 
@@ -87,6 +107,7 @@ export function mountVent(root, patientId) {
     <div class="btns vtools">
       <button type="button" class="btn" data-tool="help" aria-pressed="false">${esc(t('vent.helpBtn'))}</button>
       <button type="button" class="btn" data-tool="sound" aria-pressed="true">${esc(t('vent.sound'))}</button>
+      <a class="btn" href="#/ventilateur/fiches">${esc(t('vent.fiches'))}</a>
     </div>
   </div>`;
   const $ = (id) => root.querySelector('#' + id);
@@ -212,7 +233,7 @@ export function mountVent(root, patientId) {
     ].filter(Boolean).join(' ');
     const st = dev.settings[dev.mode];
     const setPeep = dev.mode === 'CPAP' ? st.cpap : (st.peep === OFF ? 0 : st.peep);
-    const BG = device.bargraphs, vNow = Math.max(0, sim.V - (sim.vAtStart || 0));
+    const BG = device.bargraphs, vNow = dev.running ? Math.max(0, sim.V - (sim.vAtStart || 0)) : 0;   // nothing measured in standby
     bar('vbar-p', sim.paw, BG.pressureMax, { peep: setPeep, lo: dev.limits.lowP, hi: dev.limits.highP });
     bar('vbar-v', vNow, BG.volumeMax, { lo: dev.limits.lowVt, hi: dev.limits.highVt });
     const pn = screen.querySelector('#vbar-p-n'), vn = screen.querySelector('#vbar-v-n');
@@ -285,6 +306,11 @@ export function mountVent(root, patientId) {
         <button type="button" class="btn" data-pat="sit" id="vp-sit"></button>
         <button type="button" class="btn" data-pat="disc" id="vp-disc"></button>
       </div>
+      <div class="vpat-c vpat-prob"><span class="k">${esc(t('vent.provoke'))}</span>
+        ${isTrach ? `<button type="button" class="btn" data-pat="p-secr">${esc(t('vent.provoke.secretions'))}</button>
+          <button type="button" class="btn" data-pat="p-block">${esc(t('vent.provoke.block'))}</button>`
+          : `<button type="button" class="btn" data-pat="p-leak">${esc(t('vent.provoke.leak'))}</button>`}
+      </div>
       <p class="vpat-say" id="vp-say" aria-live="polite"></p>`;
     updatePatient();
   }
@@ -295,7 +321,7 @@ export function mountVent(root, patientId) {
     const sp = Math.round(sim.spo2 * 100);
     const spEl = $('vp-spo2'); spEl.textContent = sp + ' %'; spEl.className = sp < 90 ? 'low' : '';
     $('vp-pulse').textContent = Math.round(mon.pulse) + '/min';
-    const eff = sim.drive < 0.2 ? 'none' : pt.effort * sim.drive >= 14 ? 'strong' : pt.effort * sim.drive >= 8 ? 'medium' : 'weak';
+    const eff = sim.drive < 0.2 ? 'none' : sim.effort * sim.drive >= 14 ? 'strong' : sim.effort * sim.drive >= 8 ? 'medium' : 'weak';
     $('vp-effort').textContent = t('vent.effort.' + eff);
     const cue = $('vp-cue'); cue.className = 'cue ' + (tired ? 'bad' : 'ok'); cue.textContent = t(tired ? 'vent.tired' : 'vent.comfortable');
     $('vp-o2').textContent = P.o2Lmin + ' L/min';
@@ -446,6 +472,10 @@ export function mountVent(root, patientId) {
     if (a === 'o2-') dev.patient.o2Lmin = Math.max(0, dev.patient.o2Lmin - 1);
     if (a === 'disc') dev.patient.disconnected = !dev.patient.disconnected;
     if (a === 'sit') dev.patient.sitUp = !dev.patient.sitUp;
+    // Problems the learner causes on purpose, to see the alarms and practise the fix (reposition, suction).
+    if (a === 'p-leak') { dev.patient.maskLeakK = M.problemLeakK; patMsg('vent.provoked.leak'); }
+    if (a === 'p-secr') { dev.patient.secretions = M.problemSecretions; patMsg('vent.provoked.secretions'); }
+    if (a === 'p-block') { dev.patient.tubeBlock = M.problemBlock; patMsg('vent.provoked.block'); }
     if (a === 'mask') { patMsg((dev.patient.maskLeakK || 0) > M.maskResidualK + 0.5 ? 'vent.maskFixed' : 'vent.maskOk'); dev.patient.maskLeakK = M.maskResidualK; }
     if (a === 'suction') { patMsg((dev.patient.secretions || 0) > 0.2 || (dev.patient.tubeBlock || 0) > 0.2 ? 'vent.suctionDone' : 'vent.suctionNothing'); dev.patient.secretions = 0; dev.patient.tubeBlock = 0; }
     params = resolve(device, dev);

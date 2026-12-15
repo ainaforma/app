@@ -256,6 +256,10 @@
     {
       "id": "vivo50",
       "name": "Ventilateur type Vivo 50 (VNI, CPAP, trachéotomie)"
+    },
+    {
+      "id": "vivo65",
+      "name": "Ventilateur type Vivo 65 (VNI, CPAP, trachéotomie)"
     }
   ],
   "anaesthesiaMachines": [

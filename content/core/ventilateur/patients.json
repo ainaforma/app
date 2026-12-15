@@ -1,14 +1,14 @@
 {
-  "_note": "Patient presets for Mode libre (and the base for scenario patients). All values written by Claude for teaching: to check (REVIEW.md). C = compliance (ml/cmH2O), R = resistance (cmH2O/L/s), rate and effort = the patient's own breathing (effort = peak muscle pressure, cmH2O), deadSpace in ml, paco2 = PaCO2 at the start (mmHg), which the patient keeps when breathing alone; their drive falls when the PaCO2 is lowered, shunt = fraction of blood not oxygenated with no PEEP, shuntMin = with enough pressure (peepOpt, mean airway pressure in cmH2O).",
+  "_note": "Patient presets for Mode libre (and the base for scenario patients). All values written by Claude for teaching: to check (REVIEW.md). C = compliance (ml/cmH2O), R = resistance (cmH2O/L/s), rate and effort = the patient's own breathing (effort = peak muscle pressure, cmH2O), deadSpace in ml, paco2 = PaCO2 at the start (mmHg), which the patient keeps when breathing alone; their drive falls when the PaCO2 is lowered, shunt = fraction of blood not oxygenated with no PEEP, shuntMin = with enough pressure (peepOpt, mean airway pressure in cmH2O). No effort field: the model finds the effort at which breathing alone gives the preset PaCO2 (CO2 production from the weight, model.vaPerKg).",
   "verify": true,
   "patients": [
-    { "id": "normal",
+    {
+      "id": "normal",
       "label": "Adulte, poumons normaux",
       "weightKg": 60,
       "C": 60,
       "R": 8,
       "rate": 14,
-      "effort": 12,
       "deadSpace": 120,
       "paco2": 40,
       "shunt": 0.05,
@@ -16,13 +16,13 @@
       "peepOpt": 5,
       "interface": "masque"
     },
-    { "id": "obese",
+    {
+      "id": "obese",
       "label": "Adulte obèse après chirurgie abdominale",
       "weightKg": 110,
       "C": 35,
       "R": 12,
       "rate": 24,
-      "effort": 14,
       "deadSpace": 150,
       "paco2": 45,
       "shunt": 0.3,
@@ -30,13 +30,13 @@
       "peepOpt": 10,
       "interface": "masque"
     },
-    { "id": "bpco",
+    {
+      "id": "bpco",
       "label": "BPCO, somnolent (hypercapnie)",
       "weightKg": 55,
       "C": 55,
       "R": 22,
       "rate": 22,
-      "effort": 16,
       "deadSpace": 150,
       "paco2": 70,
       "shunt": 0.12,
@@ -44,13 +44,13 @@
       "peepOpt": 6,
       "interface": "masque"
     },
-    { "id": "neuro",
+    {
+      "id": "neuro",
       "label": "Maladie neuromusculaire (muscles faibles)",
       "weightKg": 50,
       "C": 40,
       "R": 10,
       "rate": 26,
-      "effort": 6,
       "deadSpace": 100,
       "paco2": 55,
       "shunt": 0.1,
@@ -58,13 +58,13 @@
       "peepOpt": 6,
       "interface": "trachéotomie"
     },
-    { "id": "child",
+    {
+      "id": "child",
       "label": "Enfant de 20 kg",
       "weightKg": 20,
       "C": 20,
       "R": 25,
       "rate": 24,
-      "effort": 8,
       "deadSpace": 40,
       "paco2": 42,
       "shunt": 0.08,

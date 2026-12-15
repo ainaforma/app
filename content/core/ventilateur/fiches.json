@@ -1,0 +1,398 @@
+{
+  "_note": "Fiches written by Claude, in French, to be checked by Joel (npm run review lists them). {appel} is replaced with the site's escalation.",
+  "fiches": [
+    {
+      "id": "patient-abord",
+      "kind": "geste",
+      "title": "Regarder le patient d'abord",
+      "what": "Devant toute alarme ou tout changement, le patient passe avant l'appareil.",
+      "steps": [
+        "Regarder d'abord le patient : conscience, couleur, mouvements du thorax, SpO2 sur le moniteur patient.",
+        "Puis l'interface : masque bien posé, canule en place et perméable.",
+        "Puis le circuit : branché, pas plié, pas d'eau dedans.",
+        "Enfin l'appareil : mode, réglages, limites d'alarme.",
+        "Patient demi-assis s'il le tolère : il respire mieux.",
+        "Si le patient va mal : ventiler au ballon avec de l'oxygène et appeler {appel}."
+      ]
+    },
+    {
+      "id": "demarrage",
+      "kind": "geste",
+      "title": "Allumer et démarrer",
+      "what": "Le ventilateur s'allume par le bouton latéral, puis démarre la ventilation quand on maintient Start/Stop.",
+      "steps": [
+        "Appuyer sur le bouton latéral : l'appareil s'allume en veille.",
+        "Sur un vrai appareil : faire le test avant utilisation (non simulé ici).",
+        "Vérifier le circuit (Autres), le mode (Mode) et les réglages (Réglages) selon la prescription.",
+        "Régler les alarmes (Alarmes).",
+        "Brancher le patient, puis maintenir Start/Stop jusqu'à ce que la barre soit pleine."
+      ],
+      "mistakes": [
+        "Démarrer avant d'avoir vérifié les réglages laissés par le patient précédent.",
+        "Oublier de changer de circuit entre un patient au masque et un patient trachéotomisé."
+      ]
+    },
+    {
+      "id": "arret",
+      "kind": "geste",
+      "title": "Arrêter et éteindre",
+      "what": "L'arrêt demande deux gestes, pour éviter un arrêt par erreur.",
+      "steps": [
+        "Maintenir Start/Stop jusqu'à ce que la barre soit pleine.",
+        "Dans les 10 secondes, appuyer sur le bouton latéral pour confirmer l'arrêt.",
+        "L'appareil repasse en veille. Appuyer encore sur le bouton latéral pour l'éteindre."
+      ],
+      "mistakes": [
+        "Débrancher le patient avant d'avoir arrêté : l'alarme de pression basse se déclenche."
+      ]
+    },
+    {
+      "id": "mode-domicile",
+      "kind": "geste",
+      "title": "Mode domicile",
+      "what": "En mode domicile, les réglages sont verrouillés : le patient ou la famille ne peut pas les changer par erreur.",
+      "steps": [
+        "Mode → Mode appareil → Domicile, puis confirmer avec « Oui ».",
+        "Pour revenir en mode clinique : maintenir − et + ensemble jusqu'à ce que la barre soit pleine."
+      ],
+      "mistakes": [
+        "Laisser l'appareil en mode clinique quand le patient retourne dans le service ou chez lui."
+      ]
+    },
+    {
+      "id": "circuit",
+      "kind": "geste",
+      "title": "Type de circuit",
+      "what": "Circuit à fuite : masque, VNI et CPAP, avec un orifice de fuite. Circuit à valve expiratoire : trachéotomie, ventilation invasive.",
+      "steps": [
+        "Autres → Circuit. Le changement n'est possible qu'en veille.",
+        "Le circuit choisi doit être celui monté sur l'appareil."
+      ],
+      "mistakes": [
+        "Garder le réglage « circuit à fuite » pour un patient trachéotomisé : les volumes affichés et les alarmes sont faux."
+      ]
+    },
+    {
+      "id": "pause-audio",
+      "kind": "geste",
+      "title": "Pause audio des alarmes",
+      "what": "Le bouton de pause coupe le son des alarmes pendant 60 secondes. L'alarme reste affichée.",
+      "steps": [
+        "Appuyer sur la pause pour travailler au calme.",
+        "Regarder le patient, corriger la cause.",
+        "Si l'alarme revient, chercher encore la cause."
+      ],
+      "mistakes": [
+        "Mettre en pause et partir.",
+        "Changer la limite d'alarme pour faire taire une alarme."
+      ]
+    },
+    {
+      "id": "cpap",
+      "kind": "reglage",
+      "title": "CPAP",
+      "what": "Une pression positive continue, la même à l'inspiration et à l'expiration. Elle ouvre les alvéoles fermées et améliore l'oxygénation. Le patient respire seul : elle n'aide pas à éliminer le CO2.",
+      "start": "Souvent 5 à 10 cmH2O, selon la prescription, à augmenter par paliers de 1 à 2 cmH2O selon la SpO2.",
+      "mistakes": [
+        "Choisir la CPAP pour un patient qui respire trop peu (somnolent, hypercapnique) : il lui faut une aide inspiratoire.",
+        "Un masque qui fuit : la pression n'est pas maintenue."
+      ],
+      "keys": [
+        "cpap"
+      ]
+    },
+    {
+      "id": "pinsp",
+      "kind": "reglage",
+      "title": "P insp (aide ou pression inspiratoire)",
+      "what": "La pression envoyée à chaque inspiration. La différence P insp − PEEP fait le volume courant.",
+      "start": "En VNI pour hypercapnie, la P insp est souvent montée vers 20 cmH2O en 10 à 30 minutes, selon la prescription.",
+      "mistakes": [
+        "Trop basse : petits volumes, le CO2 ne baisse pas.",
+        "Trop haute : fuites, inconfort, efforts du patient qui ne déclenchent plus de cycle."
+      ],
+      "keys": [
+        "pinsp"
+      ]
+    },
+    {
+      "id": "peep",
+      "kind": "reglage",
+      "title": "PEEP",
+      "what": "La pression gardée en fin d'expiration. Elle garde les alvéoles ouvertes et, au masque, aide à évacuer le CO2 du circuit.",
+      "start": "Souvent 4 à 5 cmH2O au masque, selon la prescription.",
+      "mistakes": [
+        "La PEEP s'ajoute : avec P insp 20 et PEEP 5, l'aide n'est que de 15 cmH2O."
+      ],
+      "keys": [
+        "peep"
+      ]
+    },
+    {
+      "id": "rise",
+      "kind": "reglage",
+      "title": "Montée (temps de montée)",
+      "what": "La vitesse à laquelle la pression monte au début de l'inspiration. 1 = la plus rapide, 9 = la plus lente.",
+      "start": "Rapide pour un patient essoufflé ou BPCO, plus lente si la montée est inconfortable.",
+      "keys": [
+        "rise"
+      ]
+    },
+    {
+      "id": "trigIn",
+      "kind": "reglage",
+      "title": "Trigger inspiratoire",
+      "what": "La sensibilité avec laquelle l'appareil détecte le début d'un effort du patient. 1 = le plus sensible, 9 = le moins sensible.",
+      "start": "Assez sensible (bas) pour que chaque effort déclenche un cycle, sans autodéclenchement.",
+      "mistakes": [
+        "Trop peu sensible : le patient fait des efforts que l'appareil ne suit pas (fréquence affichée plus basse que celle du patient).",
+        "Trop sensible : l'appareil se déclenche tout seul, surtout s'il y a une fuite."
+      ],
+      "keys": [
+        "trigIn"
+      ]
+    },
+    {
+      "id": "trigEx",
+      "kind": "reglage",
+      "title": "Trigger expiratoire",
+      "what": "Quand l'appareil arrête l'inspiration : quand le débit a baissé de 10 % (1) à 90 % (9) par rapport à son pic. Un chiffre bas arrête l'inspiration plus tôt.",
+      "start": "Pour un patient BPCO : plutôt tôt (chiffre bas) pour lui laisser le temps d'expirer.",
+      "mistakes": [
+        "Trop tard (chiffre haut) chez le BPCO : inspiration longue, l'air reste piégé et les efforts suivants ne déclenchent plus de cycle.",
+        "Avec une grosse fuite, le débit ne baisse pas assez : l'inspiration se prolonge."
+      ],
+      "keys": [
+        "trigEx"
+      ]
+    },
+    {
+      "id": "ti-psv",
+      "kind": "reglage",
+      "title": "Ti min et Ti max (PSV)",
+      "what": "Les durées minimale et maximale d'une inspiration en aide inspiratoire.",
+      "mistakes": [
+        "Ti max trop long avec une fuite : inspirations interminables."
+      ],
+      "keys": [
+        "minTi",
+        "maxTi"
+      ]
+    },
+    {
+      "id": "secours",
+      "kind": "reglage",
+      "title": "Fréquence et Ti de secours (PSV)",
+      "what": "Si le patient ne déclenche pas de cycle assez souvent, l'appareil envoie des cycles de secours à cette fréquence.",
+      "start": "En VNI pour hypercapnie, souvent 16 à 20/min selon la prescription.",
+      "keys": [
+        "backupRate",
+        "backupTi"
+      ]
+    },
+    {
+      "id": "pcv",
+      "kind": "reglage",
+      "title": "PCV(A) : ventilation en pression contrôlée assistée",
+      "what": "L'appareil envoie la pression réglée pendant le Ti réglé, à la fréquence réglée ; le patient peut déclencher des cycles en plus. Le volume dépend des poumons : il baisse si les poumons ou la canule se bouchent.",
+      "start": "Viser un Vt d'environ 6 à 8 ml/kg de poids idéal, selon la prescription.",
+      "mistakes": [
+        "Ne pas régler d'alarme Vt bas : un bouchon ou des sécrétions passent inaperçus."
+      ],
+      "keys": [
+        "rate",
+        "ti"
+      ]
+    },
+    {
+      "id": "vcv",
+      "kind": "reglage",
+      "title": "VCV(A) : ventilation en volume contrôlé assisté",
+      "what": "L'appareil envoie le volume réglé. Si le passage se rétrécit (sécrétions, canule pliée ou bouchée), c'est la pression qui monte.",
+      "start": "Vt d'environ 6 à 8 ml/kg de poids idéal, selon la prescription.",
+      "mistakes": [
+        "Monter la limite de pression haute au lieu de chercher la cause."
+      ],
+      "keys": [
+        "vt",
+        "riseVcv",
+        "flowPattern"
+      ]
+    },
+    {
+      "id": "alarme-highP",
+      "kind": "alarme",
+      "title": "Pression haute",
+      "what": "La pression a atteint la limite pendant 3 cycles de suite. L'appareil arrête chaque inspiration à la limite : le patient reçoit moins de volume.",
+      "steps": [
+        "Regarder d'abord le patient : conscience, couleur, mouvements du thorax, SpO2 sur le moniteur patient.",
+        "Le patient tousse, se bat contre l'appareil ?",
+        "Canule bouchée par des sécrétions : aspirer.",
+        "Canule ou circuit plié, eau dans le circuit.",
+        "Si vous ne trouvez pas la cause ou si le patient va mal : ventiler au ballon avec de l'oxygène et appeler {appel}."
+      ],
+      "mistakes": [
+        "Monter la limite pour faire taire l'alarme."
+      ],
+      "keys": [
+        "highP"
+      ]
+    },
+    {
+      "id": "alarme-lowP",
+      "kind": "alarme",
+      "title": "Pression basse",
+      "what": "La pression n'a pas atteint la limite depuis 15 secondes. Première cause : un débranchement.",
+      "steps": [
+        "Regarder d'abord le patient : conscience, couleur, mouvements du thorax, SpO2 sur le moniteur patient.",
+        "Circuit débranché du masque, de la canule ou de l'appareil : rebrancher.",
+        "Grosse fuite au masque : repositionner.",
+        "Ballonnet de canule dégonflé.",
+        "Si vous ne trouvez pas la cause ou si le patient va mal : ventiler au ballon avec de l'oxygène et appeler {appel}."
+      ],
+      "keys": [
+        "lowP"
+      ]
+    },
+    {
+      "id": "alarme-highPEEP",
+      "kind": "alarme",
+      "title": "PEEP haute",
+      "what": "La PEEP mesurée est au-dessus de la PEEP réglée depuis 15 secondes.",
+      "steps": [
+        "Regarder d'abord le patient : conscience, couleur, mouvements du thorax, SpO2 sur le moniteur patient.",
+        "Le patient n'a pas le temps d'expirer (fréquence élevée, inspiration trop longue) ?",
+        "Circuit ou valve expiratoire bouchés ?",
+        "Si vous ne trouvez pas la cause ou si le patient va mal : ventiler au ballon avec de l'oxygène et appeler {appel}."
+      ],
+      "keys": [
+        "highPEEP"
+      ]
+    },
+    {
+      "id": "alarme-lowPEEP",
+      "kind": "alarme",
+      "title": "PEEP basse",
+      "what": "La PEEP mesurée est en dessous de la PEEP réglée depuis 60 secondes.",
+      "steps": [
+        "Regarder d'abord le patient : conscience, couleur, mouvements du thorax, SpO2 sur le moniteur patient.",
+        "Fuite au masque ou au circuit.",
+        "Débranchement partiel.",
+        "Si vous ne trouvez pas la cause ou si le patient va mal : ventiler au ballon avec de l'oxygène et appeler {appel}."
+      ],
+      "keys": [
+        "lowPEEP"
+      ]
+    },
+    {
+      "id": "alarme-highVt",
+      "kind": "alarme",
+      "title": "Vt haut",
+      "what": "Le volume courant est au-dessus de la limite depuis 15 secondes.",
+      "steps": [
+        "Regarder d'abord le patient : conscience, couleur, mouvements du thorax, SpO2 sur le moniteur patient.",
+        "Le patient respire plus fort (douleur, agitation) ?",
+        "Fuite (en circuit à fuite, le volume mesuré peut être faux).",
+        "Si vous ne trouvez pas la cause ou si le patient va mal : ventiler au ballon avec de l'oxygène et appeler {appel}."
+      ],
+      "keys": [
+        "highVt"
+      ]
+    },
+    {
+      "id": "alarme-lowVt",
+      "kind": "alarme",
+      "title": "Vt bas",
+      "what": "Le volume courant est en dessous de la limite depuis 15 secondes. Priorité haute.",
+      "steps": [
+        "Regarder d'abord le patient : conscience, couleur, mouvements du thorax, SpO2 sur le moniteur patient.",
+        "Sécrétions dans la canule : aspirer.",
+        "Fuite au masque ou débranchement.",
+        "Le patient se fatigue (en PSV, il fait moins d'efforts).",
+        "Si vous ne trouvez pas la cause ou si le patient va mal : ventiler au ballon avec de l'oxygène et appeler {appel}."
+      ],
+      "keys": [
+        "lowVt"
+      ]
+    },
+    {
+      "id": "alarme-highMV",
+      "kind": "alarme",
+      "title": "Volume minute haut",
+      "what": "La ventilation minute est au-dessus de la limite.",
+      "steps": [
+        "Regarder d'abord le patient : conscience, couleur, mouvements du thorax, SpO2 sur le moniteur patient.",
+        "Le patient respire plus vite (douleur, fièvre, angoisse) ?",
+        "Autodéclenchement par une fuite.",
+        "Si vous ne trouvez pas la cause ou si le patient va mal : ventiler au ballon avec de l'oxygène et appeler {appel}."
+      ],
+      "keys": [
+        "highMV"
+      ]
+    },
+    {
+      "id": "alarme-lowMV",
+      "kind": "alarme",
+      "title": "Volume minute bas",
+      "what": "La ventilation minute est en dessous de la limite.",
+      "steps": [
+        "Regarder d'abord le patient : conscience, couleur, mouvements du thorax, SpO2 sur le moniteur patient.",
+        "Le patient respire moins (somnolence, morphiniques) ?",
+        "Fuite, débranchement, sécrétions.",
+        "Si vous ne trouvez pas la cause ou si le patient va mal : ventiler au ballon avec de l'oxygène et appeler {appel}."
+      ],
+      "keys": [
+        "lowMV"
+      ]
+    },
+    {
+      "id": "alarme-highRate",
+      "kind": "alarme",
+      "title": "Fréquence haute",
+      "what": "La fréquence est au-dessus de la limite.",
+      "steps": [
+        "Regarder d'abord le patient : conscience, couleur, mouvements du thorax, SpO2 sur le moniteur patient.",
+        "Le patient est-il en détresse ?",
+        "Autodéclenchement (trigger trop sensible, fuite).",
+        "Si vous ne trouvez pas la cause ou si le patient va mal : ventiler au ballon avec de l'oxygène et appeler {appel}."
+      ],
+      "keys": [
+        "highRate"
+      ]
+    },
+    {
+      "id": "alarme-apnoea",
+      "kind": "alarme",
+      "title": "Apnée",
+      "what": "Aucun cycle déclenché par le patient pendant le délai réglé.",
+      "steps": [
+        "Regarder d'abord le patient : conscience, couleur, mouvements du thorax, SpO2 sur le moniteur patient.",
+        "Le patient est-il réveillable ? Respire-t-il ?",
+        "Trigger trop peu sensible.",
+        "Si vous ne trouvez pas la cause ou si le patient va mal : ventiler au ballon avec de l'oxygène et appeler {appel}."
+      ],
+      "keys": [
+        "apnoea"
+      ]
+    },
+    {
+      "id": "alarme-highLeak",
+      "kind": "alarme",
+      "title": "Fuite importante",
+      "what": "La fuite non intentionnelle est au-dessus de la limite.",
+      "steps": [
+        "Regarder d'abord le patient : conscience, couleur, mouvements du thorax, SpO2 sur le moniteur patient.",
+        "Masque mal posé ou mal serré : repositionner.",
+        "Bouche ouverte sous masque nasal.",
+        "Circuit percé ou mal branché.",
+        "Si vous ne trouvez pas la cause ou si le patient va mal : ventiler au ballon avec de l'oxygène et appeler {appel}."
+      ],
+      "mistakes": [
+        "Serrer très fort le masque : blessure du nez, inconfort."
+      ],
+      "keys": [
+        "highLeak"
+      ]
+    }
+  ]
+}
