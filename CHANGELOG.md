@@ -3,6 +3,12 @@
 The newest entry appears in the app: version, date, and the "Quoi de neuf" bullets (in French, for the nurses).
 Add a new entry at the top for every release. "Notes" is for us only.
 
+## 0.10.0 – 2026-12-15
+### Quoi de neuf
+- Nouveau : Check-lists. Celles du bloc (au quotidien, briefing CREP, sécurité du patient PPPP, passation PACS, intubation difficile attendue, contrôle de la salle) et les listes de contenu des chariots d'urgence (urgence, néonatale, maternelle, intubation difficile adulte et pédiatrique, plan D). À cocher sur le téléphone ou à imprimer.
+### Notes
+- B3 transcribed from the HVMM files; REVIEW.md lists the spelling fixes and what was left out (plans A–D labels, board signs, the Glostavent manual).
+
 ## 0.9.0 – 2026-12-15
 ### Quoi de neuf
 - Nouveau : Carte enfant. La feuille « Anesthésie pédiatrique (HVMM) » par poids (2,5 à 40 kg) : doses, voie aérienne, ventilateur, liquides. Une carte à imprimer par poids.

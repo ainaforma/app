@@ -1,0 +1,590 @@
+{
+ "title": "Check-lists",
+ "fixes": [
+  "« Maque laryngé » → « Masque laryngé » ; « at d’air » → « et d’air » ; « Vérifie » → « Vérifier » (version sept 22).",
+  "« Faire approacher » → « Faire approcher » ; « vidéolarygoscope » → « vidéolaryngoscope ».",
+  "« vérificaition » → « vérification ».",
+  "« syringues » / « Syringe » → « seringues » / « Seringue » ; « Nasopharygée » → « Nasopharyngée » ; « misprostol » → « misoprostol » ; « PÉRFUSION » → « PERFUSION ».",
+  "« Larnygoscope poingée » / « poingée » → « Laryngoscope poignée » ; « endotracéal » → « endotrachéal » ; « Dilatatéur » → « Dilatateur ».",
+  "Chariot d’urgence et maternelle : les lignes sans quantité sont laissées sans quantité.",
+  "Machine : « Avec le poumon de test » est répété devant chacun des trois tests qu’il précède.",
+  "Chariot d’intubation difficile : la ligne « (ou un seringue 50 mL luer-lock…) » est jointe à « Adaptateur pour aérosol-doseur ».",
+  "Pédiatrique : la liste « Revised » (Aug 2024) remplace l’ancienne feuille « chariot intubation difficile-Pé »."
+ ],
+ "notIncluded": [
+  "Les étiquettes des plans A–D des chariots (déjà dans l’algorithme Intubation difficile).",
+  "Le panneau « risque hémorragique / anesthésique / chirurgie complexe / cas actuel » (page 6 du fichier).",
+  "« Set up and test » Glostavent : manuel du fabricant."
+ ],
+ "lists": [
+  {
+   "id": "quotidien",
+   "kind": "bloc",
+   "title": "Check-list d’anesthésie au quotidien",
+   "source": "HVMM – bloc opératoire, « Check list theatre » (mise à jour sept 22)",
+   "groups": [
+    {
+     "title": "Machine",
+     "items": [
+      {"text": "concentrateur d’oxygène"},
+      {"text": "débitmètre d’oxygène et d’air"},
+      {"text": "Avec le poumon de test : le ballon autogonflant"},
+      {"text": "Avec le poumon de test : le ventilateur"},
+      {"text": "Avec le poumon de test : l’alarme de déconnexion"}
+     ]
+    },
+    {
+     "title": "Plateau d'intubation",
+     "items": [
+      {"text": "Laryngoscope"},
+      {"text": "Sonde ET 6.0 et 7.0"},
+      {"text": "Guedel+sonde nasopharyngée"},
+      {"text": "Masque facial"},
+      {"text": "Guide et Bougie"},
+      {"text": "Masque laryngé"},
+      {"text": "Sonde d’aspiration"}
+     ]
+    },
+    {
+     "title": "L'aspirateur",
+     "items": [
+      {"text": "Vérifier que ça marche"}
+     ]
+    },
+    {
+     "title": "Monitorage",
+     "items": [
+      {"text": "Saturomètre"},
+      {"text": "Tensiomètre"},
+      {"text": "+/- capnographie"},
+      {"text": "+/- ECG"}
+     ]
+    },
+    {
+     "title": "Medicaments + Kits d'urgences",
+     "items": [
+      {"text": "Atropine"},
+      {"text": "Éphedrine"},
+      {"text": "Adrénaline"},
+      {"text": "AMBU adulte"},
+      {"text": "AMBU pédiatrique"},
+      {"text": "Chariot d’intubation difficile"},
+      {"text": "Chariot pédiatriques"}
+     ]
+    }
+   ]
+  },
+  {
+   "id": "briefing",
+   "kind": "bloc",
+   "title": "Check-list du briefing d’équipe au bloc opératoire",
+   "source": "HVMM – bloc opératoire, « Check list theatre » (mise à jour sept 22)",
+   "letters": true,
+   "groups": [
+    {
+     "title": "",
+     "items": [
+      {"letter": "C", "text": "CARNET & L’HISTOIRE", "detail": "ont-ils été examinés?"},
+      {"letter": "R", "text": "RISQUES", "detail": "hémorragiques, chirurgicaux, anesthésiques, pédiatriques etc"},
+      {"letter": "E", "text": "ÉQUIPEMENTS", "detail": "anesthésiques et chirurgicaux"},
+      {"letter": "P", "text": "POST-OPÉRATOIRE", "detail": "plans et problèmes?"}
+     ]
+    }
+   ]
+  },
+  {
+   "id": "securite",
+   "kind": "bloc",
+   "title": "Check-list de la sécurité du patient au bloc opératoire",
+   "source": "HVMM – bloc opératoire, « Check list theatre » (mise à jour sept 22)",
+   "letters": true,
+   "groups": [
+    {
+     "title": "",
+     "items": [
+      {"letter": "P", "text": "PATIENT", "detail": "nom"},
+      {"letter": "P", "text": "PROCÉDURE", "detail": "type et site"},
+      {"letter": "P", "text": "PROPHYLAXIE", "detail": "antibiotique et acide tranexamique"},
+      {"letter": "P", "text": "PRIER"}
+     ]
+    }
+   ]
+  },
+  {
+   "id": "passation",
+   "kind": "bloc",
+   "title": "Check-list de la passation post-opératoire",
+   "source": "HVMM – bloc opératoire, « Check list theatre » (mise à jour sept 22)",
+   "letters": true,
+   "groups": [
+    {
+     "title": "",
+     "items": [
+      {"letter": "P", "text": "PROCÉDURE"},
+      {"letter": "A", "text": "ANESTHÉSIE"},
+      {"letter": "C", "text": "COMPLICATIONS"},
+      {"letter": "S", "text": "SOINS POST-OP"}
+     ]
+    }
+   ]
+  },
+  {
+   "id": "intubation-difficile",
+   "kind": "bloc",
+   "title": "Check-list pour l’intubation difficile attendue",
+   "subtitle": "(par ex. thyroïdectomie compliquée, maxillectomie, mandibulectomie, laryngectomie etc)",
+   "source": "HVMM – bloc opératoire, « Check list theatre » (mise à jour sept 22)",
+   "numbered": true,
+   "groups": [
+    {
+     "title": "",
+     "items": [
+      {"text": "Assurez-vous que le chirurgien est présent avant de commencer"},
+      {"text": "Faire approcher le chariot intubation difficile"},
+      {"text": "Vérifier que la capnographie (EtCO2) fonctionne"},
+      {"text": "Préparer le guedel, igel, mandrin/guide, l'aspirateur"},
+      {"text": "Vérifier que le vidéolaryngoscope fonctionne"},
+      {"text": "Vérifier que la canule de trachéotomie et bistouri sont disponibles"},
+      {"text": "Préoxygéner pendant au moins 3 minutes"}
+     ]
+    }
+   ]
+  },
+  {
+   "id": "controle-salle",
+   "kind": "bloc",
+   "title": "Liste de contrôle de la salle (Bloc Op 1 et 2)",
+   "subtitle": "Une case par jour du mois sur la feuille papier.",
+   "source": "HVMM, « liste de controle table »",
+   "groups": [
+    {
+     "title": "1x jour",
+     "items": [
+      {"text": "vérification machine"},
+      {"text": "vérification medicaments"},
+      {"text": "vérification matériels"},
+      {"text": "vérification chariots"},
+      {"text": "vérification kits surveillance"}
+     ]
+    },
+    {
+     "title": "1x semaine",
+     "items": [
+      {"text": "Nettoyage de filtre oxygen concentrateur"}
+     ]
+    },
+    {
+     "title": "Vérification medicament",
+     "items": [
+      {"text": "Diazepam"},
+      {"text": "Ketamine"},
+      {"text": "Propofol"},
+      {"text": "Pancuronium"},
+      {"text": "Bupivacaine"},
+      {"text": "Neostigmine"},
+      {"text": "Atropine"},
+      {"text": "Ephedrine"},
+      {"text": "Adrenaline"}
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chariot-urgence",
+   "kind": "chariot",
+   "title": "Check-list du chariot d'urgence HVMM",
+   "source": "HVMM, « Chariots d’urgence (listes de contenu) », feuille « chariot durgence »",
+   "groups": [
+    {
+     "title": "Au-dessus",
+     "items": [
+      {"text": "ambu bag adulte", "qty": "x1"}
+     ]
+    },
+    {
+     "title": "A-Voie Aérienne",
+     "items": [
+      {"text": "stéthoscope", "qty": "x1"},
+      {"text": "Masque facial 0, 1, 2, 3, 4, 5", "qty": "x1 chaque type"},
+      {"text": "Guedel rose, bleu, gris, blanc, vert, orange", "qty": "x1"},
+      {"text": "Canule Nasopharyngée 6, 7", "qty": "x1 chaque type"}
+     ]
+    },
+    {
+     "title": "B-Kits Ventilation",
+     "items": [
+      {"text": "Ambu nouveau-né", "qty": "x1"},
+      {"text": "Ambu bag pédiatrique", "qty": "x1"},
+      {"text": "Canule d'aspiration", "qty": "x1"},
+      {"text": "Masque laryngé/IGEL 3 / 4 / 5", "qty": "x1 chaque type"}
+     ]
+    },
+    {
+     "title": "C-Kits Voie Veineuse",
+     "items": [
+      {"text": "IV: jaune, bleu, rose, vert", "qty": "x2 chaque type"},
+      {"text": "seringues 2ml, 5ml,10ml", "qty": "x2 chaque type"},
+      {"text": "Aiguilles: orange, bleu, vert, blanc", "qty": "x2 chaque type"},
+      {"text": "Garrot"},
+      {"text": "Coton"},
+      {"text": "D'eau stérile 10ml", "qty": "x2"},
+      {"text": "Sparadrap"}
+     ]
+    },
+    {
+     "title": "C-Sérum/Médicaments",
+     "items": [
+      {"text": "RL", "qty": "x1"},
+      {"text": "Salé", "qty": "x1"},
+      {"text": "Perfuseur", "qty": "x2"},
+      {"text": "Adrénaline", "qty": "x2"},
+      {"text": "Éphedrine", "qty": "x2"},
+      {"text": "Atropine", "qty": "x2"},
+      {"text": "Eau distillée 10ml", "qty": "x2"}
+     ]
+    },
+    {
+     "title": "D/E-Dextrose/Mg/Ca",
+     "items": [
+      {"text": "10% dextrose", "qty": "x1"},
+      {"text": "Magnesium", "qty": "x1"},
+      {"text": "Calcium", "qty": "x1"}
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chariot-neonatal",
+   "kind": "chariot",
+   "title": "Check-list du chariot d'urgence néonatale",
+   "source": "HVMM, « Chariots d’urgence (listes de contenu) », feuille « chariot néonatale »",
+   "groups": [
+    {
+     "title": "A-Voie Aérienne",
+     "items": [
+      {"text": "Masque 0 (enfant)", "qty": "x1"},
+      {"text": "Masque 1 (enfant)", "qty": "x1"},
+      {"text": "Guedel 3.5 rose", "qty": "x1"},
+      {"text": "Guedel 5 bleu", "qty": "x1"},
+      {"text": "Sonde l'aspirateur", "qty": "x1"}
+     ]
+    },
+    {
+     "title": "B-Kits Ventilation",
+     "items": [
+      {"text": "Stéthoscope", "qty": "x1"},
+      {"text": "Ambu bag bébé", "qty": "x1"},
+      {"text": "Canule d'aspiration", "qty": "x1"},
+      {"text": "Masque laryngé/IGEL 1", "qty": "x1"}
+     ]
+    },
+    {
+     "title": "C-Kits Perfusion",
+     "items": [
+      {"text": "IV: jaune, bleu", "qty": "x2 chaque type"},
+      {"text": "seringues 2ml, 5ml,10ml", "qty": "x2 chaque type"},
+      {"text": "Aiguilles", "qty": "x2"},
+      {"text": "Coton"},
+      {"text": "D'eau stérile 10ml", "qty": "x2"},
+      {"text": "Sparadrap"},
+      {"text": "RL", "qty": "x1"},
+      {"text": "Salé", "qty": "x1"},
+      {"text": "Perfuseur", "qty": "x1"},
+      {"text": "Adrénaline", "qty": "x1"},
+      {"text": "Atropine", "qty": "x1"},
+      {"text": "D'eau stérile 10ml", "qty": "x1"},
+      {"text": "Gant non-stérile", "qty": "x1"},
+      {"text": "Ciseaux", "qty": "x1"}
+     ]
+    },
+    {
+     "title": "D-Dextrose/Dispositifs",
+     "items": [
+      {"text": "10% dextrose", "qty": "x1"},
+      {"text": "Sonde saturomètre", "qty": "x1"}
+     ]
+    },
+    {
+     "title": "E-Couverture",
+     "items": [
+      {"text": "Drap", "qty": "x1"},
+      {"text": "Chapeau", "qty": "x1"}
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chariot-maternel",
+   "kind": "chariot",
+   "title": "Check-list du chariot d'urgence maternelle",
+   "source": "HVMM, « Chariots d’urgence (listes de contenu) », feuille « chariot maternelle »",
+   "groups": [
+    {
+     "title": "ÉCLAMPSIE - KITS REANIMATION",
+     "items": [
+      {"text": "AMBU bag Adulte", "qty": "x1"},
+      {"text": "Guedel adulte", "qty": "x1"},
+      {"text": "Canule Nasopharyngée", "qty": "x1"},
+      {"text": "Sonde Nasogastrique", "qty": "x1"}
+     ]
+    },
+    {
+     "title": "ÉCLAMPSIE - MÉDICAMENTS",
+     "items": [
+      {"text": "Magnesium", "qty": "x2"},
+      {"text": "Diazepam", "qty": "x2"},
+      {"text": "Chlorpromazine", "qty": "x2"},
+      {"text": "Nifedipine Rapide", "qty": "x2"},
+      {"text": "D'eau stérile", "qty": "x2"},
+      {"text": "Seringue 10ml, 20ml", "qty": "x2 chaque type"},
+      {"text": "IV: bleu, rose, vert", "qty": "x2 chaque type"},
+      {"text": "Aiguilles", "qty": "x4"},
+      {"text": "Sparadrap"},
+      {"text": "Coton", "qty": "x2 chaque type"},
+      {"text": "RL", "qty": "x1"},
+      {"text": "Salé", "qty": "x1"},
+      {"text": "Perfuseur", "qty": "x1"}
+     ]
+    },
+    {
+     "title": "HPP - KITS PERFUSION",
+     "items": [
+      {"text": "IV: rose, vert", "qty": "x2 chaque type"},
+      {"text": "Perfuseur", "qty": "x2"},
+      {"text": "Sparadrap"},
+      {"text": "Coton"},
+      {"text": "Salé", "qty": "x2"},
+      {"text": "RL", "qty": "x2"},
+      {"text": "Gant non-stérile"}
+     ]
+    },
+    {
+     "title": "HPP - MÉDICAMENTS",
+     "items": [
+      {"text": "oxytocin - vérifier le stock du frigo", "qty": "x5"},
+      {"text": "misoprostol", "qty": "x4"},
+      {"text": "acide tranexamique", "qty": "x2"}
+     ]
+    },
+    {
+     "title": "HPP - PACK VAGINALE + SONDE VESICALE",
+     "items": [
+      {"text": "Pack", "qty": "x2"},
+      {"text": "Sonde vesicale", "qty": "x1"},
+      {"text": "Gant stérile", "qty": "x2"}
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chariot-id-adulte",
+   "kind": "chariot",
+   "title": "Liste de contenu du chariot d'intubation difficile - Adulte",
+   "updated": "Aug 2024",
+   "source": "HVMM, « Chariots d’urgence (listes de contenu) », feuille « chariot intubation difficile-Ad » (mise à jour Aug 2024)",
+   "groups": [
+    {
+     "title": "Le côté du chariot",
+     "items": [
+      {"text": "Kit Cricothyroïdotomie= Manche avec bistouri #10→Bougie→Sonde #6,0", "qty": "x1 fixé sur le côté du chariot"},
+      {"text": "Cathéter Cook pour échange endotrachéal # 14 Fr (Pour sondes ≥5)", "qty": "x1 fixé sur le côté du chariot"},
+      {"text": "Cathéter d'intubation Aintree (Pour sonde #7,0 + fibroscope ≤ 4.2mm)", "qty": "x1 fixé sur le côté du chariot"},
+      {"text": "Bougie (Adulte)", "qty": "x1 fixé sur le côté du chariot"}
+     ]
+    },
+    {
+     "title": "Plan A",
+     "items": [
+      {"text": "Laryngoscope poignée avec lame MAC 3", "qty": "x1"},
+      {"text": "Laryngoscope poignée avec lame MAC 4", "qty": "x1"},
+      {"text": "Lames Airtraq (Tailles 6,0 - 7,5 et 7,0-8,5)", "qty": "x1 de chaque"},
+      {"text": "Oculaire pour l'airtraq", "qty": "x1"},
+      {"text": "Vidéolaryngoscope Airtraq (toujours en charge !)", "qty": "x1 (sur ce chariot)"},
+      {"text": "Deuxième videolaryngoscope (écran noir et blanc)", "qty": "x1"},
+      {"text": "Lames de McCoy (Tailles 3 et 4) Compatible avec la poignée.", "qty": "x1 de chaque"},
+      {"text": "Stylet guide (Adulte)", "qty": "x1"},
+      {"text": "Bougie (Adulte)", "qty": "x1"},
+      {"text": "Lubrifiant et petite compresse", "qty": "x1 de chaque"},
+      {"text": "Pince Magill (Adulte)", "qty": "x1"},
+      {"text": "Sondes ET (6,0 - 7,0 - 8,0)", "qty": "x1 de chaque"},
+      {"text": "Seringue de 10 ml", "qty": "x1"},
+      {"text": "Outil de déconnexion sonde", "qty": "x1"},
+      {"text": "Canule d'aspiration de Yankauer", "qty": "x1"},
+      {"text": "Sondes d’aspiration contrôlées. (Tailles : 8, 10 et 12.)", "qty": "x1 de chaque"},
+      {"text": "Sparadrap et bande de gaze pour fixation", "qty": "x1 de chaque"}
+     ]
+    },
+    {
+     "title": "Plan B",
+     "items": [
+      {"text": "Masque laryngé/iGEL 3", "qty": "x1"},
+      {"text": "Masque laryngé/iGEL 4", "qty": "x1"},
+      {"text": "Masque laryngé/iGEL 5", "qty": "x1"},
+      {"text": "Lubrifiant et petite compresse", "qty": "x1 de chaque"},
+      {"text": "Support de cathéter pivotant avec orifice pour fibroscope", "qty": "x1"},
+      {"text": "Sonde ET longue 6,0 («MLT» est préférable)", "qty": "x1"}
+     ]
+    },
+    {
+     "title": "Plan C",
+     "items": [
+      {"text": "Masques d’anesthésie pour adultes (Tailles: petit, moyen et grand)", "qty": "x1 de chaque"},
+      {"text": "Sonde nasopharyngée (Tailles; 6,0 -7,0 et 8,0)", "qty": "x1 de chaque"},
+      {"text": "Canules de guedel (Tailles ISO; 7, 8, 9 et 10)", "qty": "x1 de chaque"},
+      {"text": "Lubrifiant et petite compresse", "qty": "x1 de chaque"}
+     ]
+    },
+    {
+     "title": "Plan D",
+     "items": [
+      {"text": "Kit Cricothyroïdotomie= «Bistouri→Bougie→Sonde»", "qty": "(x1 fixé sur le côté du chariot !)"},
+      {"text": "Canules de trachéostomie avec brassard (sans fenestration). Tailles : 6, 7 et 8.", "qty": "x1 de chaque"},
+      {"text": "Bistouri avec lame #10", "qty": "x1"},
+      {"text": "Dilatateur trachéal ou une paire de rétracteurs", "qty": "x1"},
+      {"text": "Petite compresse", "qty": "x1"}
+     ]
+    },
+    {
+     "title": "Monitorage / Salbutamol",
+     "items": [
+      {"text": "Adaptateur pour aérosol-doseur (ou un seringue 50 mL luer-lock pour la cartouche salbutamol)", "qty": "x1"},
+      {"text": "Aérosol-doseur de salbutamol", "qty": "x1"},
+      {"text": "Support de cathéter pivotant avec orifice d'aspiration", "qty": "x1"},
+      {"text": "Stéthoscope", "qty": "x1"}
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chariot-id-pediatrique",
+   "kind": "chariot",
+   "title": "Liste de contenu du chariot d'intubation difficile - Pédiatrique",
+   "updated": "Aug 2024",
+   "source": "HVMM, « Chariots d’urgence (listes de contenu) », feuille « Revised chariot intubation diff » (mise à jour Aug 2024)",
+   "groups": [
+    {
+     "title": "Le côté du chariot",
+     "items": [
+      {"text": "Kits Cricothyroïdotomie= «Bistouri→Bougie→Sonde» (Tailles; sondes 3,0-4,0 et 5,0)", "qty": "x1 de chaque taille (fixé sur le côté du chariot !)"},
+      {
+       "text": "Bougies pédiatriques (Tailles: petit [5ch] et moyen [10ch])",
+       "qty": "x1 de chaque fixé sur le côté du chariot"
+      },
+      {"text": "Guide de sonde tracheale pour échange endotrachéal # 10ch (Sonde ≥3.5)", "qty": "x1 fixé sur le côté du chariot"},
+      {"text": "Ambu bag nouveau-né", "qty": "x1"},
+      {"text": "Ambu bag pédiatrique", "qty": "x1"},
+      {"text": "\"T-piece\" et Adaptateur pour concentrateur O2", "qty": "x1"},
+      {"text": "«Cook staged extubation set» (Fil de guidage pour intubation via bronchosope)", "qty": "x1"}
+     ]
+    },
+    {
+     "title": "Plan A «Intubation»",
+     "items": [
+      {"text": "Laryngoscope poignée avec lames droites (Tailles; 00, 0, 1, 2)", "qty": "x1 de chaque"},
+      {"text": "Laryngoscope poignée avec lames courbes (Tailles; 1, 2, 3)", "qty": "x1 de chaque"},
+      {"text": "Vidéolaryngoscopes Airtraq (Tailles; 2,5 - 3,5 et 4,0 - 5,5)", "qty": "x1 de chaque"},
+      {"text": "Oculaire pour l'airtraq", "qty": "x1"},
+      {"text": "Sondes ET à ballonnet (Tailles; 3,0 - 3,5 - 4,0 - 4,5 - 5,0 - 5,5)", "qty": "x1 de chaque"},
+      {"text": "Stylets/Guides pédiatriques (Tailles; 2,5 - 4,5mm et 5,0 - 7,5mm)", "qty": "x1 de chaque"},
+      {"text": "Lubrifiant et petite compresse", "qty": "x1"},
+      {"text": "Pince Magill (pédiatrique)", "qty": "x1"},
+      {"text": "Outil de déconnexion sonde", "qty": "x1"},
+      {"text": "Canule d'aspiration de Yankauer (pédiatrique)", "qty": "x1"},
+      {"text": "Sondes d’aspiration contrôlées. (Tailles; 6ch, 8ch et 10ch.)", "qty": "x1 de chaque"},
+      {"text": "Sparadrap et bande de gaze pour fixation", "qty": "x1 de chaque"}
+     ]
+    },
+    {
+     "title": "Plan B «Masque laryngeal»",
+     "items": [
+      {
+       "text": "Masques laryngés [Standard] (Tailles; 1 - 1,5 - 2 et 2,5)",
+       "qty": "x1 chaque type"
+      },
+      {
+       "text": "Masques laryngés [iGEL] (Tailles; 1 - 1,5 - 2 et 2,5)",
+       "qty": "x1 chaque type"
+      },
+      {"text": "Lubrifiant et petite compresse", "qty": "x1"},
+      {"text": "Support de cathéter pivotant avec orifice pour fibroscope", "qty": "x1"},
+      {"text": "Seringue de 10 ml", "qty": "x1"},
+      {"text": "Sondes longues ET («MLT» est préférable) 4,0 - 4,5 - 5,0 et 5,5", "qty": "x1 de chaque"}
+     ]
+    },
+    {
+     "title": "Plan C «Masque facial ventilation»",
+     "items": [
+      {
+       "text": "Masques d’anesthésie facial [Rond en silicone] (Tailles; 0 (bébé prématuré), 1 (nouveau-né), 2 (enfant).",
+       "qty": "x1 de chaque"
+      },
+      {
+       "text": "Masques d’anesthésie facial [Standard] (Tailles; 0 (bébé prématuré), 1 (nouveau-né), 2 (enfant). 3 (petit adult)",
+       "qty": "x1 de chaque"
+      },
+      {
+       "text": "Canules de guedel (Tailles ISO; 3,5[Rose/vert clair], 5,0[Bleu], 5,5[Gris], 6,5[Blanc/Brun], 7,0 [Jaune/Blanc], 8,0[Vert])",
+       "qty": "x1 de chaque"
+      },
+      {"text": "Abaisse-langue", "qty": "x1"}
+     ]
+    },
+    {
+     "title": "Plan D «Cricothyroïdotomie»",
+     "items": [
+      {"text": "Bistouri lame #10", "qty": "x1"},
+      {"text": "Manche bistouri # 3", "qty": "x1"},
+      {"text": "Canules de trachéostomie avec brassard (sans fenestration). Tailles pédiatriques: 3,0 - 4,0 et 5,0)", "qty": "x1 de chaque"},
+      {"text": "Dilatateur trachéal ou une paire de rétracteurs", "qty": "x1"},
+      {"text": "Kit Melker Cricothyroïdotomie (Taille: 3,5)", "qty": "x1"}
+     ]
+    },
+    {
+     "title": "Kits VV/Sérum",
+     "items": [
+      {"text": "IV: jaune, bleu", "qty": "x2 chaque type"},
+      {"text": "seringues 2ml, 5ml,10ml", "qty": "x2 chaque type"},
+      {"text": "Aiguilles", "qty": "x2"},
+      {"text": "Coton", "qty": "x5"},
+      {"text": "D'eau stérile 10ml", "qty": "x2"},
+      {"text": "Sparadrap", "qty": "x 5 bandes"},
+      {"text": "Pansement transparent", "qty": "x 5"},
+      {"text": "Salé", "qty": "x1"},
+      {"text": "Perfuseur", "qty": "x1"},
+      {"text": "Gant non-stérile", "qty": "x1"}
+     ]
+    },
+    {
+     "title": "Monitorage / Salbutamol / Dextrose",
+     "items": [
+      {"text": "Stéthoscope", "qty": "x1"},
+      {"text": "Capteurs de Spo2 (Tailles pédiatrique et Néonatal)", "qty": "x1 de chaque"},
+      {"text": "Brassard (nouveau-né, pédiatrique)", "qty": "x1 chaque type"},
+      {"text": "Adaptateur pour aérosol-doseur (ou un seringue 50 mL luer-lock pour la cartouche salbutamol)", "qty": "x1"},
+      {"text": "Aérosol-doseur de salbutamol", "qty": "x1"},
+      {"text": "10% dextrose", "qty": "x1"}
+     ]
+    }
+   ]
+  },
+  {
+   "id": "plan-d",
+   "kind": "chariot",
+   "title": "Plan D : cricothyroïdotomie = Bistouri→Bougie→Sonde",
+   "subtitle": "(ou trachéostomie d'urgence)",
+   "source": "HVMM, « Cricothyroïdotomie= Bistouri→Bougie→Sonde »",
+   "numbered": true,
+   "groups": [
+    {
+     "title": "Équipement",
+     "items": [
+      {"text": "Scalpel (avec lame numéro 10)"},
+      {"text": "Bougie"},
+      {"text": "Sonde de taille 6.0"},
+      {"text": "Seringue"}
+     ]
+    }
+   ]
+  }
+ ]
+}

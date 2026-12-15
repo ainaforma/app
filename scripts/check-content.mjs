@@ -118,6 +118,15 @@ function checkEdition(id) {
       else if (x.en.length !== x.fr.length) err(`${e.files.ventProtocole}: section ${x.id}: ${x.en.length} lines in en but ${x.fr.length} in fr`);
     }
   }
+  // B3 checklists: unique ids, every list has items.
+  if (e.checklists) {
+    const seen = new Set();
+    for (const l of e.checklists.lists) {
+      if (!l.id || seen.has(l.id) || !l.title || !l.source || !['bloc', 'chariot'].includes(l.kind)) err(`${e.files.checklists}: list ${l.id || '?'} needs a unique id, title, source and kind bloc/chariot`);
+      seen.add(l.id);
+      for (const g of l.groups) if (!g.items.length || g.items.some((i) => !i.text)) err(`${e.files.checklists}: list ${l.id}: a group is empty or has an item without text`);
+    }
+  }
   // B2 children's card: one value per weight column.
   if (e.enfant) for (const g of e.enfant.groups) for (const r of g.rows) {
     if (r.values.length !== e.enfant.weights.length) err(`${e.files.enfant}: "${r.label}" has ${r.values.length} values for ${e.enfant.weights.length} weights`);
@@ -151,7 +160,7 @@ function checkEdition(id) {
       }
     }
   }
-  return { errors, summary: `[${id}] ${e.algorithms.length} algorithms, ${e.scenarios.length} scenarios${e.ventilateur ? `, ventilator (${e.ventilateur.fiches.length} fiches)` : ''}${e.medicaments ? ', drug sheets' : ''}${e.enfant ? ', children\'s card' : ''}` };
+  return { errors, summary: `[${id}] ${e.algorithms.length} algorithms, ${e.scenarios.length} scenarios${e.ventilateur ? `, ventilator (${e.ventilateur.fiches.length} fiches)` : ''}${e.medicaments ? ', drug sheets' : ''}${e.enfant ? ', children\'s card' : ''}${e.checklists ? `, ${e.checklists.lists.length} checklists` : ''}` };
 }
 
 const ids = process.env.SITE ? [process.env.SITE] : siteIds();

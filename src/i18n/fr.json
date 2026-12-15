@@ -305,5 +305,16 @@
   "enfant.print": "Imprimer cette carte",
   "enfant.unit": "unités",
   "enfant.perKg": "dose (/kg)",
-  "enfant.note": "En cas de doute, la feuille papier fait foi."
+  "enfant.note": "En cas de doute, la feuille papier fait foi.",
+  "section.checklists": "Check-lists",
+  "section.checklists.desc": "Les check-lists du bloc et les listes de contenu des chariots de l'hôpital.",
+  "cl.title": "Check-lists",
+  "cl.kind.bloc": "Bloc opératoire",
+  "cl.kind.chariot": "Chariots d'urgence",
+  "cl.count": "{n} points",
+  "cl.lists": "{n} listes",
+  "cl.reset": "Tout décocher",
+  "cl.progress": "{k} sur {n} cochés.",
+  "cl.allDone": "Tout est coché.",
+  "cl.print": "Imprimer"
 }
