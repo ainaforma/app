@@ -3,6 +3,13 @@
 The newest entry appears in the app: version, date, and the "Quoi de neuf" bullets (in French, for the nurses).
 Add a new entry at the top for every release. "Notes" is for us only.
 
+## 0.8.0 – 2026-12-15
+### Quoi de neuf
+- Nouveau : Calculs – médicaments. Entrez le poids du patient : débits en ml/h de noradrénaline, adrénaline et dopamine (pousse-seringue ou perfuseur), d'après les tableaux de l'hôpital, avec le tableau complet.
+- Sédation et médicaments de l'intubation en réanimation (protocole du 5/12/23), et le protocole fentanyl au bloc (adultes) avec les doses en microgrammes et en ml.
+### Notes
+- B1 for Mandritsara only, from the HVMM sheets transcribed word for word (content/sites/mandritsara/medicaments/). The app only multiplies by the weight; every table cell is checked against the sheet's formula. REVIEW.md lists the ICU translation, the 19 perfuser colours that don't match the 24-h volume, and the question whether the fentanyl trial protocol is still in force.
+
 ## 0.7.0 – 2026-12-15
 ### Quoi de neuf
 - Ventilateur : choix de l'appareil, type Vivo 50 ou type Vivo 65 (rangée Patient Mode, flèches ◀ ▶, changements validés par « Next »).

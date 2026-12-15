@@ -118,7 +118,36 @@ function checkEdition(id) {
       else if (x.en.length !== x.fr.length) err(`${e.files.ventProtocole}: section ${x.id}: ${x.en.length} lines in en but ${x.fr.length} in fr`);
     }
   }
-  return { errors, summary: `[${id}] ${e.algorithms.length} algorithms, ${e.scenarios.length} scenarios${e.ventilateur ? `, ventilator (${e.ventilateur.fiches.length} fiches)` : ''}` };
+  // B1 drug sheets: tables complete and matching their own formula; protocol text line for line; calc items sound.
+  if (e.medicaments) {
+    const M = e.medicaments, F = e.files.meds;
+    if (M.perfusions) for (const d of M.perfusions.drugs) for (const p of d.preparations) {
+      const where = `${F.perfusions}: ${d.id}/${p.id}`;
+      if (!(p.mg > 0 && p.ml > 0) || !p.label || !Array.isArray(p.kg) || !['pse', 'serum'].includes(p.route)) { err(`${where} needs mg, ml, label, kg and route pse/serum`); continue; }
+      for (const r of p.rows) {
+        if (r.mlh.length !== p.kg.length) err(`${where} dose ${r.dose}: ${r.mlh.length} values for ${p.kg.length} weights`);
+        if (r.fill && p.legend) for (const f of r.fill) if (!p.legend.some((l) => l.fill === f)) err(`${where} dose ${r.dose}: colour ${f} is not in the legend`);
+        r.mlh.forEach((v, i) => {
+          const calc = r.dose * p.kg[i] * 60 / (p.mg * 1000 / p.ml), dp = Math.max(...p.rows.flatMap((x) => x.mlh.map((y) => (String(y).split('.')[1] || '').length)), p.route === 'pse' ? 1 : 0);
+          if (Math.abs(calc - v) > 0.5 * 10 ** -dp + 1e-9) err(`${where}: ${r.dose} at ${p.kg[i]} kg is ${v} ml/h on the sheet but the formula gives ${calc.toFixed(3)}`);
+        });
+      }
+    }
+    for (const k of ['reanimation', 'fentanyl']) {
+      const P = M[k]; if (!P) continue;
+      const ids = new Set();
+      for (const x of P.sections) {
+        ids.add(x.id);
+        if (!x.id || !x.title || !Array.isArray(x.en) || !Array.isArray(x.fr)) err(`${F[k]}: section ${x.id || '?'} needs id, title, en and fr`);
+        else if (x.en.length !== x.fr.length) err(`${F[k]}: section ${x.id}: ${x.en.length} lines in en but ${x.fr.length} in fr`);
+      }
+      for (const c of P.calc || []) {
+        if (!ids.has(c.section)) err(`${F[k]}: calc ${c.id} names section "${c.section}" that does not exist`);
+        if (!(c.lo > 0) || (c.hi != null && !(c.hi >= c.lo)) || !['mg', 'mcg', 'ml'].includes(c.unit)) err(`${F[k]}: calc ${c.id} needs lo > 0, hi ≥ lo and unit mg/mcg/ml`);
+      }
+    }
+  }
+  return { errors, summary: `[${id}] ${e.algorithms.length} algorithms, ${e.scenarios.length} scenarios${e.ventilateur ? `, ventilator (${e.ventilateur.fiches.length} fiches)` : ''}${e.medicaments ? ', drug sheets' : ''}` };
 }
 
 const ids = process.env.SITE ? [process.env.SITE] : siteIds();

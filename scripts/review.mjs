@@ -56,6 +56,34 @@ if (vent) {
   }
   for (const x of vent.fiches) out += `- [ ] **${x.title}** (${x.kind}): ${escal(x.what)}${x.start ? ' Départ : ' + escal(x.start) : ''}${x.steps ? ' Étapes : ' + x.steps.map(escal).join(' / ') : ''}${x.mistakes ? ' Erreurs : ' + x.mistakes.join(' / ') : ''}\n`;
 }
+// B1 drug calculator: the hospital's sheets, the listed transcription fixes, the translation, and what the app adds.
+const meds = edition().medicaments;
+if (meds) {
+  const F = edition().files.meds;
+  out += `\n### Calculs – médicaments (B1): HVMM sheets transcribed (\`content/sites/${edition().id}/medicaments/\`)\n\n`;
+  out += `- [ ] **What the app adds (arithmetic only):** for a weight that is not a column of a dilution table (30–100 kg), the rate is calculated with the sheet's own formula (dose × kg × 60 ÷ mcg/ml), which gives every printed cell exactly, shown with the sheet's decimals; outside 30–100 kg nothing is calculated. Perfuser tables also show the volume per 24 h (ml/h × 24). Protocol doses are multiplied by the weight and turned into ml with the concentration the sheet gives. The weight is not saved.\n`;
+  if (meds.perfusions) {
+    const p = meds.perfusions;
+    out += `- [ ] **Dilution tables** (\`${F.perfusions}\`): ${p.drugs.map((d) => `${d.title}: ${d.preparations.map((x) => x.label).join('; ')}`).join(' · ')}. Every cell checked against the formula by \`npm run check\`.\n`;
+    out += `- [ ] **Transcription fixes:** ${p.fixes.join(' / ')}\n`;
+    const band = { C65911: [0, 1], FCE4D6: [0, 2], F4B084: [2, 3], '808080': [3, 1e9], '4472C4': [0, 1], '8EA9DB': [1, 2], D9E1F2: [2, 3] };
+    const odd = [];
+    for (const d of p.drugs) for (const x of d.preparations) for (const r of x.rows) (r.fill || []).forEach((f, i) => {
+      const L = r.mlh[i] * 24 / 1000, b = band[f];
+      if (b && !(L >= b[0] && L < b[1])) odd.push(`${x.label}, ${r.dose} ${d.unit} at ${x.kg[i]} kg: ${r.mlh[i]} ml/h = ${L.toFixed(2)} L/24 h, coloured "${x.legend.find((l) => l.fill === f).text}"`);
+    });
+    if (odd.length) out += `- [ ] **Perfuser colours that don't match the 24-hour volume (${odd.length}; the app shows the sheet's colours in "Le tableau complet" and the calculated volume in the main table):**\n${odd.map((o) => `  - ${o}`).join('\n')}\n`;
+    out += `- [ ] **"veinotoxique" (black) cells:** only in the noradrenaline/adrenaline perfuser tables, at the highest rates. Kept as on the sheet.\n`;
+  }
+  for (const k of ['reanimation', 'fentanyl']) {
+    const P = meds[k]; if (!P) continue;
+    out += `\n#### ${P.title} (\`${F[k]}\`): ${P.translated ? 'original transcribed, French translation by Claude' : "the sheet's own English and French, transcribed"}\n\n`;
+    if (P.fixes) out += `- [ ] **Transcription fixes:** ${P.fixes.join(' / ')}\n`;
+    if (P.translated) for (const x of P.sections) out += `- [ ] **${x.title}** (p.${x.page}, ${x.en_title}):\n${x.en.map((l, i) => `  - ${l}\n    → ${x.fr[i]}`).join('\n')}\n`;
+    out += `- [ ] **Doses the app calculates from this sheet:** ${(P.calc || []).map((c) => `${c.label} ${c.lo}${c.hi != null ? '–' + c.hi : ''} ${c.unit}${c.per === 'kg' ? '/kg' : ''}${c.time ? '/h' : ''}${c.conc ? ` (${c.conc.map((x) => `${x.label} ${x.perMl} ${x.unit}/ml`).join(' + ')})` : ''}${c.ml ? ` = ${c.ml} ml` : ''}`).join('; ')}\n`;
+  }
+  if (meds.fentanyl) out += `- [ ] **Is the fentanyl protocol still in force as written?** It was a 2-month trial from December 2023 (adults, GA with intubation only, not < 16 years, not spinal). The ICU protocol also lists a fentanyl infusion 50–200 mcg/h for ventilated patients (outside theatre).\n`;
+}
 const p = new URL('../REVIEW.md', import.meta.url);
 const md = readFileSync(p, 'utf8');
 const mark = '<!-- GENERATED: run `npm run review` -->';

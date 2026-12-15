@@ -1,6 +1,6 @@
 import { t } from '../i18n.js';
 import { esc } from '../util.js';
-import { site, sections, scenarios, algorithms, algorithm, ventilateur } from '../content.js';
+import { site, sections, scenarios, algorithms, algorithm, ventilateur, medicaments } from '../content.js';
 import { release } from '../release.js';
 import { load } from '../store.js';
 import { orderSections } from '../role.js';
@@ -29,6 +29,11 @@ const SECTIONS = {
     if (!ventilateur) return null;                      // only where site.json lists a Vivo 50 type ventilator
     const rows = `<a class="idx" href="#/ventilateur/libre"><span class="idx-t"><b>${esc(t('vent.free'))}</b><small>${esc(t('vent.free.desc'))}</small></span><span class="idx-s">${esc(t('vent.open'))}</span></a>`;
     return { count: t('vent.typeLabel'), rows };
+  },
+  calculs() {
+    if (!medicaments) return null;                      // only where the site has its own drug sheets
+    const row = (href, title, desc) => `<a class="idx" href="${href}"><span class="idx-t"><b>${esc(title)}</b><small>${esc(desc)}</small></span><span class="idx-s">${esc(t('vent.open'))}</span></a>`;
+    return { count: t('meds.count'), rows: row('#/calculs', t('meds.title'), t('meds.desc')) };
   },
   algorithmes() {
     const rows = algorithms.map((a) => `<a class="idx" href="#/algo/${esc(a.id)}">

@@ -1,0 +1,526 @@
+{
+ "title": "Perfusions : noradrénaline, adrénaline, dopamine",
+ "source": "HVMM, « norad_adr_dopamine (PSE) » et « norad_adr_dopamine (serum) » : tableaux des débits en ml/heure",
+ "fixes": ["« ½ ampoule » : le ½ est une équation dans le fichier Word, recopiée en texte.", "« (1 ampoule Noradrénaline / 8 ampoules Adrénaline) » : le 1 est une équation vide dans le fichier, ajouté.", "Couleurs des tableaux « serum » : les gris (AEAAAA, A5A5A5) sont lus comme le gris de la légende « >3 litres / 24 heures »."],
+ "drugs": [
+  {
+   "id": "norad-adre",
+   "title": "NORADRÉNALINE / ADRÉNALINE",
+   "ampoule": "1 ampoule de Noradrénaline (4ml) = 8mg / 1 ampoule d’Adrénaline (1ml) = 1mg",
+   "doses": "Doses – 0,05-0,5 mcg/kg/min",
+   "start": "Débit initial 0,05-0,1 mcg/kg/min, titrer selon Tension Artérielle Moyenne (TAM) > 60-65 mmHg",
+   "unit": "mcg/kg/min",
+   "preparations": [
+    {
+     "id": "pse-4",
+     "route": "pse",
+     "mg": 4,
+     "ml": 50,
+     "label": "4mg Noradrénaline / Adrénaline dans 50ml Glucose 5% / Salé",
+     "ampoules": "(½ ampoule Noradrénaline / 4 ampoules Adrénaline)",
+     "kg": [30, 40, 50, 60, 70, 80, 90, 100],
+     "rows": [
+      {
+       "dose": 0.05,
+       "mlh": [1.1, 1.5, 1.9, 2.3, 2.6, 3.0, 3.4, 3.8]
+      },
+      {
+       "dose": 0.1,
+       "mlh": [2.3, 3.0, 3.8, 4.5, 5.3, 6.0, 6.8, 7.5]
+      },
+      {
+       "dose": 0.15,
+       "mlh": [3.4, 4.5, 5.6, 6.8, 7.9, 9.0, 10.1, 11.3]
+      },
+      {
+       "dose": 0.2,
+       "mlh": [4.5, 6.0, 7.5, 9.0, 10.5, 12.0, 13.5, 15.0]
+      },
+      {
+       "dose": 0.25,
+       "mlh": [5.6, 7.5, 9.4, 11.3, 13.1, 15.0, 16.9, 18.8]
+      },
+      {
+       "dose": 0.3,
+       "mlh": [6.8, 9.0, 11.3, 13.5, 15.8, 18.0, 20.3, 22.5]
+      },
+      {
+       "dose": 0.35,
+       "mlh": [7.9, 10.5, 13.1, 15.8, 18.4, 21.0, 23.6, 26.3]
+      },
+      {
+       "dose": 0.4,
+       "mlh": [9.0, 12.0, 15.0, 18.0, 21.0, 24.0, 27.0, 30.0]
+      },
+      {
+       "dose": 0.45,
+       "mlh": [10.1, 13.5, 16.9, 20.3, 23.6, 27.0, 30.4, 33.8]
+      },
+      {
+       "dose": 0.5,
+       "mlh": [11.3, 15.0, 18.8, 22.5, 26.3, 30.0, 33.8, 37.5]
+      }
+     ],
+     "after": "AUGMENTER LA CONCENTRATION SI LE DÉBIT DE PERFUSION EST TROP ÉLEVÉ"
+    },
+    {
+     "id": "pse-8",
+     "route": "pse",
+     "mg": 8,
+     "ml": 50,
+     "label": "8mg Noradrénaline / Adrénaline dans 50ml Glucose 5% / Salé",
+     "ampoules": "(1 ampoule Noradrénaline / 8 ampoules Adrénaline)",
+     "kg": [30, 40, 50, 60, 70, 80, 90, 100],
+     "rows": [
+      {
+       "dose": 0.05,
+       "mlh": [0.6, 0.8, 0.9, 1.1, 1.3, 1.5, 1.7, 1.9]
+      },
+      {
+       "dose": 0.1,
+       "mlh": [1.1, 1.5, 1.9, 2.3, 2.6, 3.0, 3.4, 3.8]
+      },
+      {
+       "dose": 0.15,
+       "mlh": [1.7, 2.3, 2.8, 3.4, 3.9, 4.5, 5.1, 5.6]
+      },
+      {
+       "dose": 0.2,
+       "mlh": [2.3, 3.0, 3.8, 4.5, 5.3, 6.0, 6.8, 7.5]
+      },
+      {
+       "dose": 0.25,
+       "mlh": [2.8, 3.8, 4.7, 5.6, 6.6, 7.5, 8.4, 9.4]
+      },
+      {
+       "dose": 0.3,
+       "mlh": [3.4, 4.5, 5.6, 6.8, 7.9, 9.0, 10.1, 11.3]
+      },
+      {
+       "dose": 0.35,
+       "mlh": [3.9, 5.3, 6.6, 7.9, 9.2, 10.5, 11.8, 13.1]
+      },
+      {
+       "dose": 0.4,
+       "mlh": [4.5, 6.0, 7.5, 9.0, 10.5, 12.0, 13.5, 15.0]
+      },
+      {
+       "dose": 0.45,
+       "mlh": [5.1, 6.8, 8.4, 10.1, 11.8, 13.5, 15.2, 16.9]
+      },
+      {
+       "dose": 0.5,
+       "mlh": [5.6, 7.5, 9.4, 11.3, 13.1, 15.0, 16.9, 18.8]
+      }
+     ]
+    },
+    {
+     "id": "serum-4",
+     "route": "serum",
+     "mg": 4,
+     "ml": 500,
+     "label": "4mg Noradrénaline / Adrénaline dans 500ml Glucose 5% / Salé",
+     "ampoules": "(½ ampoule Noradrénaline / 4 ampoules Adrénaline)",
+     "kg": [30, 40, 50, 60, 70, 80, 90, 100],
+     "rows": [
+      {
+       "dose": 0.05,
+       "mlh": [11.0, 15.0, 19.0, 23.0, 26.0, 30.0, 34.0, 38.0],
+       "fill": ["C65911", "C65911", "C65911", "C65911", "C65911", "C65911", "C65911", "C65911"]
+      },
+      {
+       "dose": 0.1,
+       "mlh": [23.0, 30.0, 38.0, 45.0, 53.0, 60.0, 68.0, 75.0],
+       "fill": ["C65911", "C65911", "C65911", "FCE4D6", "FCE4D6", "FCE4D6", "FCE4D6", "FCE4D6"]
+      },
+      {
+       "dose": 0.15,
+       "mlh": [34.0, 45.0, 56.0, 68.0, 79.0, 90.0, 101.0, 113.0],
+       "fill": ["C65911", "FCE4D6", "FCE4D6", "F4B084", "F4B084", "F4B084", "F4B084", "F4B084"]
+      },
+      {
+       "dose": 0.2,
+       "mlh": [45.0, 60.0, 75.0, 90.0, 105.0, 120.0, 135.0, 150.0],
+       "fill": ["FCE4D6", "FCE4D6", "FCE4D6", "F4B084", "F4B084", "F4B084", "F4B084", "F4B084"]
+      },
+      {
+       "dose": 0.25,
+       "mlh": [56.0, 75.0, 94.0, 113.0, 131.0, 150.0, 169.0, 188.0],
+       "fill": ["FCE4D6", "FCE4D6", "F4B084", "F4B084", "808080", "808080", "808080", "808080"]
+      },
+      {
+       "dose": 0.3,
+       "mlh": [68.0, 90.0, 113.0, 135.0, 158.0, 180.0, 203.0, 225.0],
+       "fill": ["FCE4D6", "F4B084", "F4B084", "808080", "808080", "808080", "808080", "808080"]
+      },
+      {
+       "dose": 0.35,
+       "mlh": [79.0, 105.0, 131.0, 158.0, 184.0, 210.0, 236.0, 263.0],
+       "fill": ["FCE4D6", "F4B084", "808080", "808080", "808080", "808080", "808080", "808080"]
+      },
+      {
+       "dose": 0.4,
+       "mlh": [90.0, 120.0, 150.0, 180.0, 210.0, 240.0, 270.0, 300.0],
+       "fill": ["F4B084", "F4B084", "808080", "808080", "808080", "808080", "000000", "000000"]
+      },
+      {
+       "dose": 0.45,
+       "mlh": [101.0, 135.0, 169.0, 203.0, 236.0, 270.0, 304.0, 338.0],
+       "fill": ["F4B084", "808080", "808080", "808080", "808080", "000000", "000000", "000000"]
+      },
+      {
+       "dose": 0.5,
+       "mlh": [113.0, 150.0, 188.0, 225.0, 263.0, 300.0, 338.0, 375.0],
+       "fill": ["F4B084", "808080", "808080", "808080", "000000", "000000", "000000", "000000"]
+      }
+     ],
+     "legend": [
+      {
+       "fill": "C65911",
+       "text": "<1 litres /24 heures"
+      },
+      {
+       "fill": "FCE4D6",
+       "text": "<2 litres / 24 heures"
+      },
+      {
+       "fill": "F4B084",
+       "text": "2-3 litres / 24 heures"
+      },
+      {
+       "fill": "808080",
+       "text": ">3 litres / 24 heures"
+      },
+      {
+       "fill": "000000",
+       "text": "veinotoxique"
+      }
+     ]
+    },
+    {
+     "id": "serum-8",
+     "route": "serum",
+     "mg": 8,
+     "ml": 500,
+     "label": "8mg Noradrénaline / Adrénaline dans 500ml Glucose 5% / Salé",
+     "ampoules": "(1 ampoule Noradrénaline / 8 ampoules Adrénaline)",
+     "kg": [30, 40, 50, 60, 70, 80, 90, 100],
+     "rows": [
+      {
+       "dose": 0.05,
+       "mlh": [6.0, 8.0, 9.0, 11.0, 13.0, 15.0, 17.0, 19.0],
+       "fill": ["C65911", "C65911", "C65911", "C65911", "C65911", "C65911", "C65911", "C65911"]
+      },
+      {
+       "dose": 0.1,
+       "mlh": [11.0, 15.0, 19.0, 23.0, 26.0, 30.0, 34.0, 38.0],
+       "fill": ["C65911", "C65911", "C65911", "C65911", "C65911", "C65911", "C65911", "C65911"]
+      },
+      {
+       "dose": 0.15,
+       "mlh": [17.0, 23.0, 28.0, 34.0, 39.0, 45.0, 51.0, 56.0],
+       "fill": ["C65911", "C65911", "C65911", "C65911", "C65911", "FCE4D6", "FCE4D6", "FCE4D6"]
+      },
+      {
+       "dose": 0.2,
+       "mlh": [23.0, 30.0, 38.0, 45.0, 53.0, 60.0, 68.0, 75.0],
+       "fill": ["C65911", "C65911", "C65911", "FCE4D6", "FCE4D6", "FCE4D6", "FCE4D6", "F4B084"]
+      },
+      {
+       "dose": 0.25,
+       "mlh": [28.0, 38.0, 47.0, 56.0, 66.0, 75.0, 84.0, 94.0],
+       "fill": ["C65911", "C65911", "FCE4D6", "FCE4D6", "FCE4D6", "F4B084", "F4B084", "F4B084"]
+      },
+      {
+       "dose": 0.3,
+       "mlh": [34.0, 45.0, 56.0, 68.0, 79.0, 90.0, 101.0, 113.0],
+       "fill": ["C65911", "FCE4D6", "FCE4D6", "FCE4D6", "FCE4D6", "F4B084", "F4B084", "F4B084"]
+      },
+      {
+       "dose": 0.35,
+       "mlh": [39.0, 53.0, 66.0, 79.0, 92.0, 105.0, 118.0, 131.0],
+       "fill": ["C65911", "FCE4D6", "FCE4D6", "F4B084", "F4B084", "F4B084", "F4B084", "000000"]
+      },
+      {
+       "dose": 0.4,
+       "mlh": [45.0, 60.0, 75.0, 90.0, 105.0, 120.0, 135.0, 150.0],
+       "fill": ["FCE4D6", "FCE4D6", "FCE4D6", "F4B084", "F4B084", "F4B084", "000000", "000000"]
+      },
+      {
+       "dose": 0.45,
+       "mlh": [51.0, 68.0, 84.0, 101.0, 118.0, 135.0, 152.0, 169.0],
+       "fill": ["FCE4D6", "FCE4D6", "F4B084", "F4B084", "F4B084", "000000", "000000", "000000"]
+      },
+      {
+       "dose": 0.5,
+       "mlh": [56.0, 75.0, 94.0, 113.0, 131.0, 150.0, 169.0, 188.0],
+       "fill": ["FCE4D6", "FCE4D6", "F4B084", "F4B084", "000000", "000000", "000000", "000000"]
+      }
+     ],
+     "legend": [
+      {
+       "fill": "C65911",
+       "text": "<1 litres /24 heures"
+      },
+      {
+       "fill": "FCE4D6",
+       "text": "<2 litres / 24 heures"
+      },
+      {
+       "fill": "F4B084",
+       "text": "2-3 litres / 24 heures"
+      },
+      {
+       "fill": "808080",
+       "text": ">3 litres / 24 heures"
+      },
+      {
+       "fill": "000000",
+       "text": "veinotoxique"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dopamine",
+   "title": "DOPAMINE",
+   "ampoule": "1 ampoule de Dopamine (5ml) = 200mg",
+   "doses": "Doses – 5-20 mcg/kg/min",
+   "start": "Débit initial 5mcg/kg/min, titrer selon Tension Artérielle Moyenne (TAM) > 60-65 mmHg",
+   "unit": "mcg/kg/min",
+   "preparations": [
+    {
+     "id": "pse-200",
+     "route": "pse",
+     "mg": 200,
+     "ml": 50,
+     "label": "200mg Dopamine dans 50ml Glucose 5% / Salé",
+     "ampoules": "(1 ampoule Dopamine)",
+     "kg": [30, 40, 50, 60, 70, 80, 90, 100],
+     "rows": [
+      {
+       "dose": 5.0,
+       "mlh": [2.25, 3.0, 3.75, 4.5, 5.25, 6.0, 6.75, 7.5]
+      },
+      {
+       "dose": 10.0,
+       "mlh": [4.5, 6.0, 7.5, 9.0, 10.5, 12.0, 13.5, 15.0]
+      },
+      {
+       "dose": 15.0,
+       "mlh": [6.75, 9.0, 11.25, 13.5, 15.75, 18.0, 20.25, 22.5]
+      },
+      {
+       "dose": 20.0,
+       "mlh": [9.0, 12.0, 15.0, 18.0, 21.0, 24.0, 27.0, 30.0]
+      }
+     ],
+     "after": "AUGMENTER LA CONCENTRATION SI LE DÉBIT DE PERFUSION EST TROP ÉLEVÉ"
+    },
+    {
+     "id": "pse-400",
+     "route": "pse",
+     "mg": 400,
+     "ml": 50,
+     "label": "400mg Dopamine dans 50ml Glucose 5% / Salé",
+     "ampoules": "(2 ampoules Dopamine)",
+     "kg": [30, 40, 50, 60, 70, 80, 90, 100],
+     "rows": [
+      {
+       "dose": 5.0,
+       "mlh": [1.125, 1.5, 1.875, 2.25, 2.625, 3.0, 3.375, 3.75]
+      },
+      {
+       "dose": 10.0,
+       "mlh": [2.25, 3.0, 3.75, 4.5, 5.25, 6.0, 6.75, 7.5]
+      },
+      {
+       "dose": 15.0,
+       "mlh": [3.375, 4.5, 5.625, 6.75, 7.875, 9.0, 10.125, 11.25]
+      },
+      {
+       "dose": 20.0,
+       "mlh": [4.5, 6.0, 7.5, 9.0, 10.5, 12.0, 13.5, 15.0]
+      }
+     ],
+     "after": "AUGMENTER LA CONCENTRATION SI LE DÉBIT DE PERFUSION EST TROP ÉLEVÉ"
+    },
+    {
+     "id": "pse-600",
+     "route": "pse",
+     "mg": 600,
+     "ml": 50,
+     "label": "600mg Dopamine dans 50ml Glucose 5% / Salé",
+     "ampoules": "(3 ampoules Dopamine)",
+     "kg": [30, 40, 50, 60, 70, 80, 90, 100],
+     "rows": [
+      {
+       "dose": 5.0,
+       "mlh": [0.75, 1.0, 1.25, 1.5, 1.75, 2.0, 2.25, 2.5]
+      },
+      {
+       "dose": 10.0,
+       "mlh": [1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0]
+      },
+      {
+       "dose": 15.0,
+       "mlh": [2.25, 3.0, 3.75, 4.5, 5.25, 6.0, 6.75, 7.5]
+      },
+      {
+       "dose": 20.0,
+       "mlh": [3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0]
+      }
+     ]
+    },
+    {
+     "id": "serum-200",
+     "route": "serum",
+     "mg": 200,
+     "ml": 500,
+     "label": "200mg Dopamine dans 500ml Glucose 5% / Salé",
+     "ampoules": "(1 ampoule Dopamine)",
+     "kg": [30, 40, 50, 60, 70, 80, 90, 100],
+     "rows": [
+      {
+       "dose": 5.0,
+       "mlh": [23.0, 30.0, 38.0, 45.0, 53.0, 60.0, 68.0, 75.0],
+       "fill": ["4472C4", "4472C4", "4472C4", "8EA9DB", "8EA9DB", "8EA9DB", "8EA9DB", "8EA9DB"]
+      },
+      {
+       "dose": 10.0,
+       "mlh": [45.0, 60.0, 75.0, 90.0, 105.0, 120.0, 135.0, 150.0],
+       "fill": ["8EA9DB", "8EA9DB", "8EA9DB", "D9E1F2", "D9E1F2", "D9E1F2", "808080", "808080"]
+      },
+      {
+       "dose": 15.0,
+       "mlh": [68.0, 90.0, 113.0, 135.0, 158.0, 180.0, 203.0, 225.0],
+       "fill": ["8EA9DB", "D9E1F2", "D9E1F2", "808080", "808080", "808080", "808080", "808080"]
+      },
+      {
+       "dose": 20.0,
+       "mlh": [90.0, 120.0, 150.0, 180.0, 210.0, 240.0, 270.0, 300.0],
+       "fill": ["808080", "808080", "808080", "808080", "808080", "808080", "808080", "808080"]
+      }
+     ],
+     "legend": [
+      {
+       "fill": "4472C4",
+       "text": "<1 litres/24 heures"
+      },
+      {
+       "fill": "8EA9DB",
+       "text": "<1-2 litres / 24 heures"
+      },
+      {
+       "fill": "D9E1F2",
+       "text": "2-3 litres / 24 heures"
+      },
+      {
+       "fill": "808080",
+       "text": ">3 litres / 24 heures"
+      }
+     ]
+    },
+    {
+     "id": "serum-400",
+     "route": "serum",
+     "mg": 400,
+     "ml": 500,
+     "label": "400mg Dopamine dans 500ml Glucose 5% / Salé",
+     "ampoules": "(2 ampoules Dopamine)",
+     "kg": [30, 40, 50, 60, 70, 80, 90, 100],
+     "rows": [
+      {
+       "dose": 5.0,
+       "mlh": [11.0, 15.0, 19.0, 23.0, 26.0, 30.0, 34.0, 38.0],
+       "fill": ["4472C4", "4472C4", "4472C4", "4472C4", "4472C4", "4472C4", "4472C4", "4472C4"]
+      },
+      {
+       "dose": 10.0,
+       "mlh": [23.0, 30.0, 38.0, 45.0, 53.0, 60.0, 68.0, 75.0],
+       "fill": ["4472C4", "4472C4", "4472C4", "8EA9DB", "8EA9DB", "8EA9DB", "8EA9DB", "8EA9DB"]
+      },
+      {
+       "dose": 15.0,
+       "mlh": [34.0, 45.0, 56.0, 68.0, 79.0, 90.0, 101.0, 113.0],
+       "fill": ["8EA9DB", "8EA9DB", "8EA9DB", "8EA9DB", "8EA9DB", "D9E1F2", "D9E1F2", "D9E1F2"]
+      },
+      {
+       "dose": 20.0,
+       "mlh": [45.0, 60.0, 75.0, 90.0, 105.0, 120.0, 135.0, 150.0],
+       "fill": ["8EA9DB", "8EA9DB", "8EA9DB", "D9E1F2", "D9E1F2", "D9E1F2", "808080", "808080"]
+      }
+     ],
+     "legend": [
+      {
+       "fill": "4472C4",
+       "text": "<1 litres/24 heures"
+      },
+      {
+       "fill": "8EA9DB",
+       "text": "<1-2 litres / 24 heures"
+      },
+      {
+       "fill": "D9E1F2",
+       "text": "2-3 litres / 24 heures"
+      },
+      {
+       "fill": "808080",
+       "text": ">3 litres / 24 heures"
+      }
+     ]
+    },
+    {
+     "id": "serum-600",
+     "route": "serum",
+     "mg": 600,
+     "ml": 500,
+     "label": "600mg Dopamine dans 500ml Glucose 5% / Salé",
+     "ampoules": "(3 ampoules Dopamine)",
+     "kg": [30, 40, 50, 60, 70, 80, 90, 100],
+     "rows": [
+      {
+       "dose": 5.0,
+       "mlh": [8.0, 10.0, 13.0, 15.0, 18.0, 20.0, 23.0, 25.0],
+       "fill": ["4472C4", "4472C4", "4472C4", "4472C4", "4472C4", "4472C4", "4472C4", "4472C4"]
+      },
+      {
+       "dose": 10.0,
+       "mlh": [15.0, 20.0, 25.0, 30.0, 35.0, 40.0, 45.0, 50.0],
+       "fill": ["4472C4", "4472C4", "4472C4", "4472C4", "4472C4", "4472C4", "8EA9DB", "8EA9DB"]
+      },
+      {
+       "dose": 15.0,
+       "mlh": [23.0, 30.0, 38.0, 45.0, 53.0, 60.0, 68.0, 75.0],
+       "fill": ["8EA9DB", "8EA9DB", "8EA9DB", "8EA9DB", "8EA9DB", "8EA9DB", "D9E1F2", "D9E1F2"]
+      },
+      {
+       "dose": 20.0,
+       "mlh": [30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0],
+       "fill": ["8EA9DB", "8EA9DB", "8EA9DB", "8EA9DB", "D9E1F2", "D9E1F2", "D9E1F2", "D9E1F2"]
+      }
+     ],
+     "legend": [
+      {
+       "fill": "4472C4",
+       "text": "<1 litres/24 heures"
+      },
+      {
+       "fill": "8EA9DB",
+       "text": "<1-2 litres / 24 heures"
+      },
+      {
+       "fill": "D9E1F2",
+       "text": "2-3 litres / 24 heures"
+      },
+      {
+       "fill": "808080",
+       "text": ">3 litres / 24 heures"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -9,8 +9,8 @@ Mandritsara, Claude writes no dose or threshold: it comes from these sheets, and
 |---|---|---|
 | Anaesthetic equipment inventory (Dec 2022) | equipment, sizes, monitors, capnography, ventilators in HDU | `site.json` (done), A2, B2 |
 | Prix pour un cas… (Oct 2022) | exact ampoule strengths and volumes of the stocked drugs | `site.json` drugs (done), B1 |
-| norad_adr_dopamine (PSE and sérum) | dilutions and ml/h tables, 30–100 kg | B1 infusions |
-| fentanylHVMMlaunch (Dec 2023) | fentanyl indications, doses, monitoring, naloxone | B1, C1 |
+| norad_adr_dopamine (PSE and sérum) | dilutions and ml/h tables, 30–100 kg | B1 infusions (done: `medicaments/perfusions.json`) |
+| fentanylHVMMlaunch (Dec 2023) | fentanyl indications, doses, monitoring, naloxone | B1 (done: `medicaments/fentanyl.json`), C1 |
 | paeds cheat sheet – Anesthésie pédiatrique HVMM (Aug 2023) | per-kg doses, tube and airway sizes, ventilation, fluids, 2.5–40 kg | **B2 children's card** (the whole card), B1 |
 | checklistanesthesie (Apr 2022), liste de contrôle table, Set up and test (Glostavent) | daily machine and equipment check, monthly sign-off | B3 |
 | Check list theatre: briefing (CRPE), sécurité du patient (PPPP), passation post-op (PACS) | team briefing, safety checklist, handover | B3 |
@@ -26,3 +26,5 @@ Mandritsara, Claude writes no dose or threshold: it comes from these sheets, and
 | Tatitra (audit), consent form malagasy | post-op recall audit, consent in Malagasy | E2, G |
 | PAACS and HDU tutorials (pptx) | teaching slides | D1 |
 | Endoscope reprocessing, autoclave, distiller manuals | not anaesthesia | none |
+
+The ICU ventilation protocol (5/12/23, `sources/hvmm-icu/`) also gives the intubation drugs (p.3) and the sedation options (p.11): transcribed with a French translation in `medicaments/reanimation.json` (B1).
