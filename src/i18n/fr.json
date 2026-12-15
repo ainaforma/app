@@ -327,5 +327,6 @@
   "reveil.pulse": "Pouls",
   "reveil.total": "Total",
   "reveil.left": "Encore {n} lettre(s) à coter.",
-  "reveil.reset": "Nouveau patient"
+  "reveil.reset": "Nouveau patient",
+  "preop.desc": "Les rubriques de la fiche préanesthésique de l'hôpital : antécédents, examen, labo, intubation, ASA, jeûne, plan."
 }

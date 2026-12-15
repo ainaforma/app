@@ -500,3 +500,5 @@ h1.page{font:700 26px/1.1 var(--cond);text-transform:uppercase;letter-spacing:.0
 .vit-total b{font:700 22px var(--cond)} .vit-total span{margin-left:10px;color:var(--muted)} .vit-total p{margin:6px 0 0}
 .adm-l{list-style:none;padding:0;columns:2;column-gap:16px;margin:4px 0}
 .adm-l li{margin:3px 0;break-inside:avoid}
+.pre-fast{border-left:4px solid var(--amber);padding:2px 0 2px 12px;margin:0 0 10px}
+.pre-asa{text-align:left!important;white-space:normal!important}

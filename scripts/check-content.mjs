@@ -118,6 +118,8 @@ function checkEdition(id) {
       else if (x.en.length !== x.fr.length) err(`${e.files.ventProtocole}: section ${x.id}: ${x.en.length} lines in en but ${x.fr.length} in fr`);
     }
   }
+  // B4 pre-op chart headings.
+  if (e.preop && (!e.preop.groups.length || !e.preop.asa.length || !e.preop.fasting.items.length)) err(`${e.files.preop}: needs groups, asa and fasting`);
   // C1 recovery: every VITAL letter has scores 2, 1, 0 and the pulse is given for every age band.
   if (e.reveil && e.reveil.vital) {
     const V = e.reveil.vital;
@@ -169,7 +171,7 @@ function checkEdition(id) {
       }
     }
   }
-  return { errors, summary: `[${id}] ${e.algorithms.length} algorithms, ${e.scenarios.length} scenarios${e.ventilateur ? `, ventilator (${e.ventilateur.fiches.length} fiches)` : ''}${e.medicaments ? ', drug sheets' : ''}${e.enfant ? ', children\'s card' : ''}${e.checklists ? `, ${e.checklists.lists.length} checklists` : ''}${e.reveil ? ', recovery cards' : ''}` };
+  return { errors, summary: `[${id}] ${e.algorithms.length} algorithms, ${e.scenarios.length} scenarios${e.ventilateur ? `, ventilator (${e.ventilateur.fiches.length} fiches)` : ''}${e.medicaments ? ', drug sheets' : ''}${e.enfant ? ', children\'s card' : ''}${e.checklists ? `, ${e.checklists.lists.length} checklists` : ''}${e.reveil ? ', recovery cards' : ''}${e.preop ? ', pre-op chart' : ''}` };
 }
 
 const ids = process.env.SITE ? [process.env.SITE] : siteIds();
