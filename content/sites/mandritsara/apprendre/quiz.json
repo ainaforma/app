@@ -1,0 +1,316 @@
+{
+ "quizzes": [
+  {
+   "id": "transfusion-001",
+   "title": "Transfusion sanguine - Évaluation de compétence",
+   "updated": "janvier 2024",
+   "source": "HVMM, « Évaluation de compétence en transfusion sanguine (Évaluation Numéro 001) » et ses réponses (mis à jour en janvier 2024)",
+   "note": "Les questions et les réponses sont celles de l'évaluation de l'hôpital, recopiées telles quelles. Pour s'entraîner : l'évaluation officielle reste sur papier, avec la feuille de réponses.",
+   "questions": [
+    {
+     "text": "1. On vous demande de travailler rapidement parce qu’un malade a besoin de sang de toute urgence... - Est-ce que toutes les étapes du protocole obligatoires ?",
+     "options": [
+      "Oui",
+      "Non"
+     ],
+     "answer": 0
+    },
+    {
+     "text": "2. Avant de prélever une prise de sang pour une correspondance croisée, quelles informations doit-on inscrire sur leur bracelet d’identification?",
+     "options": [
+      "Son nom et âge.",
+      "Son nom et numéro du lit",
+      "Son nom, âge et numéro d’identification unique."
+     ],
+     "answer": 2
+    },
+    {
+     "text": "3. Avant de mettre leur bracelet d’identification est-ce qu’il faut demander au malade de prononcer leur âge, nom, et épeler leur nom à voix haute?",
+     "options": [
+      "Oui",
+      "Non"
+     ],
+     "answer": 0
+    },
+    {
+     "text": "4. Si le malade est inconsciente, est-ce que je peux demander à un membre de son équipe de traitement ou à la famille du malade de se présenter au patient et de confirmer les détails du bracelet?",
+     "options": [
+      "Oui",
+      "Non"
+     ],
+     "answer": 0
+    },
+    {
+     "text": "5. En plus du bracelet d’identification, quel autre document doit également contenir les détails du malade?",
+     "options": [
+      "Feuille de prescriptions où le médecin a prescrit le sang.",
+      "Feuille de consommation où la facture va être calculée.",
+      "Feuille d’observation où l’infirmière enregistre les signes vitaux."
+     ],
+     "answer": 0
+    },
+    {
+     "text": "6. Quelles informations obligatoires manquent sur l’étiquette de sang suivante ? Nom du donneur, Groupe de donneur, VIH/HepB - NEG, ______________, Numéro de la poche Nom du malade, Group du malade, NIU du malade, _____________ , Signature du personnel administrant le sang, L’heure d’administration.",
+     "options": [
+      "Signature du médecin et la date et l’heure de votre prochaine repos.",
+      "Signature du malade et la date et l’heure le sang a été donné.",
+      "Signature du technicien de laboratoire et la date et l’heure le sang a été donné."
+     ],
+     "answer": 2
+    },
+    {
+     "text": "7. Le travailler qui va commencer la transfusion du sang doit confirmer que le groupage du malade est compatible en regardant les détails du malade sur leur bracelet d’identification, la feuille de prescription, le carnet du malade et le poche du sang.",
+     "options": [
+      "Vrai",
+      "Faux"
+     ],
+     "answer": 0
+    },
+    {
+     "text": "8. Est-ce que toutes les informations du donneur dans le carnet du malade doivent être la même au détails du donneur sur le poche du sang?",
+     "options": [
+      "Oui",
+      "Non"
+     ],
+     "answer": 0
+    },
+    {
+     "text": "9. En cas d’urgence quand la technicienne est pas disponible immédiatement, qui peut prélever une prise de sang pour une correspondance croisée?",
+     "options": [
+      "Quel qu’on qui a déjà fait toutes son responsabilités quotidien.",
+      "Un infirmière ou médecin qui a déjà vérifiée toutes les détails sur le bracelet d’identification du malade avec un deuxième infirmière.",
+      "Personne, parce que prélèvement du sang est seulement réservé pour la technicienne laboratoire qui est une spécialiste."
+     ],
+     "answer": 1
+    },
+    {
+     "text": "10. Vous avez vu que la vitesse prescrit pour le sang est 4 h, mais le sang a été donné 30 minutes au passé…. Qu’est que vous devez faire?",
+     "options": [
+      "Se dépêcher et commencer la transfusion immédiatement sans attendre un deuxième infirmière pour vérification des détails.",
+      "N’inquiétez pas, mais il faut commencer la transfusion plus vites que la médecin a prescrit.",
+      "Simplement faire le transfusion au vitesse prescrit mais arrêter le transfusion quand 4 heures ont été passé et puis videz le sang qui reste.",
+      "Commencer la transfusion par le prescription mais informer le médecin que c’est pas possible donner toutes les poche avec le prescription courant au cause de la règle de 4 heures et puis lui demande son conseil."
+     ],
+     "answer": 3
+    },
+    {
+     "text": "11. Il n’y a pas du danger si quelqu’un commencer la transfusion sans un deuxième infirmière ou médecin pour vérification des détails aux côtés du malade.",
+     "options": [
+      "Vrai",
+      "Faux"
+     ],
+     "answer": 1
+    },
+    {
+     "text": "12. Qui doit signer la feuille de prescription de dire qui a commencé la transfusion du sang?",
+     "options": [
+      "L’infirmière qui a fait la connexion du sang avec la malade.",
+      "Le médecin qui a prescrit la sang.",
+      "L’infirmière qui a fait la connexion du sang avec la malade et le médecin qui a prescrit la sang.",
+      "Les deux infirmières qui sont venus aux côtés du malades pour vérifiées toutes les étapes de vérification avant un de le deux fait la connexion entre la malade et le poche du sang."
+     ],
+     "answer": 3
+    },
+    {
+     "text": "13. Est-ce qu’il faut utiliser une set intraveineuse avec un filtre?",
+     "options": [
+      "Oui",
+      "Non"
+     ],
+     "answer": 0
+    },
+    {
+     "text": "14. Quelle deux choses doivent être faites immédiatement avant de commencement de transfusion sanguine?",
+     "options": [
+      "Notez toutes les signes vitaux et toutes les articles utilisées pour le facture.",
+      "Notez toutes les signes vitaux et demander au malade (et également son famille s’ils sont la) de notifier l’infirmier immédiatement s’il commence d’avoir tout effet indésirable: sensation de chaleur, nausée, douleur, démangeaison, éruption cutanée…",
+      "Notez toutes les signes vitaux et demander au malade de notifier l’infirmier si’l a soif."
+     ],
+     "answer": 1
+    },
+    {
+     "text": "15. Si le malade présente l’un des signes indésirables, qu’est-ce qu’il faut faire?",
+     "options": [
+      "Accélérer la transfusion sanguine afin que le malade ne souffre pas aussi longtemps.",
+      "Ralentir la transfusion sanguine pour essayer d’être plus gentil avec le malade.",
+      "Arrêter la transfusion sanguine et informer le laboratoire que le sang était mauvais.",
+      "Arrêter la transfusion et appeler immédiatement un médecin pour examiner le malade."
+     ],
+     "answer": 3
+    },
+    {
+     "text": "16. La formule correcte pour calculer la vitesse de transfusion sanguine est:",
+     "options": [
+      "Débit (en minutes) / volume totale X Le factor de goutte gtts/ml",
+      "Volume totale / Débit (en minutes) / X Le factor de goutte gtts/ml",
+      "Le factor de goutte gtts/ml X Débit (en minutes) / Volume totale / Débit (en litres)"
+     ],
+     "answer": 1
+    },
+    {
+     "text": "17. Vous êtes entrain de connecter la ligne de perfusion du malade au poche du sang lorsque soudainement vous faites tomber le perforateur stérile… Quelle est la réponse correcte ?",
+     "options": [
+      "Voir s’il semble sale et puis le connecter rapidement s’il semble propre.",
+      "Vérifier si quelqu’un vous a vu le laisser tomber et puis le connecter rapidement.",
+      "Se souvenir du risque élevé d’infection pour le patient et jeter la ligne IV et obtenir un nouveau."
+     ],
+     "answer": 2
+    },
+    {
+     "text": "18. Au minimum, à quelle fréquence les signes vitaux des patients doivent-ils être évalués lors d’une transfusion sanguine ?",
+     "options": [
+      "Toute les 15 minutes pendant 4 heures.",
+      "Toutes les 15 minutes pendant 1 heure, puis chaque heure pendant encore 3 heures.",
+      "Toutes les 15 minutes pendant 1 heure, et puis toutes les 30 minutes pendant l’heure suivant, et finalement chaque heure pendant encore 2 heures.",
+      "Toute les 5 minutes pendant 15 minutes puis chaque heure pendant encore 4 heures."
+     ],
+     "answer": 3
+    },
+    {
+     "text": "19. Une malade peut mourir s’il reçoit le mauvais groupe sanguine.",
+     "options": [
+      "Vrai",
+      "Faux"
+     ],
+     "answer": 0
+    },
+    {
+     "text": "20. Imaginez que le technicien de laboratoire n’est pas disponible et que le compatibilité croisée doit être fait de toute urgence… Est-ce q’un infirmier peut vérifier l’identité du malade, mettre leur bracelet d’identification sur le poignent du malade et puis prélever une prise de sang pour une correspondance croisée ?",
+     "options": [
+      "Oui",
+      "Non"
+     ],
+     "answer": 0
+    },
+    {
+     "text": "21. Quelle est la cause la plus fréquent des réactions transfusionnelles ?",
+     "options": [
+      "Mauvais sang: (Le sang qui est sorti du réfrigérateur depuis plus de 4 heures).",
+      "Mauvaise étiquette sur le poche: (Les techniciens de laboratoires qui ont mis les informations incorrectes sur le poche du sang).",
+      "Mauvaise technique de vérification d’identité du malade: (Les infirmiers qui n’avaient pas sont venus aux côtés du malades vérifier que toutes les détails du malade sont correct)."
+     ],
+     "answer": 2
+    }
+   ],
+   "matching": {
+    "text": "22. Tracer une ligne entre chaque malade au le meilleur groupe sanguine compatible, mais ne pas utilisez le même poche du sang deux fois.",
+    "patients": [
+     {
+      "name": "Mr Tsara",
+      "group": "A Pos",
+      "compatible": [
+       "A Pos",
+       "A Neg",
+       "O Neg",
+       "O Pos"
+      ]
+     },
+     {
+      "name": "Mme Vary",
+      "group": "O Pos",
+      "compatible": [
+       "O Pos",
+       "O Neg"
+      ]
+     },
+     {
+      "name": "Mr Didy",
+      "group": "O Neg",
+      "compatible": [
+       "O Neg"
+      ]
+     },
+     {
+      "name": "Mme Kely",
+      "group": "A Neg",
+      "compatible": [
+       "A Neg",
+       "O Neg"
+      ]
+     },
+     {
+      "name": "Mr Hely",
+      "group": "AB Pos",
+      "compatible": [
+       "A Pos",
+       "A Neg",
+       "B Pos",
+       "B Neg",
+       "AB Pos",
+       "AB Neg",
+       "O Pos",
+       "O Neg"
+      ],
+      "note": "Tous les groupes sanguins"
+     },
+     {
+      "name": "Mme Tongasoa",
+      "group": "B Neg",
+      "compatible": [
+       "B Neg",
+       "O Neg"
+      ]
+     },
+     {
+      "name": "Mr Vitsyvitsy",
+      "group": "AB Neg",
+      "compatible": [
+       "AB Neg",
+       "A Neg",
+       "B Neg",
+       "O Neg"
+      ]
+     },
+     {
+      "name": "Mme chief de service",
+      "group": "B Pos",
+      "compatible": [
+       "B Pos",
+       "B Neg",
+       "O Pos",
+       "O Neg"
+      ]
+     }
+    ],
+    "donors": [
+     {
+      "name": "Mr Efalaso",
+      "group": "B Neg"
+     },
+     {
+      "name": "Mme Fontsy",
+      "group": "A Neg"
+     },
+     {
+      "name": "Mr Varavarana",
+      "group": "A Neg"
+     },
+     {
+      "name": "Mme lavo",
+      "group": "O Pos"
+     },
+     {
+      "name": "Mr Farany",
+      "group": "O Neg"
+     },
+     {
+      "name": "Mme Vitsy",
+      "group": "O Pos"
+     },
+     {
+      "name": "Mr Jiabi",
+      "group": "A Pos"
+     },
+     {
+      "name": "Mr koa",
+      "group": "A Pos"
+     }
+    ]
+   },
+   "fixes": [
+    "Doubles espaces retirés. Les fautes du texte d’origine sont gardées.",
+    "Question 22 : « O pos » écrit « O Pos » ; « Tous les groupes sanguins » détaillé en 8 groupes pour la correction."
+   ]
+  }
+ ]
+}

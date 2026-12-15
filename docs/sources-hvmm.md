@@ -21,8 +21,8 @@ Mandritsara, Claude writes no dose or threshold: it comes from these sheets, and
 | FORMULAIRE d'admission soins intensifs (Oct 2022) | reasons for HDU admission, planned treatment | C1 escalation (done: headings only) |
 | CODES TRANSFUSION (Sept 2022) | urgency codes rouge / jaune / vert, lab codes 0–3 | `site.json` blood (done), hémorragie cards |
 | preop anaes chart (Oct 2022) | pre-op assessment items, fasting times, ASA, Mallampati | B4 pre-op aid (done: `preop/preop.json`) |
-| Awake fibreoptic intubation | topical lidocaine technique and maximum | D1 lesson |
-| Transfusion competency assessment, Dossier de compétences (Jan 2024) | competency questions and sign-off grid | D2 quiz, D3 logbook |
+| Awake fibreoptic intubation | topical lidocaine technique and maximum | D1 lesson (done: `apprendre/lecons.json`) |
+| Transfusion competency assessment, Dossier de compétences (Jan 2024) | competency questions and sign-off grid | D2 quiz (done: `apprendre/quiz.json`), D3 logbook (not built: blank grid only) |
 | Tatitra (audit), consent form malagasy | post-op recall audit, consent in Malagasy | E2, G |
 | PAACS and HDU tutorials (pptx) | teaching slides | D1 |
 | Endoscope reprocessing, autoclave, distiller manuals | not anaesthesia | none |

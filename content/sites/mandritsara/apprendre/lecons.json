@@ -1,0 +1,134 @@
+{
+ "lessons": [
+  {
+   "id": "intubation-eveillee",
+   "title": "Intubation éveillée (fibroscopie)",
+   "source": "HVMM, « Awake fibreoptic intubation HVMM »",
+   "translated": true,
+   "fixes": [
+    "« Con rm », « e cacy » : lettres « fi », « ffi » perdues dans le PDF, rétablies (« Confirm », « efficacy »). « max ow » lu comme « max flow »."
+   ],
+   "sections": [
+    {
+     "id": "principes",
+     "title": "Intubation éveillée : 7 règles",
+     "en_title": "Awake Intubation",
+     "en": [
+      "1. Prepare EVERYTHING before patient enters.",
+      "2. Stay calm, quiet & patient.",
+      "3. Educate team and the patient.",
+      "4. Maintain oxygen throughout procedure. (i.e Nasal prongs max flow)",
+      "5. Take time for Local anaesthetic to work. (Repeat as needed).",
+      "6. Be ready and willing to postpone procedure.",
+      "7. Confirm placement BEFORE General anaesthetic. (Carina + ETCO₂)"
+     ],
+     "fr": [
+      "1. Tout préparer AVANT que le patient entre.",
+      "2. Rester calme, silencieux et patient.",
+      "3. Expliquer à l'équipe et au patient.",
+      "4. Garder l'oxygène pendant toute la procédure (par ex. lunettes nasales, débit maximal).",
+      "5. Laisser à l'anesthésique local le temps d'agir (recommencer si besoin).",
+      "6. Être prêt à reporter la procédure, et accepter de le faire.",
+      "7. Confirmer la position de la sonde AVANT l'anesthésie générale (carène + EtCO₂)."
+     ]
+    },
+    {
+     "id": "topique",
+     "title": "Anesthésie topique : lidocaïne",
+     "en_title": "Topicalisation",
+     "en": [
+      "Lignocaine (1-10%)",
+      "Onset: 5 min",
+      "Peak plasma concentration in 20-30 mins",
+      "Duration of action: 30-60 min",
+      "Terminal elimination half-life: 1.5 - 2 h",
+      "Total Dose MUST NOT exceed 9mg/kg",
+      "E.g. 60KG = 540mg total:",
+      "Nebuliser: 10mL 2% lignocaine (200mg) (note some will be lost in vapour)",
+      "McKenzie technique to nose: 5mL 2% lignocaine (100mg)",
+      "McKenzie technique to mouth/throat: 5mL 2% lignocaine (100mg)",
+      "McKenzie technique spray as you go: 5mL 2% lignocaine (100mg)",
+      "Use Atomisers! “Increased tolerance and efficacy (surface area of local anaesthetic is increased).”"
+     ],
+     "fr": [
+      "Lidocaïne (1–10 %)",
+      "Délai d'action : 5 min",
+      "Concentration plasmatique maximale en 20–30 min",
+      "Durée d'action : 30–60 min",
+      "Demi-vie d'élimination : 1,5–2 h",
+      "La dose totale NE DOIT PAS dépasser 9 mg/kg",
+      "Par ex. 60 kg = 540 mg au total :",
+      "Nébuliseur : 10 ml de lidocaïne 2 % (200 mg) (une partie se perd dans la vapeur)",
+      "Technique de McKenzie, nez : 5 ml de lidocaïne 2 % (100 mg)",
+      "Technique de McKenzie, bouche/gorge : 5 ml de lidocaïne 2 % (100 mg)",
+      "Technique de McKenzie, « spray as you go » : 5 ml de lidocaïne 2 % (100 mg)",
+      "Utilisez des atomiseurs ! « Meilleure tolérance et meilleure efficacité (la surface couverte par l'anesthésique local est plus grande). »"
+     ]
+    },
+    {
+     "id": "techniques",
+     "title": "Nébuliseur, McKenzie, « spray as you go »",
+     "en_title": "Nebuliser · McKenzie technique · Spray as you go",
+     "en": [
+      "Nebuliser: The patient is instructed to breathe in through the nose.",
+      "McKenzie technique: Oxygen hose 4 L/min. 3-way tap. Syringe. Catheter (20-gauge). Local 1-2 mL doses.",
+      "Spray as you go: (Local tap off when not injecting + No suction when injecting)"
+     ],
+     "fr": [
+      "Nébuliseur : on demande au patient d'inspirer par le nez.",
+      "Technique de McKenzie : tuyau d'oxygène à 4 L/min, robinet à 3 voies, seringue, cathéter (20 G). Anesthésique local par doses de 1–2 ml.",
+      "« Spray as you go » : (robinet de l'anesthésique local fermé quand on n'injecte pas + pas d'aspiration pendant l'injection)"
+     ]
+    }
+   ],
+   "calc": {
+    "section": "topique",
+    "label": "Dose totale maximale de lidocaïne",
+    "perKg": 9,
+    "unit": "mg",
+    "conc": [
+     {
+      "label": "lidocaïne 2 %",
+      "perMl": 20
+     }
+    ]
+   }
+  },
+  {
+   "id": "position-intubation",
+   "title": "La meilleure position pour l'intubation",
+   "source": "HVMM, « La meilleure position pour l'intubation » (adulte, enfant, bébé)",
+   "translated": false,
+   "fixes": [
+    "« reni ement » : lettres « ffl » perdues dans le PDF, rétablies (« reniflement »).",
+    "Les photos des fiches ne sont pas reprises."
+   ],
+   "sections": [
+    {
+     "id": "adulte",
+     "title": "Adulte",
+     "fr": [
+      "Élévation de la tête + Extension du cou",
+      "La tête sur lit + Extension du cou"
+     ]
+    },
+    {
+     "id": "enfant",
+     "title": "Enfant",
+     "fr": [
+      "« Position de reniflement »",
+      "Légère élévation de la tête + extension du cou."
+     ]
+    },
+    {
+     "id": "bebe",
+     "title": "Bébé",
+     "fr": [
+      "« Position de reniflement »",
+      "Serviette pliée sous les épaules + légère extension du cou."
+     ]
+    }
+   ]
+  }
+ ]
+}
