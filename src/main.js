@@ -12,12 +12,13 @@ import { rolePage, aboutPage } from './views/about.js';
 import { site } from './content.js';
 import { profilePage, mountProfile } from './views/profile.js';
 import { medsIndex, mountMeds } from './views/meds.js';
+import { enfantPage } from './views/enfant.js';
 import { ventIndex, ventPatients, mountVent, ventFiches, ventFiche, ventProtocole } from './views/vent.js';
 
 const app = document.getElementById('app');
 let cleanup = () => {};
 
-// Routes: #/ · #/profil · #/ventilateur[/libre[/<patient>] | /fiches[/<id>]] · #/simulations · #/sim/<id> · #/algorithmes · #/algo/<id>?kg=18 · #/calculs · #/apropos · #/role/<id>
+// Routes: #/ · #/profil · #/ventilateur[/libre[/<patient>] | /fiches[/<id>]] · #/simulations · #/sim/<id> · #/algorithmes · #/algo/<id>?kg=18 · #/calculs · #/enfant?p=<kg> · #/apropos · #/role/<id>
 function route() {
   cleanup(); cleanup = () => {};
   const [path, query] = (location.hash.slice(1) || '/').split('?');
@@ -57,6 +58,7 @@ function route() {
     window.scrollTo(0, 0);
     return;
   }
+  else if (parts[0] === 'enfant') html = back('#/') + enfantPage(params);
   else if (parts[0] === 'simulations') html = back('#/') + simulationsList();
   else if (parts[0] === 'algorithmes') html = back('#/') + algorithmsList();
   else if (parts[0] === 'imprimer') html = back('#/algorithmes') + printPage();

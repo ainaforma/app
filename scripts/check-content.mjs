@@ -118,6 +118,10 @@ function checkEdition(id) {
       else if (x.en.length !== x.fr.length) err(`${e.files.ventProtocole}: section ${x.id}: ${x.en.length} lines in en but ${x.fr.length} in fr`);
     }
   }
+  // B2 children's card: one value per weight column.
+  if (e.enfant) for (const g of e.enfant.groups) for (const r of g.rows) {
+    if (r.values.length !== e.enfant.weights.length) err(`${e.files.enfant}: "${r.label}" has ${r.values.length} values for ${e.enfant.weights.length} weights`);
+  }
   // B1 drug sheets: tables complete and matching their own formula; protocol text line for line; calc items sound.
   if (e.medicaments) {
     const M = e.medicaments, F = e.files.meds;
@@ -147,7 +151,7 @@ function checkEdition(id) {
       }
     }
   }
-  return { errors, summary: `[${id}] ${e.algorithms.length} algorithms, ${e.scenarios.length} scenarios${e.ventilateur ? `, ventilator (${e.ventilateur.fiches.length} fiches)` : ''}${e.medicaments ? ', drug sheets' : ''}` };
+  return { errors, summary: `[${id}] ${e.algorithms.length} algorithms, ${e.scenarios.length} scenarios${e.ventilateur ? `, ventilator (${e.ventilateur.fiches.length} fiches)` : ''}${e.medicaments ? ', drug sheets' : ''}${e.enfant ? ', children\'s card' : ''}` };
 }
 
 const ids = process.env.SITE ? [process.env.SITE] : siteIds();

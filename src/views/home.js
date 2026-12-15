@@ -1,6 +1,6 @@
 import { t } from '../i18n.js';
 import { esc } from '../util.js';
-import { site, sections, scenarios, algorithms, algorithm, ventilateur, medicaments } from '../content.js';
+import { site, sections, scenarios, algorithms, algorithm, ventilateur, medicaments, enfant } from '../content.js';
 import { release } from '../release.js';
 import { load } from '../store.js';
 import { orderSections } from '../role.js';
@@ -31,9 +31,9 @@ const SECTIONS = {
     return { count: t('vent.typeLabel'), rows };
   },
   calculs() {
-    if (!medicaments) return null;                      // only where the site has its own drug sheets
+    if (!medicaments && !enfant) return null;           // only where the site has its own drug sheets
     const row = (href, title, desc) => `<a class="idx" href="${href}"><span class="idx-t"><b>${esc(title)}</b><small>${esc(desc)}</small></span><span class="idx-s">${esc(t('vent.open'))}</span></a>`;
-    return { count: t('meds.count'), rows: row('#/calculs', t('meds.title'), t('meds.desc')) };
+    return { count: t('meds.count'), rows: (enfant ? row('#/enfant', t('enfant.title'), t('enfant.desc')) : '') + (medicaments ? row('#/calculs', t('meds.title'), t('meds.desc')) : '') };
   },
   algorithmes() {
     const rows = algorithms.map((a) => `<a class="idx" href="#/algo/${esc(a.id)}">

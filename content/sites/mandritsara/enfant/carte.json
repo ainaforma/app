@@ -1,0 +1,238 @@
+{
+ "title": "Anesthésie pédiatrique (HVMM)",
+ "updated": "Aug 23",
+ "source": "HVMM, « paeds cheat sheet (Anesthesie pediatrique - HVMM) », mise à jour Aug 23",
+ "fixes": ["La ligne « kPa » est la deuxième unité de « EtCO2 (ventilation contrôlée) ».", "Espaces en trop retirés."],
+ "weights": [2.5, 5, 10, 15, 20, 25, 30, 35, 40],
+ "groups": [
+  {
+   "title": "Médicaments",
+   "rows": [
+    {
+     "label": "diazepam",
+     "unit": "mg",
+     "perKg": "0,1mg/kg",
+     "values": ["0,25", "0,5", "1", "1,5", "2", "2,5", "3", "3,5", "4"]
+    },
+    {
+     "label": "atropine (IM / IV)",
+     "unit": "mg",
+     "perKg": "0,02mg/kg",
+     "values": ["0,05", "0,1", "0,2", "0,3", "0,4", "0,5", "0,6", "0,7", "0,8"]
+    },
+    {
+     "label": "kétamine (IM)",
+     "unit": "mg",
+     "perKg": "5-10mg/kg",
+     "values": ["12,5-25", "25-50", "50-100", "75-150", "100-200", "125-250", "-", "-", "-"]
+    },
+    {
+     "label": "kétamine (IV)",
+     "unit": "mg",
+     "perKg": "1-3mg/kg",
+     "values": ["2,5-7,5", "5-15,0", "10-30,0", "15-45", "20-60", "25-75", "30-90", "35-105", "40-120"]
+    },
+    {
+     "label": "propofol",
+     "unit": "mg",
+     "perKg": "1-2mg/kg",
+     "values": ["2,5-5", "5-10,0", "10-20,0", "15-30", "20-40", "25-50", "30-60", "35-75", "40-80"]
+    },
+    {
+     "label": "pancuronium",
+     "unit": "mg",
+     "perKg": "0,1mg/kg",
+     "values": ["0,25", "0,5", "1", "1,5", "2", "2,5", "3", "3,5", "4"]
+    },
+    {
+     "label": "néostigmine",
+     "unit": "mg",
+     "perKg": "0,05mg/kg",
+     "values": ["0,125", "0,25", "0,5", "0,75", "1", "1,25", "1,5", "1,75", "2"]
+    },
+    {
+     "label": "atropine",
+     "unit": "mg",
+     "perKg": "0,02mg/kg",
+     "values": ["0,05", "0,1", "0,2", "0,3", "0,4", "0,5", "0,6", "0,7", "0,8"]
+    },
+    {
+     "label": "éphédrine",
+     "unit": "mg",
+     "perKg": "0,1mg/kg",
+     "values": ["-", "-", "1", "1,5", "2", "2,5", "3", "3,5", "4"]
+    },
+    {
+     "label": "adrénaline (pour hypotension)",
+     "unit": "mg",
+     "perKg": "0,001mg/kg",
+     "values": ["0,0025", "0,005", "0,01", "0,015", "0,02", "0,025", "0,03", "0,035", "0,04"]
+    },
+    {
+     "label": "adrénaline (pour réanimation)",
+     "unit": "mg",
+     "perKg": "0,01mg/kg",
+     "values": ["0,025", "0,05", "0,1", "0,15", "0,2", "0,25", "0,3", "0,35", "0,4"]
+    },
+    {
+     "label": "morphine",
+     "unit": "mg",
+     "perKg": "0.1mg/kg",
+     "values": ["0.25", "0.5", "1", "1.5", "2", "2.5", "3", "3.5", "4"]
+    },
+    {
+     "label": "acide tranexamique",
+     "unit": "mg",
+     "perKg": "10mg/kg",
+     "values": ["25", "50", "100", "150", "200", "250", "300", "350", "400"]
+    },
+    {
+     "label": "ceftriaxone",
+     "unit": "mg",
+     "perKg": "50mg/kg",
+     "values": ["125", "250", "500", "750", "1000", "1000", "1000", "1000", "1000"]
+    },
+    {
+     "label": "ampicilline",
+     "unit": "mg",
+     "perKg": "25mg/kg",
+     "values": ["67,5", "125", "250", "375", "500", "625", "700", "875", "1000"]
+    },
+    {
+     "label": "métronidazole",
+     "unit": "mg",
+     "perKg": "15mg/kg",
+     "values": ["37,5", "75", "150", "225", "300", "375", "450", "500", "500"]
+    },
+    {
+     "label": "oxacilline",
+     "unit": "mg",
+     "perKg": "25mg/kg",
+     "values": ["62,5", "125", "250", "375", "500", "625", "750", "875", "1000"]
+    },
+    {
+     "label": "gentamicine",
+     "unit": "mg",
+     "perKg": "5mg/kg",
+     "values": ["12,5", "25", "50", "75", "100", "125", "150", "175", "200"]
+    },
+    {
+     "label": "lidocaine 2% dose maximale",
+     "unit": "ml",
+     "perKg": "0,25ml/kg",
+     "values": ["0,625", "1,25", "2,5", "3,75", "5", "6,25", "7,5", "8,75", "10"]
+    },
+    {
+     "label": "lidocaine 2% + adrénaline dose maximale",
+     "unit": "ml",
+     "perKg": "0,35ml/kg",
+     "values": ["0,875", "1,75", "3,5", "5,25", "7", "8,75", "10,5", "12,25", "14"]
+    },
+    {
+     "label": "0,5% bupivacaine dose maximale",
+     "unit": "ml",
+     "perKg": "0,4ml/kg",
+     "values": ["1", "2", "4", "6", "8", "10", "12", "14", "16"]
+    }
+   ]
+  },
+  {
+   "title": "Voie Aérienne",
+   "rows": [
+    {
+     "label": "laryngoscope",
+     "values": ["00 or 0", "0 or 1", "1 ou 2", "2 ou 3", "2 ou 3", "3", "3", "3", "3"]
+    },
+    {
+     "label": "ET tube (âge/4 + 4) ou (taille de l'auriculaire)",
+     "values": ["3/3.5", "3.5/4/4.5", "4/4.5", "5/5.5", "5.5", "5.5", "6", "6", "6"]
+    },
+    {
+     "label": "ET tube - profondeur (âge/2 + 12)",
+     "values": ["", "", "", "", "", "", "", "", ""]
+    },
+    {
+     "label": "guedel",
+     "values": ["00 or 0", "0 or 1", "1", "2", "2", "2", "3", "3", "3"]
+    },
+    {
+     "label": "masque laryngé",
+     "values": ["1", "1 or 1.5", "1.5 or 2", "2", "2 or 2.5", "2.5", "2.5 or 3", "3", "3"]
+    }
+   ]
+  },
+  {
+   "title": "Ventilateur",
+   "rows": [
+    {
+     "label": "Pression",
+     "unit": "cmH20",
+     "values": ["<20", "<20", "<20", "<20", "<20", "<20", "<20", "<20", "<20"]
+    },
+    {
+     "label": "Volume",
+     "unit": "ml",
+     "values": ["X", "X", "X", "X", "X", "X", "300", "350", "400"]
+    },
+    {
+     "label": "FR",
+     "unit": "cpm",
+     "values": ["35-40", "30-35", "25-30", "25-30", "20-25", "20-25", "20-25", "15-20", "15-20"]
+    },
+    {
+     "label": "EtCO2 (ventilation contrôlée)",
+     "unit": "mmHg",
+     "values": ["30-40", "30-40", "30-40", "30-40", "30-40", "30-40", "30-40", "30-40", "30-40"]
+    },
+    {
+     "label": "",
+     "unit": "kPa",
+     "values": ["4-5", "4-5", "4-5", "4-5", "4-5", "4-5", "4-5", "4-5", "4-5"]
+    },
+    {
+     "label": "circuit pédiatrique",
+     "values": ["✓", "✓", "✓", "✓", "✓", "✓", "X", "X", "X"]
+    },
+    {
+     "label": "T piece",
+     "values": ["✓", "✓", "✓", "✓", "✓", "✓", "X", "X", "X"]
+    }
+   ]
+  },
+  {
+   "title": "Circulation",
+   "rows": [
+    {
+     "label": "liquide bolus (RL ou salé)",
+     "unit": "ml",
+     "perKg": "10ml/kg",
+     "values": ["25", "50", "100", "150", "200", "250", "300", "350", "400"]
+    },
+    {
+     "label": "liquide d'entretien (5% dextrose/0.9% saline)",
+     "unit": "ml",
+     "perKg": "4-2-1ml/kg",
+     "values": ["10", "20", "40", "50", "60", "65", "70", "75", "80"]
+    },
+    {
+     "label": "Volume sanguin total",
+     "unit": "ml",
+     "perKg": "70-85ml/kg",
+     "values": ["200", "400", "750", "1125", "1500", "1875", "2100", "2450", "2800"]
+    },
+    {
+     "label": "tranfusion (augmente Hb de 2-3g/dL)",
+     "unit": "ml",
+     "perKg": "10ml/kg",
+     "values": ["25", "50", "100", "150", "200", "250", "300", "350", "400"]
+    },
+    {
+     "label": "dextrose 10% (traitement de l'hypoglycémie)",
+     "unit": "ml",
+     "perKg": "2ml/kg",
+     "values": ["5", "10", "20", "30", "40", "50", "60", "70", "80"]
+    }
+   ]
+  }
+ ]
+}

@@ -636,6 +636,22 @@ Check against the operating manual (doc. 004970/005003) or a real device. Ranges
 - [ ] **Fuite importante** (alarme): La fuite non intentionnelle est au-dessus de la limite. Étapes : Regarder d'abord le patient : conscience, couleur, mouvements du thorax, SpO2 sur le moniteur patient. / Masque mal posé ou mal serré : repositionner. / Bouche ouverte sous masque nasal. / Circuit percé ou mal branché. / Si vous ne trouvez pas la cause ou si le patient va mal : ventiler au ballon avec de l'oxygène et appeler le médecin responsable du patient. Erreurs : Serrer très fort le masque : blessure du nez, inconfort.
 - [ ] **Réinhalation** (alarme): Le circuit est réglé sur « Leakage » mais l'appareil ne mesure presque pas de fuite : l'air expiré ne sort peut-être pas, et le patient réinhale son CO2. Étapes : Regarder le patient d'abord : conscience, respiration, SpO2. / Chercher la sortie de l'air expiré : la valve de fuite du circuit est-elle là et libre ? Si le circuit n'a pas de valve, le masque est-il ventilé ? / Vérifier le réglage « Patient Circuit » : il doit être celui du circuit monté (faire le test avant utilisation en veille). / Si le patient est somnolent, épuisé ou désature : appeler le médecin responsable du patient. Erreurs : Couper le son et repartir sans chercher la cause. / Boucher la valve de fuite ou les orifices du masque pour « réduire la fuite ».
 
+### Carte enfant (B2): `content/sites/mandritsara/enfant/carte.json`, transcribed from the sheet, nothing calculated
+
+- [ ] **Transcription fixes:** La ligne « kPa » est la deuxième unité de « EtCO2 (ventilation contrôlée) ». / Espaces en trop retirés.
+- [ ] **Cells that differ from dose per kg × weight (kept as on the sheet; some may be intended maximums):**
+  - propofol at 35 kg: sheet 35-75 mg, 1-2mg/kg × 35 kg = 35-70
+  - ceftriaxone at 25 kg: sheet 1000 mg, 50mg/kg × 25 kg = 1250
+  - ceftriaxone at 30 kg: sheet 1000 mg, 50mg/kg × 30 kg = 1500
+  - ceftriaxone at 35 kg: sheet 1000 mg, 50mg/kg × 35 kg = 1750
+  - ceftriaxone at 40 kg: sheet 1000 mg, 50mg/kg × 40 kg = 2000
+  - ampicilline at 2.5 kg: sheet 67,5 mg, 25mg/kg × 2.5 kg = 62.5
+  - ampicilline at 30 kg: sheet 700 mg, 25mg/kg × 30 kg = 750
+  - métronidazole at 35 kg: sheet 500 mg, 15mg/kg × 35 kg = 525
+  - métronidazole at 40 kg: sheet 500 mg, 15mg/kg × 40 kg = 600
+- [ ] **Empty row:** "ET tube - profondeur (âge/2 + 12)" has no values on the sheet; shown as —.
+- [ ] **Dashes:** éphédrine "-" at 2,5 and 5 kg; kétamine (IM) "-" from 30 kg. Shown as on the sheet.
+
 ### Calculs – médicaments (B1): HVMM sheets transcribed (`content/sites/mandritsara/medicaments/`)
 
 - [ ] **What the app adds (arithmetic only):** for a weight that is not a column of a dilution table (30–100 kg), the rate is calculated with the sheet's own formula (dose × kg × 60 ÷ mcg/ml), which gives every printed cell exactly, shown with the sheet's decimals; outside 30–100 kg nothing is calculated. Perfuser tables also show the volume per 24 h (ml/h × 24). Protocol doses are multiplied by the weight and turned into ml with the concentration the sheet gives. The weight is not saved.
