@@ -3,3 +3,9 @@ dist/
 .DS_Store
 # The source PDF stays private (not published with the public repo)
 sources/
+
+# Photos dropped into the project folder (keep them in sources/, which is private)
+/*.jpg
+/*.jpeg
+/*.png
+/*.heic
