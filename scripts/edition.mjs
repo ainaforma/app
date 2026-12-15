@@ -95,7 +95,9 @@ export function loadEdition(siteId = DEFAULT_SITE) {
     sections: sections ? sections.data : { sections: [] },
     monitor: monitor ? monitor.data : {},
     ventilateur: hasVent ? { device: vent.device.data, patients: vent.patients.data.patients,
-      fiches: vent.fiches ? vent.fiches.data.fiches : [] } : null,
+      fiches: vent.fiches ? vent.fiches.data.fiches : [],
+      // Which units the simulator offers: the site's ventilators that device.json describes (vivo50, vivo65).
+      models: site.equipment.ventilators.filter((v) => vent.device.data.models && vent.device.data.models[v]) } : null,
     catalogue: catalogue ? catalogue.data : { drugGroups: [], ventilators: [], anaesthesiaMachines: [] },
     files: { sections: sections && sections.file, monitor: monitor && monitor.file, catalogue: catalogue && catalogue.file,
       ventDevice: vent.device && vent.device.file, ventPatients: vent.patients && vent.patients.file,

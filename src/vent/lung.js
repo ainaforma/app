@@ -10,7 +10,8 @@
 //   running, disconnected, mode ('CPAP'|'PSV'|'PCV(A)'|'VCV(A)'), circuit ('leak'|'valve'),
 //   peep, cpap, pinsp, rate, ti, riseMs, trigLmin (null = Off), expPct (cycle when the flow falls to this % of its peak), minTi, maxTi, backupRate, backupTi,
 //   vt, flowPattern ('square'|'decel'), vcvFrac, highP (breath ends there), o2Lmin, maskLeakK (unintended leak: k·P/√10 L/min, so k√P at 10 cmH2O),
-//   secretions (0–1: raise R and the shunt; suction clears them), tubeBlock (0–1: plugged or kinked trach, raises R), sitUp
+//   secretions (0–1: raise R and the shunt; suction clears them), tubeBlock (0–1: plugged or kinked trach, raises R), sitUp,
+//   ventPort (an exhalation port is fitted: vented mask or leak port; undefined counts as fitted with a leakage circuit)
 // pt (the patient): see content/core/ventilateur/patients.json. CO2 production follows the weight: an alveolar
 // ventilation of vaPerKg × weight gives a PaCO2 of 40. The patient's effort is found (patientEffort) so that their
 // unsupported breathing holds their preset PaCO2; pt.effort = 0 makes a passive lung (tests).
@@ -197,11 +198,16 @@ export function step(s, p, pt, m, dt = DT) {
   } else {
     s.paw = pawPat;
     const root = Math.sqrt(Math.max(pawPat, 0));
-    const intentional = p.circuit === 'leak' ? m.intentionalLeakK * root : 0;
+    // The exhalation port: the leakage circuit needs one (vented mask or leak port), or the patient rebreathes their CO2.
+    // A port on an exhalation-valve circuit is just an extra leak.
+    const port = p.ventPort !== false;
+    const intentional = p.circuit === 'leak' && port ? m.intentionalLeakK * root : 0;
+    const extra = p.circuit === 'valve' && p.ventPort ? m.intentionalLeakK * root : 0;
     // A mask leak grows faster with pressure than the ventilator's √P estimate (the mask lifts off): so a big
     // leak is under-estimated in inspiration (late cycling) and over-estimated in expiration (missed triggers).
-    const unintended = (p.maskLeakK || 0) * Math.max(pawPat, 0) / Math.sqrt(10);
+    const unintended = (p.maskLeakK || 0) * Math.max(pawPat, 0) / Math.sqrt(10) + extra;
     s.leakLmin = unintended;
+    s.leakTotal = intentional + unintended;
     s.qVent = q + (intentional + unintended) / PER_MIN;
     // Leak learnt over a few seconds: the patient's net flow over time is about zero.
     const a = dt / m.leakEstTau;
@@ -227,7 +233,8 @@ export function step(s, p, pt, m, dt = DT) {
   const lastBreath = s.history[s.history.length - 1];
   if (lastBreath && lastBreath !== s.counted) {          // each closed breath adds its alveolar volume once
     s.counted = lastBreath;
-    s.vaSmooth += Math.max(0, lastBreath.vt - pt.deadSpace) / 1000 * PER_MIN / m.vaTau;
+    const rebreath = p.running && !p.disconnected && p.circuit === 'leak' && p.ventPort === false ? (m.rebreathFrac || 0) : 0;
+    s.vaSmooth += Math.max(0, lastBreath.vt - pt.deadSpace) * (1 - rebreath) / 1000 * PER_MIN / m.vaTau;
   }
   // Spontaneous breaths with the ventilator stopped still count (open to the room).
   if (!p.running) {
@@ -280,6 +287,7 @@ export function monitor(s, pt, m) {
     ie,
     ti: last ? last.ti : null,
     leak: last ? last.leak : null,
+    leakTotal: s.leakTotal ?? null,
     spo2: s.spo2 * 100,
     pulse: 80 + (s.spo2 < 0.9 ? 25 : 0) + (s.paco2 > 60 ? 10 : 0),
     fio2: s.fio2 * 100,

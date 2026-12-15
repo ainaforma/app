@@ -92,3 +92,19 @@ test('Secretions lower the Vt in PCV and suction brings it back; sitting up rais
   assert.ok(blocked < clear * 0.3, `blocked tube: ${blocked.toFixed(0)} ml`);
   assert.ok(up > clear * 1.05, `sitting up: ${up.toFixed(0)} vs ${clear.toFixed(0)} ml`);
 });
+
+test('Leakage circuit with no exhalation port: CO2 rises and Rebreathing alarm sounds; a vented mask prevents both', () => {
+  const pts = JSON.parse(readFileSync(new URL('../../content/core/ventilateur/patients.json', import.meta.url), 'utf8')).patients;
+  const pt = pts.find((x) => x.id === 'normal');
+  const p = { ...base, mode: 'PCV(A)', circuit: 'leak', pinsp: 14, peep: 5, rate: 14, trigLmin: 3 };
+  const go = (ventPort) => {
+    const s = createSim(pt, M), a = createAlarms(); started(a, 0);
+    const q = { ...p, ventPort };
+    run(s, q, pt, 240, () => { if (Math.round(s.t / DT) % 10 === 0) evaluate(a, device.alarms, limits, s, q, monitor(s, pt, M)); });
+    return { paco2: s.paco2, alarm: !!a.active.rebreathing };
+  };
+  const vented = go(true), blocked = go(false);
+  assert.ok(!vented.alarm, 'no Rebreathing alarm with a vented mask');
+  assert.ok(blocked.alarm, 'Rebreathing alarm with no exhalation port');
+  assert.ok(blocked.paco2 > vented.paco2 + 10, `PaCO2 ${blocked.paco2.toFixed(0)} vs ${vented.paco2.toFixed(0)} mmHg`);
+});

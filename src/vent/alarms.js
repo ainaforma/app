@@ -48,6 +48,9 @@ export function evaluate(a, defs, limits, s, p, mon) {
     if (on('highRate')) conds.highRate = mon.rate != null && mon.rate > lim('highRate');
     if (on('highLeak')) conds.highLeak = mon.leak != null && mon.leak > lim('highLeak');
   }
+  // Rebreathing: a leakage circuit with almost no leak, so the expired air may have no way out.
+  if (on('rebreathing')) conds.rebreathing = (defs.rebreathing.circuits || []).includes(p.circuit) && !p.disconnected
+    && fresh && mon.leakTotal != null && mon.leakTotal < (defs.rebreathing.minLeakLmin || 8);
   if (on('apnoea')) conds.apnoea = (defs.apnoea.modes || []).includes(p.mode) && t - Math.max(s.lastPatient, a.startedAt) > lim('apnoea');
 
   for (const id of DEF_KEYS(defs)) {

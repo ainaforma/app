@@ -78,6 +78,12 @@ Reset to Basic Settings. Vivo 65 (also at HVMM): same layout plus Patient Mode [
 changes; everything around it (hints under the screen, help, patient panel, Fiches) is French. Each Fiche gives the
 English words to look for ("À l'écran"). English words not seen on a photo are listed in REVIEW.md to check.
 
+**Circuits and masks (Joel, Dec 2026):** HVMM has leakage and exhalation-valve circuits. The expired air must
+always have a way out: leakage circuit → vented mask or leak port; exhalation-valve circuit → non-vented mask.
+Simulated: the patient panel's mask/port button; no exit → CO2 rebreathed (model.rebreathFrac) and the
+Rebreathing alarm (to verify). The ICU intubation protocol (HVMM, 5 Dec 2023) with the Breas set-up is still to be
+added once the file is in sources/.
+
 **Still open**
 - Not found in the manual pages read: low MV, high rate, apnoea, high leak alarms; L/min per trigger step; ms per rise
   step; default settings; audio pause duration (60 s from the NHS leaflet); French wording on the firmware.

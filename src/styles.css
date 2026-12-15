@@ -389,3 +389,28 @@ h1.page{font:700 26px/1.1 var(--cond);text-transform:uppercase;letter-spacing:.0
 .vscreen .vnavfield{margin-top:auto}
 .fiche-screen{padding:6px 10px;background:#10171c;color:#e8eef2;border-radius:4px}
 .fiche-screen b{color:#a8e05f}
+/* Model choice above the device, and the Vivo 65 look (light screen, from HVMM's photos) */
+.vmodels{display:flex;gap:6px;margin:8px 0}
+.vmodels .btn.on{background:var(--ink,#222);color:#fff}
+.vpat-svg .hole{fill:#222}
+.vnavfield.pending{position:relative}
+.vpress{position:absolute;bottom:100%;right:6px;margin:0;font-size:11px;color:inherit;opacity:.85}
+.t-light .vscreen{background:#cfe3f5;color:#0d2233}
+.t-light .vleft{background:#cfe3f5}
+.t-light .vtitle,.t-light .vbars,.t-light .vstandby{background:#05080a;color:#e8eef2}
+.t-light .vright,.t-light .vbody,.t-light .vlist li{background:#e9f2fa;color:#0d2233}
+.t-light .vlist li b{color:#0d2233}
+.t-light .vlist li.sel{background:#1f4f8f;color:#fff}
+.t-light .vlist li.sel b,.t-light .vlist li.sel>span{color:#fff}
+.t-light .vchips span{color:#0d2233;background:#fff}
+.t-light .vchips span.on{border-color:#0d2233;color:#0d2233}
+.t-light .vchips span.na{color:#9aa}
+.t-light .vlist li.vopt.sel .vchips span{color:#0d2233}
+.t-light .vpane-t,.t-light .vfield i,.t-light .vctx span{color:#2c4a63}
+.t-light .vfield b{color:#0d2233}
+.t-light .vmonhead{background:#cfe3f5}
+.t-light .vctx{background:#cfe3f5;color:#0d2233}
+.t-light .vnavfield{background:#cfe3f5}
+.t-light .vnavfield span{color:#0d2233}
+.t-light .vnavfield span.on{background:#1f4f8f;color:#fff}
+.t-light .vlist li.vbtn span{color:#0d2233}

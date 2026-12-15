@@ -3,6 +3,14 @@
 The newest entry appears in the app: version, date, and the "Quoi de neuf" bullets (in French, for the nurses).
 Add a new entry at the top for every release. "Notes" is for us only.
 
+## 0.7.0 – 2026-12-15
+### Quoi de neuf
+- Ventilateur : choix de l'appareil, type Vivo 50 ou type Vivo 65 (rangée Patient Mode, flèches ◀ ▶, changements validés par « Next »).
+- Masque ventilé ou non ventilé (port de fuite pour la trachéotomie) dans le panneau patient : un circuit « Leakage » sans sortie pour l'air expiré fait monter le CO2 et déclenche l'alarme « Rebreathing ».
+- Fiches : type de circuit complété, nouvelles fiches « Masque ventilé ou non ventilé » et « Réinhalation ».
+### Notes
+- Vivo 65 from Joel's photos; Cancel/Next flow, ◀▶ unlock and the Rebreathing alarm (name, delay, leak threshold) are marked to check on a unit in REVIEW.md. Setting labels now "Insp. Pressure", "Exp. Trigger"… as photographed. Decimal points on the display.
+
 ## 0.6.0 – 2026-12-15
 ### Quoi de neuf
 - Ventilateur : l'écran ressemble maintenant à celui des Vivo 50 de l'hôpital, en anglais comme sur l'appareil (Mode, Setup, Alarm, Monitor, Others). Les conseils restent en français sous l'écran, et chaque fiche indique les mots anglais à chercher.
