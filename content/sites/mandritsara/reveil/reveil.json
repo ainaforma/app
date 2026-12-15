@@ -1,0 +1,265 @@
+{
+ "vital": {
+  "id": "vital-pediatrique",
+  "title": "Score VITAL pédiatrique (<12 ans)",
+  "source": "HVMM, « Score VITAL pédiatrique (<12 ans) », mise à jour janvier 2022 (fichiers « Score VITAL-HVMM_Maj-01.2022 » et « Score VITAL-Péd-HVMM_5Avril.2022 », identiques)",
+  "ages": [
+   {
+    "id": "0-11m",
+    "label": "0-11 mois"
+   },
+   {
+    "id": "1-4a",
+    "label": "1-4 ans"
+   },
+   {
+    "id": "5-12a",
+    "label": "5-12 ans"
+   }
+  ],
+  "items": [
+   {
+    "letter": "V",
+    "title": "Voies aériennes / Respiration",
+    "levels": [
+     {
+      "score": 2,
+      "text": [
+       "Respiration facile, ample et tousse à la demande",
+       "SAT ≥ 94%"
+      ]
+     },
+     {
+      "score": 1,
+      "text": [
+       "Dyspnée ou respiration superficielle et toux faible",
+       "SAT ≥ 89% à 93 %"
+      ]
+     },
+     {
+      "score": 0,
+      "text": [
+       "Respiration irrégulière ou apnée ou n'arrive pas à tousser",
+       "SAT ≤ 88 %"
+      ]
+     }
+    ]
+   },
+   {
+    "letter": "I",
+    "title": "Inconscience/ Conscience",
+    "note": "Pour tous : activité. Mouvements des membres : excepté Rachi et locale.",
+    "levels": [
+     {
+      "score": 2,
+      "text": [
+       "Activité normale",
+       "Mouvements dans les 4 membres"
+      ]
+     },
+     {
+      "score": 1,
+      "text": [
+       "Activité réduite",
+       "Mouvements dans les 2 membres (inférieurs)"
+      ]
+     },
+     {
+      "score": 0,
+      "text": [
+       "Hypotonie/Inconscient",
+       "Pas de mouvements dans les membres"
+      ]
+     }
+    ]
+   },
+   {
+    "letter": "T",
+    "title": "TA/Pouls",
+    "levels": [
+     {
+      "score": 2,
+      "pulse": {
+       "0-11m": "entre 100-150 /min",
+       "1-4a": "entre 90-140 /min",
+       "5-12a": "entre 80-120 /min"
+      },
+      "text": [
+       "TRC <2 sec"
+      ]
+     },
+     {
+      "score": 1,
+      "pulse": {
+       "0-11m": "entre 90-99 /min ou 151-160 /min",
+       "1-4a": "entre 80-89 /min ou 141-150 /min",
+       "5-12a": "entre 70-79 /min ou 121-130 /min"
+      },
+      "text": [
+       "TRC 2-3 sec"
+      ]
+     },
+     {
+      "score": 0,
+      "pulse": {
+       "0-11m": "inférieur à 90/min ou supérieur à 160/min",
+       "1-4a": "inférieur à 80/min ou supérieur à 150/min",
+       "5-12a": "inférieur à 70/min ou supérieur à 130/min"
+      },
+      "text": [
+       "TRC >3 sec"
+      ]
+     }
+    ]
+   },
+   {
+    "letter": "A",
+    "title": "Anémie/ Saignements",
+    "levels": [
+     {
+      "score": 2,
+      "text": [
+       "Saignements Plaies & Drains Minimes +",
+       "Coloration Normale"
+      ]
+     },
+     {
+      "score": 1,
+      "text": [
+       "Saignements Plaies & Drains Modérés ++",
+       "Pâle"
+      ]
+     },
+     {
+      "score": 0,
+      "text": [
+       "Saignements Plaies & Drains Sévères +++",
+       "Très pâle"
+      ]
+     }
+    ]
+   },
+   {
+    "letter": "L",
+    "title": "L'inconfort / Douleurs/ Nausées /vomissements",
+    "levels": [
+     {
+      "score": 2,
+      "text": [
+       "Nausées /Vomissements Minimes +",
+       "Temp > 36°C",
+       "Douleurs Minimes +"
+      ]
+     },
+     {
+      "score": 1,
+      "text": [
+       "Nausées /Vomissements Modérés ++",
+       "Temp entre 35°C et 36°C",
+       "Douleurs Modérées ++"
+      ]
+     },
+     {
+      "score": 0,
+      "text": [
+       "Nausées /Vomissements Sévères +++",
+       "Temp < 35 °C",
+       "Douleurs Sévères +++"
+      ]
+     }
+    ]
+   }
+  ],
+  "pass": 9,
+  "rules": {
+   "pass": "Si score ≥ 9 le patient peut être transféré au service",
+   "fail": "Si score inférieur < 9 ou il faut demander un avis chirurgical / médical et l'autorisation de transférer le patient",
+   "infant": "Si le patient a moins de 1 an il faut demander un avis chirurgical / médical et l'autorisation de transférer le patient"
+  },
+  "fixes": [
+   "« Temps < 35 °C » → « Temp < 35 °C ».",
+   "La ligne « Pouls » est découpée par tranche d’âge ; « TRC » est mis devant chaque durée."
+  ],
+  "missing": "Le fichier « Score VITAL-HVMM_Maj-01.2022 » (adulte) contient lui aussi le score pédiatrique : le score adulte manque."
+ },
+ "admission": {
+  "id": "admission-si",
+  "title": "Formulaire d'admission en soins intensifs",
+  "source": "HVMM, « FORMULAIRE D_admission soins intensifs 17oct22 »",
+  "note": "Les rubriques du formulaire papier. Rien n'est enregistré : remplissez le formulaire papier (nom, prénom, commune, âge, lit, fiche nº).",
+  "groups": [
+   {
+    "title": "DIAGNOSTIC / PROCEDURE",
+    "items": []
+   },
+   {
+    "title": "ANTECEDENTS MEDICAUX",
+    "items": [
+     "Aucun",
+     "Diabète de type II",
+     "Hypertension",
+     "Insuffisance cardiaque",
+     "BPCO",
+     "Insuffisance rénale",
+     "Hypertension portale",
+     "Épilepsie / crises convulsives",
+     "AVC",
+     "Maladie du foie",
+     "Autres"
+    ]
+   },
+   {
+    "title": "INCIDENTS PERIOPERATOIRES",
+    "items": [
+     "Aucun",
+     "Choc",
+     "Hypoxie sévère",
+     "Hémorragie grave (>1,5 litres)",
+     "Traumatismes iatrogènes",
+     "Complications de l’anesthésie",
+     "Arrêt cardiaque",
+     "Crises convulsives",
+     "Autres"
+    ]
+   },
+   {
+    "title": "MOTIF D’ADMISSION",
+    "items": [
+     "Détresse respiratoire",
+     "Éclampsie",
+     "Risque élevé de complications postopératoires",
+     "Hémorragie grave (>1,5 litres)",
+     "Hypotension/choc",
+     "Risque hémorragique",
+     "Inconscient",
+     "Préparation préopératoire",
+     "Cas complexe",
+     "Sepsis grave",
+     "Intubation difficile",
+     "Arrêt cardiaque au bloc",
+     "Durée d’anesthésie (longue)",
+     "Autres"
+    ]
+   },
+   {
+    "title": "TRAITEMENT PREVU",
+    "items": [
+     "Surveillance rapprochée",
+     "Inotrope/vasopresseur",
+     "Ventilation non-invasive",
+     "Transfusion",
+     "Ventilation invasive",
+     "Autres"
+    ]
+   },
+   {
+    "title": "DUREE D’ADMISSION ATTENDUE",
+    "items": [
+     "Une nuit",
+     "Quelques jours",
+     "> Une semaine"
+    ]
+   }
+  ]
+ }
+}

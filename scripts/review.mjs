@@ -56,6 +56,19 @@ if (vent) {
   }
   for (const x of vent.fiches) out += `- [ ] **${x.title}** (${x.kind}): ${escal(x.what)}${x.start ? ' Départ : ' + escal(x.start) : ''}${x.steps ? ' Étapes : ' + x.steps.map(escal).join(' / ') : ''}${x.mistakes ? ' Erreurs : ' + x.mistakes.join(' / ') : ''}\n`;
 }
+// C1 recovery cards.
+const rv = edition().reveil;
+if (rv) {
+  out += `\n### Salle de réveil (C1): \`${edition().files.reveil}\`\n\n`;
+  if (rv.vital) {
+    const V = rv.vital;
+    out += `- [ ] **${V.title}** (${V.source}): ${V.items.map((it) => `${it.letter} ${it.title}: ${it.levels.map((l) => `${l.score} = ${[l.pulse ? 'pouls ' + Object.values(l.pulse).join(' / ') : null, ...l.text].filter(Boolean).join(', ')}`).join('; ')}`).join(' · ')}. Rules: ${Object.values(V.rules).join(' / ')}\n`;
+    out += `- [ ] **What the app adds:** it adds up the five letters, shows the sheet's rule for the total, and the under-1-year rule when the age band is 0-11 mois. Nothing saved.\n`;
+    out += `- [ ] **Fixes:** ${V.fixes.join(' / ')}\n`;
+    out += `- [ ] **Missing:** ${V.missing}\n`;
+  }
+  if (rv.admission) out += `- [ ] **${rv.admission.title}** (${rv.admission.source}): headings and tick boxes only, no patient fields. ${rv.admission.groups.map((g) => `${g.title}: ${g.items.join(', ')}`).join(' · ')}\n`;
+}
 // B3 checklists: transcribed, with listed spelling fixes.
 const cls = edition().checklists;
 if (cls) {

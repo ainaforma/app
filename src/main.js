@@ -14,12 +14,13 @@ import { profilePage, mountProfile } from './views/profile.js';
 import { medsIndex, mountMeds } from './views/meds.js';
 import { enfantPage } from './views/enfant.js';
 import { checklistsIndex, checklistPage, mountChecklist } from './views/checklists.js';
+import { reveilIndex, vitalPage, mountVital, admissionPage } from './views/reveil.js';
 import { ventIndex, ventPatients, mountVent, ventFiches, ventFiche, ventProtocole } from './views/vent.js';
 
 const app = document.getElementById('app');
 let cleanup = () => {};
 
-// Routes: #/ · #/profil · #/ventilateur[/libre[/<patient>] | /fiches[/<id>]] · #/simulations · #/sim/<id> · #/algorithmes · #/algo/<id>?kg=18 · #/calculs · #/enfant?p=<kg> · #/checklists[/<id>] · #/apropos · #/role/<id>
+// Routes: #/ · #/profil · #/ventilateur[/libre[/<patient>] | /fiches[/<id>]] · #/simulations · #/sim/<id> · #/algorithmes · #/algo/<id>?kg=18 · #/calculs · #/enfant?p=<kg> · #/checklists[/<id>] · #/reveil[/vital|/admission] · #/apropos · #/role/<id>
 function route() {
   cleanup(); cleanup = () => {};
   const [path, query] = (location.hash.slice(1) || '/').split('?');
@@ -59,6 +60,14 @@ function route() {
     window.scrollTo(0, 0);
     return;
   }
+  else if (parts[0] === 'reveil' && parts[1] === 'vital') {
+    app.innerHTML = back('#/reveil') + vitalPage();
+    cleanup = mountVital(app);
+    window.scrollTo(0, 0);
+    return;
+  }
+  else if (parts[0] === 'reveil' && parts[1] === 'admission') html = back('#/reveil') + admissionPage();
+  else if (parts[0] === 'reveil') html = back('#/') + reveilIndex();
   else if (parts[0] === 'checklists' && parts[1]) {
     app.innerHTML = back('#/checklists') + checklistPage(parts[1]);
     cleanup = mountChecklist(app);
@@ -80,6 +89,8 @@ function route() {
 
   app.innerHTML = html;
   if (parts[0] === 'imprimer') fitSheets(app);
+  const target = params.get('s') && document.getElementById('p-' + params.get('s'));   // ?s=<id>: open at that part
+  if (target) { target.scrollIntoView(); return; }
   if (parts.length === 0 && getRole()) {
     const ready = load('offline', false) === true;
     const el = document.getElementById('offline'); if (el && ready) el.hidden = false;
